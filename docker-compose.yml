@@ -1,0 +1,17 @@
+# Optional: PostgreSQL for development if you do not want to install it on Windows.
+#   docker compose up -d
+# Then use DATABASE_URL="postgresql://postgres:postgres@localhost:5432/yhap_lms" in apps/api/.env
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: yhap_lms
+    ports:
+      - '5432:5432'
+    volumes:
+      - yhap_pg:/var/lib/postgresql/data
+volumes:
+  yhap_pg: {}

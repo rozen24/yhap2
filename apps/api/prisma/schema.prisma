@@ -1,0 +1,714 @@
+// YHAP LMS data model. Run `npm run db:migrate` after editing.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────── Enums ─────────────────────────
+
+enum Sex {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum UserStatus {
+  PENDING // registered, phone not verified yet
+  ACTIVE
+  SUSPENDED
+}
+
+enum GeoLevel {
+  DIVISION
+  DISTRICT
+  UPAZILA
+}
+
+enum ScopeType {
+  GLOBAL
+  DIVISION
+  DISTRICT
+  UPAZILA
+}
+
+enum OtpPurpose {
+  REGISTER
+  RESET_PASSWORD
+}
+
+enum ContentStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProgressStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum EnrollmentStatus {
+  ENROLLED
+  IN_PROGRESS
+  COMPLETED // all lessons done, final assessment still to pass
+  PASSED // final assessment passed, oath still to take
+  CERTIFIED // oath taken, final certificate issued
+  EXPIRED // certificate validity ended
+}
+
+enum AssessmentType {
+  MODULE_QUIZ
+  FINAL
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTI_CHOICE
+  TRUE_FALSE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
+enum CertificateType {
+  COMPLETION // system-generated, issued when the final assessment is passed
+  FINAL // issued after the oath
+}
+
+enum CertificateStatus {
+  VALID
+  REVOKED
+  EXPIRED
+}
+
+enum OathMethod {
+  ONLINE
+  IN_PERSON
+}
+
+// ───────────────────────── Geography ─────────────────────────
+
+model GeoUnit {
+  id       Int       @id @default(autoincrement())
+  level    GeoLevel
+  key      String    @unique // e.g. division:dhaka, district:dhaka, upazila:dhaka/savar
+  nameBn   String
+  nameEn   String
+  parentId Int?
+  parent   GeoUnit?  @relation("GeoTree", fields: [parentId], references: [id])
+  children GeoUnit[] @relation("GeoTree")
+
+  usersInDivision User[] @relation("UserDivision")
+  usersInDistrict User[] @relation("UserDistrict")
+  usersInUpazila  User[] @relation("UserUpazila")
+  userRoles       UserRole[]
+
+  @@index([parentId])
+  @@index([level])
+}
+
+// ───────────────────────── Users, roles, auth ─────────────────────────
+
+model User {
+  id                String     @id @default(uuid())
+  phone             String     @unique // normalised: +8801XXXXXXXXX
+  email             String?    @unique
+  passwordHash      String
+  fullName          String
+  sex               Sex?
+  dateOfBirth       DateTime?  @db.Date
+  divisionId        Int?
+  districtId        Int?
+  upazilaId         Int?
+  institution       String?
+  guardianPhone     String?
+  consentAcceptedAt DateTime?
+  language          String     @default("bn")
+  status            UserStatus @default(PENDING)
+  phoneVerifiedAt   DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  division GeoUnit? @relation("UserDivision", fields: [divisionId], references: [id])
+  district GeoUnit? @relation("UserDistrict", fields: [districtId], references: [id])
+  upazila  GeoUnit? @relation("UserUpazila", fields: [upazilaId], references: [id])
+
+  roles          UserRole[]
+  refreshTokens  RefreshToken[]
+  enrollments    Enrollment[]
+  lessonProgress LessonProgress[]
+  attempts       Attempt[]
+  certificates   Certificate[]
+  identityChecks  IdentityVerification[]
+  identityReviews IdentityVerification[] @relation("IdentityReviewer")
+
+  @@index([divisionId])
+  @@index([districtId])
+  @@index([upazilaId])
+  @@index([sex])
+  @@index([dateOfBirth])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  key         String           @unique // SUPER_ADMIN, ADMIN, EDITOR, COORDINATOR, ANALYST, LEARNER
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  key         String           @unique // e.g. lesson.publish
+  group       String
+  description String?
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+/// A role granted to a user, optionally limited to a division / district / upazila.
+model UserRole {
+  id           Int       @id @default(autoincrement())
+  userId       String
+  roleId       Int
+  scopeType    ScopeType @default(GLOBAL)
+  scopeGeoId   Int?
+  scopeKey     String    @default("GLOBAL") // GLOBAL or <TYPE>:<geoId>; keeps the unique index null-safe
+  assignedById String?
+  createdAt    DateTime  @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     Role     @relation(fields: [roleId], references: [id])
+  scopeGeo GeoUnit? @relation(fields: [scopeGeoId], references: [id])
+
+  @@unique([userId, roleId, scopeKey])
+  @@index([userId])
+}
+
+model OtpToken {
+  id         String     @id @default(uuid())
+  target     String // normalised phone
+  purpose    OtpPurpose
+  codeHash   String
+  attempts   Int        @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  ip         String?
+  createdAt  DateTime   @default(now())
+
+  @@index([target, purpose, createdAt])
+}
+
+model RefreshToken {
+  id           String    @id @default(uuid())
+  userId       String
+  tokenHash    String    @unique
+  familyId     String
+  userAgent    String?
+  ip           String?
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+// ───────────────────────── Course content ─────────────────────────
+
+model Course {
+  id              Int           @id @default(autoincrement())
+  slug            String        @unique
+  titleBn         String
+  titleEn         String
+  descriptionBn   String?
+  descriptionEn   String?
+  passMarkPercent Int           @default(60)
+  validityMonths  Int           @default(24)
+  status          ContentStatus @default(DRAFT)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  modules     CourseModule[]
+  enrollments Enrollment[]
+  assessments Assessment[]
+}
+
+model CourseModule {
+  id            Int           @id @default(autoincrement())
+  courseId      Int
+  position      Int
+  icon          String?
+  titleBn       String
+  titleEn       String
+  descriptionBn String?
+  descriptionEn String?
+  status        ContentStatus @default(DRAFT)
+  legacyKey     String?       @unique
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+  assessments Assessment[]
+
+  @@index([courseId, position])
+}
+
+model Lesson {
+  id               Int           @id @default(autoincrement())
+  moduleId         Int
+  position         Int
+  titleBn          String
+  titleEn          String
+  summaryBn        String?
+  summaryEn        String?
+  bodyBn           String        @default("")
+  bodyEn           String        @default("")
+  // What learners see. Copied from the working copy above when the lesson is published,
+  // so editors can keep editing a published lesson without changing it live.
+  liveTitleBn      String?
+  liveTitleEn      String?
+  liveBodyBn       String?
+  liveBodyEn       String?
+  publishedVersion Int?
+  widgets          String[] // interactive widgets the web app must mount, e.g. ["population-pyramid"]
+  status           ContentStatus @default(DRAFT) // DRAFT | IN_REVIEW | PUBLISHED (= working copy matches live) | ARCHIVED
+  version          Int           @default(1)
+  estimatedMinutes Int?
+  legacyKey        String?       @unique
+  publishedAt      DateTime?
+  createdById      String?
+  updatedById      String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  module    CourseModule     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  revisions LessonRevision[]
+  progress  LessonProgress[]
+
+  @@index([moduleId, position])
+  @@index([status])
+}
+
+model LessonRevision {
+  id          Int      @id @default(autoincrement())
+  lessonId    Int
+  version     Int
+  titleBn     String
+  titleEn     String
+  bodyBn      String
+  bodyEn      String
+  note        String?
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, version])
+}
+
+model Media {
+  id           String   @id @default(uuid())
+  storageKey   String   @unique
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  altBn        String?
+  altEn        String?
+  uploadedById String?
+  createdAt    DateTime @default(now())
+}
+
+// ───────────────────────── Learning progress ─────────────────────────
+
+model Enrollment {
+  id               String           @id @default(uuid())
+  userId           String
+  courseId         Int
+  status           EnrollmentStatus @default(ENROLLED)
+  completedLessons Int              @default(0)
+  lastLessonId     Int?
+  enrolledAt       DateTime         @default(now())
+  startedAt        DateTime?
+  completedAt      DateTime?
+  passedAt         DateTime?
+  oathTakenAt      DateTime?
+  oathMethod       OathMethod?
+  certifiedAt      DateTime?
+  expiresAt        DateTime?
+  updatedAt        DateTime         @updatedAt
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course       Course            @relation(fields: [courseId], references: [id])
+  events       EnrollmentEvent[]
+  certificates Certificate[]
+
+  @@unique([userId, courseId])
+  @@index([courseId, status])
+  @@index([startedAt])
+  @@index([completedAt])
+  @@index([passedAt])
+  @@index([certifiedAt])
+}
+
+/// Every status change, so the funnel and time-to-complete can be reported.
+model EnrollmentEvent {
+  id           Int               @id @default(autoincrement())
+  enrollmentId String
+  userId       String
+  fromStatus   EnrollmentStatus?
+  toStatus     EnrollmentStatus
+  createdAt    DateTime          @default(now())
+
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@index([enrollmentId])
+  @@index([toStatus, createdAt])
+}
+
+model LessonProgress {
+  id            Int            @id @default(autoincrement())
+  userId        String
+  lessonId      Int
+  status        ProgressStatus @default(IN_PROGRESS)
+  firstOpenedAt DateTime       @default(now())
+  lastOpenedAt  DateTime       @default(now())
+  completedAt   DateTime?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([lessonId])
+}
+
+// ───────────────────────── Assessments ─────────────────────────
+
+model Assessment {
+  id                  Int            @id @default(autoincrement())
+  courseId            Int
+  moduleId            Int?
+  type                AssessmentType
+  titleBn             String
+  titleEn             String
+  instructionsBn      String?
+  instructionsEn      String?
+  passMarkPercent     Int            @default(60)
+  timeLimitMinutes    Int?
+  maxAttempts         Int?
+  questionsPerAttempt Int? // draw N random questions from the bank; null = all
+  shuffleOptions      Boolean        @default(true)
+  status              ContentStatus  @default(DRAFT)
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  course    Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module    CourseModule? @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  questions Question[]
+  attempts  Attempt[]
+
+  @@index([courseId, type])
+}
+
+model Question {
+  id            Int          @id @default(autoincrement())
+  assessmentId  Int
+  position      Int
+  type          QuestionType @default(SINGLE_CHOICE)
+  textBn        String
+  textEn        String
+  explanationBn String?
+  explanationEn String?
+  points        Int          @default(1)
+
+  assessment Assessment       @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  options    QuestionOption[]
+  answers    AttemptAnswer[]
+
+  @@index([assessmentId, position])
+}
+
+model QuestionOption {
+  id         Int     @id @default(autoincrement())
+  questionId Int
+  position   Int
+  textBn     String
+  textEn     String
+  isCorrect  Boolean @default(false)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+}
+
+model Attempt {
+  id           String        @id @default(uuid())
+  assessmentId Int
+  userId       String
+  status       AttemptStatus @default(IN_PROGRESS)
+  startedAt    DateTime      @default(now())
+  expiresAt    DateTime?
+  submittedAt  DateTime?
+  questionIds  Int[]
+  pointsEarned Int?
+  pointsTotal  Int?
+  scorePercent Float?
+  passed       Boolean?
+
+  assessment Assessment      @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers    AttemptAnswer[]
+
+  @@index([userId, assessmentId])
+}
+
+model AttemptAnswer {
+  id                Int     @id @default(autoincrement())
+  attemptId         String
+  questionId        Int
+  selectedOptionIds Int[]
+  isCorrect         Boolean
+  pointsAwarded     Int
+
+  attempt  Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+// ───────────────────────── Certificates ─────────────────────────
+
+model Certificate {
+  id               String            @id @default(uuid())
+  serial           String            @unique // YHAP-2026-000123, printed on the certificate
+  verificationCode String            @unique // unguessable, used in the public verify URL / QR
+  type             CertificateType
+  status           CertificateStatus @default(VALID)
+  userId           String
+  enrollmentId     String
+  issuedAt         DateTime          @default(now())
+  expiresAt        DateTime?
+  revokedAt        DateTime?
+  revokedReason    String?
+  revokedById      String?
+  snapshot         Json // holder name, score, course title at the time of issue
+
+  user       User       @relation(fields: [userId], references: [id])
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, type])
+  @@index([userId])
+  @@index([status, expiresAt])
+}
+
+// ───────────────────────── Platform ─────────────────────────
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    String?
+  action     String
+  entityType String?
+  entityId   String?
+  before     Json?
+  after      Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+/// Homepage content managed from the admin panel (helplines, partners, hero slides ...).
+model SiteSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+/// Pre-computed aggregates for the public dashboard.
+model StatsSnapshot {
+  key        String   @id
+  data       Json
+  computedAt DateTime @default(now())
+}
+
+model Counter {
+  key   String @id
+  value Int    @default(0)
+}
+
+// ───────────────────────── Home page content (edited in the admin panel) ─────────────────────────
+
+enum SectionArea {
+  BODY
+  FOOTER
+}
+
+enum SectionType {
+  HERO
+  TEXT_IMAGE
+  CARDS
+  STEPS
+  CTA
+  DASHBOARD
+  CONTACTS
+  LOGOS
+  RICH_TEXT
+}
+
+enum MenuLocation {
+  HEADER
+  FOOTER
+}
+
+/// One block of the public home page, or of its footer.
+model HomeSection {
+  id          Int         @id @default(autoincrement())
+  area        SectionArea @default(BODY)
+  type        SectionType
+  /// The id used by menu links such as "#about". Unique across sections.
+  anchor      String?     @unique
+  position    Int
+  isVisible   Boolean     @default(true)
+  labelBn     String?
+  labelEn     String?
+  titleBn     String?
+  titleEn     String?
+  bodyBn      String?
+  bodyEn      String?
+  /// Main picture (used for the Bengali page, and for English too unless imageUrlEn is set).
+  imageUrl    String?
+  imageUrlEn  String?
+  imageAltBn  String?
+  imageAltEn  String?
+  /// Type-specific options: background, columns, buttons, callout, and so on.
+  settings    Json        @default("{}")
+  updatedById String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  items HomeSectionItem[]
+
+  @@index([area, position])
+}
+
+/// A card, step, logo, button or paragraph inside a home page section.
+model HomeSectionItem {
+  id        Int         @id @default(autoincrement())
+  sectionId Int
+  position  Int
+  isVisible Boolean     @default(true)
+  /// An emoji or short symbol.
+  icon      String?
+  imageUrl  String?
+  imageAlt  String?
+  titleBn   String?
+  titleEn   String?
+  bodyBn    String?
+  bodyEn    String?
+  url       String?
+  /// Hex colours.
+  accent    String?
+  accent2   String?
+  /// Type-specific extras: phone number, badge, chart settings, and so on.
+  data      Json        @default("{}")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  section HomeSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, position])
+}
+
+/// A link in the header or footer menu. Items with a parent show as sub-links in the mobile menu.
+model MenuItem {
+  id        Int          @id @default(autoincrement())
+  location  MenuLocation @default(HEADER)
+  parentId  Int?
+  position  Int
+  isVisible Boolean      @default(true)
+  labelBn   String
+  labelEn   String
+  url       String
+  newTab    Boolean      @default(false)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  parent   MenuItem?  @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children MenuItem[] @relation("MenuTree")
+
+  @@index([location, position])
+  @@index([parentId])
+}
+
+// ───────────────────────── Identity documents (reviewed by staff, then deleted) ─────────────────────────
+
+enum IdDocType {
+  NATIONAL_ID
+  BIRTH_REGISTRATION
+  STUDENT_ID
+  PASSPORT
+  OTHER
+}
+
+enum IdVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// A learner's proof of identity. The picture is kept in a private folder and deleted after review; the decision stays.
+model IdentityVerification {
+  id           String               @id @default(uuid())
+  userId       String
+  docType      IdDocType
+  /// Last four characters of the document number, typed by the learner. The whole number is never stored.
+  docLast4     String?
+  /// Name of the picture file in the private folder. Empty once the picture has been deleted.
+  fileKey      String?
+  mimeType     String
+  sizeBytes    Int
+  status       IdVerificationStatus @default(PENDING)
+  rejectReason String?
+  submittedAt  DateTime             @default(now())
+  reviewedAt   DateTime?
+  reviewedById String?
+  /// When the picture was deleted.
+  purgedAt     DateTime?
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("IdentityReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, submittedAt])
+  @@index([userId, submittedAt])
+}

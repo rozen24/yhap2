@@ -1,0 +1,33 @@
+{
+  "name": "yhap-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YHAP LMS web app (Next.js): public site, learner area and admin panel",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "assets:check": "node scripts/check-assets.mjs",
+    "test": "tsx --test tests/connectors.test.ts tests/learn-markup.test.tsx tests/sidebar-open.test.tsx tests/quiz-ui.test.tsx tests/home-markup.test.tsx tests/identity-ui.test.tsx"
+  },
+  "dependencies": {
+    "@fontsource/hind-siliguri": "^5.3.0",
+    "@fontsource/noto-serif-bengali": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "chart.js": "^4.5.1",
+    "next": "^16.4.0",
+    "react": "^19.3.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}

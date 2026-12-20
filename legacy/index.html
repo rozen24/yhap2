@@ -1,0 +1,3153 @@
+
+<!DOCTYPE html>
+<html lang="bn" data-theme="light" data-lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YHAP – যুব স্বাস্থ্য দূত কর্মসূচি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="shortcut icon" href="unicef.png" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   CSS VARIABLES – UNICEF CORE PALETTE
+═══════════════════════════════════════════════ */
+:root {
+  --unicef-blue:    #1CABE2;
+  --unicef-dark:    #00689D;
+  --unicef-navy:    #0D47A1;
+  --unicef-cyan:    #69CEEC;
+  --unicef-light:   #E8F6FC;
+  --unicef-yellow:  #FFC20E;
+  --unicef-green:   #80BD41;
+  --unicef-red:     #E2231A;
+  --white:          #FFFFFF;
+  --black:          #0A0A0A;
+
+  /* Semantic */
+  --bg:             #FFFFFF;
+  --bg-alt:         #F0F8FD;
+  --bg-card:        #FFFFFF;
+  --bg-nav:         rgba(255,255,255,0.97);
+  --text-primary:   #0D1B2A;
+  --text-secondary: #3D5A6C;
+  --text-muted:     #6B8A9C;
+  --border:         #C8E6F5;
+  --shadow:         0 4px 24px rgba(28,171,226,0.12);
+  --shadow-lg:      0 12px 48px rgba(13,71,161,0.15);
+  --nav-h:          72px;
+  --radius:         14px;
+  --radius-sm:      8px;
+  --transition:     0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="dark"] {
+  --bg:             #060F1A;
+  --bg-alt:         #0A1929;
+  --bg-card:        #0D2137;
+  --bg-nav:         rgba(6,15,26,0.97);
+  --text-primary:   #E8F4FB;
+  --text-secondary: #93C5DA;
+  --text-muted:     #5D8FA8;
+  --border:         #1A3D57;
+  --shadow:         0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:      0 12px 48px rgba(0,0,0,0.5);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif Bengali', serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+[data-lang="en"] .bn, [data-lang="bn"] .en { display: none !important; }
+/* [data-lang="en"] .en, [data-lang="bn"] .bn { display: inline !important; }  */
+.en-block, .bn-block { display: none; }
+[data-lang="en"] .en-block { display: block; }
+[data-lang="bn"] .bn-block { display: block; }
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+button { cursor: pointer; border: none; background: none; }
+
+/* ═══════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════ */
+.topbar {
+  background: var(--unicef-dark);
+  color: #fff;
+  font-size: 12px;
+  padding: 6px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.topbar a { color: rgba(255,255,255,0.8); transition: color 0.2s; }
+.topbar a:hover { color: var(--unicef-yellow); }
+.topbar-right { display: flex; gap: 20px; align-items: center; }
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: var(--nav-h);
+  background: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.logo-unicef {
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.logo-unicef img { height: 42px; width: auto; }
+.logo-tagline {
+  font-size: 10px; font-weight: 500; color: var(--unicef-blue);
+  letter-spacing: 0.5px; margin-top: 2px;
+}
+[data-theme="dark"] .logo-tagline { color: var(--unicef-cyan); }
+
+.logo-divider {
+  width: 1px; height: 36px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+}
+
+.logo-yhap { display: flex; flex-direction: column; }
+.logo-yhap-title {
+  font-size: 13px; font-weight: 700; color: var(--unicef-dark);
+  line-height: 1.2; letter-spacing: 0.3px;
+}
+[data-theme="dark"] .logo-yhap-title { color: var(--unicef-blue); }
+.logo-yhap-sub { font-size: 10px; color: var(--text-muted); }
+
+/* NAV LINKS */
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none; margin-left: auto;
+}
+.nav-item { position: relative; }
+.nav-link {
+  display: flex; align-items: center; gap: 5px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  transition: all var(--transition); white-space: nowrap;
+}
+.nav-link:hover, .nav-item.active .nav-link {
+  color: var(--unicef-blue); background: var(--unicef-light);
+}
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-item.active .nav-link {
+  color: var(--unicef-cyan); background: rgba(28,171,226,0.1);
+}
+.nav-link svg { width: 12px; height: 12px; transition: transform 0.2s; }
+.nav-item:hover .nav-link svg { transform: rotate(180deg); }
+
+/* MEGA MENU */
+.mega-menu {
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  min-width: 680px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); padding: 24px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  z-index: 1000;
+}
+.nav-item:hover .mega-menu {
+  opacity: 1; visibility: visible; pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mega-header {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--unicef-blue); margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+
+.mega-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.mega-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  transition: background var(--transition); cursor: pointer;
+  white-space: nowrap;
+}
+.mega-item:hover { background: var(--bg-alt); }
+.mega-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--unicef-light), var(--unicef-cyan) 80%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+[data-theme="dark"] .mega-icon {
+  background: linear-gradient(135deg, rgba(28,171,226,0.15), rgba(28,171,226,0.3));
+}
+.mega-text { min-width: 0; overflow: hidden; }
+.mega-text h4 {
+  font-size: 12.5px; font-weight: 600; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mega-text p {
+  font-size: 11px; color: var(--text-muted); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.mega-featured {
+  margin-top: 16px; padding: 16px;
+  background: linear-gradient(120deg, var(--unicef-blue), var(--unicef-dark));
+  border-radius: var(--radius-sm); color: white;
+  display: flex; align-items: center; gap: 16px;
+}
+.mega-featured img { width: 80px; height: 60px; object-fit: cover; border-radius: 8px; }
+.mega-featured h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.mega-featured p { font-size: 11px; opacity: 0.85; line-height: 1.4; }
+
+/* NAV CONTROLS */
+.nav-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.lang-toggle {
+  display: flex; border: 1.5px solid var(--border); border-radius: 20px;
+  overflow: hidden; background: var(--bg-alt);
+}
+.lang-btn {
+  padding: 5px 12px; font-size: 12px; font-weight: 600;
+  color: var(--text-muted); transition: all 0.2s;
+}
+.lang-btn.active {
+  background: var(--unicef-blue); color: white; border-radius: 18px;
+}
+
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-alt); border: 1.5px solid var(--border);
+  color: var(--text-secondary); font-size: 16px; transition: all 0.2s;
+}
+.theme-btn:hover { background: var(--unicef-light); color: var(--unicef-blue); }
+
+.cta-login {
+  padding: 9px 20px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-dark));
+  color: white; font-size: 13px; font-weight: 600;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cta-login:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* HAMBURGER */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  padding: 8px; cursor: pointer;
+  margin-left: auto; /* always push to far right */
+  flex-shrink: 0;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-primary); border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE SIDEBAR
+═══════════════════════════════════════════════ */
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 1100;
+  opacity: 0; transition: opacity 0.3s;
+}
+.sidebar-overlay.open { opacity: 1; }
+
+.sidebar {
+  position: fixed; top: 0; left: -320px; width: 300px;
+  /* 100vh fallback for old browsers; 100dvh accounts for mobile browser chrome (address bar)
+     so the sidebar never exceeds the actual visible viewport on Samsung, iPhone, etc. */
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg-card); z-index: 1101;
+  box-shadow: var(--shadow-lg); transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  /* Prevent the sidebar itself from scrolling — only sidebar-nav scrolls */
+  overflow: hidden;
+}
+.sidebar.open { left: 0; }
+
+.sidebar-head {
+  padding: 18px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-dark));
+  flex-shrink: 0;
+}
+.sidebar-head img { height: 36px; filter: brightness(0) invert(1); }
+.sidebar-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); color: white;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+
+/* Scrollable nav body — flex:1 fills remaining space between header and footer */
+.sidebar-nav {
+  padding: 12px; flex: 1; overflow-y: auto; min-height: 0;
+  /* min-height:0 is required — without it, flex children won't shrink below their content size */
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.sidebar-nav::-webkit-scrollbar { width: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.sidebar-nav-item { border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 2px; }
+.sidebar-nav-link {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  transition: background 0.2s, color 0.2s;
+}
+.sidebar-nav-link:hover { background: var(--bg-alt); color: var(--unicef-blue); }
+.sidebar-sub { display: none; padding: 4px 0 6px 14px; }
+.sidebar-sub.open {
+  display: flex;
+  flex-direction: column;  /* each child on its own row, overrides inline display */
+}
+.sidebar-sub a {
+  display: block !important; padding: 8px 14px; font-size: 13px;
+  color: var(--text-muted); border-radius: 6px; transition: background 0.2s, color 0.2s;
+  width: 100%;
+}
+.sidebar-sub a:hover { background: var(--unicef-light); color: var(--unicef-blue); }
+
+/* Join Us CTA inside the sidebar nav */
+.sidebar-join-btn {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  width: 100%; padding: 12px 14px; margin-top: 8px;
+  border-radius: var(--radius-sm); font-size: 14px; font-weight: 700;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-dark));
+  color: white; text-align: center; text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.sidebar-join-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* Fixed bottom bar — always visible, never scrolls away.
+   flex-shrink:0 prevents compression; sticky bottom:0 is a belt-and-suspenders
+   fallback if the flex layout ever misfires on any mobile browser. */
+.sidebar-footer {
+  flex-shrink: 0;
+  position: sticky; bottom: 0;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex; gap: 8px; align-items: center;
+  /* Ensure footer sits above any potential stacking context */
+  z-index: 1;
+}
+/* Login button fills remaining space */
+.sidebar-footer .cta-login {
+  flex: 1; text-align: center;
+  padding: 9px 16px;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SLIDER — full-bleed, GPU-accelerated
+═══════════════════════════════════════════════ */
+
+/* Fixed height eliminates all layout shift between slides */
+.hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;        /* Desktop: half screen */
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;              /* Matches .hero exactly */
+}
+
+.hero-slide {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; /* All slides same fixed height */
+  display: flex; align-items: center;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.55s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-slide.active {
+  opacity: 1; pointer-events: all; z-index: 2;
+  /* Stay absolute — height is fixed, no need for position:relative */
+  position: absolute;
+}
+
+/* Slide backgrounds */
+.slide-1 .hero-bg {
+  background: linear-gradient(135deg, #0D47A1 0%, #1CABE2 50%, #00C9B1 100%);
+}
+.slide-2 .hero-bg {
+  background: linear-gradient(135deg, #1A237E 0%, #00689D 50%, #1CABE2 100%);
+}
+.slide-3 .hero-bg {
+  background: linear-gradient(135deg, #006064 0%, #00897B 40%, #1CABE2 100%);
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+/* Lightweight dot grid via CSS radial-gradient — no SVG data-URL */
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  padding: 0 max(40px, 5vw);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+
+.hero-content { color: white; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.28); border-radius: 20px;
+  padding: 6px 14px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.5px; color: rgba(255,255,255,0.95); margin-bottom: 24px;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--unicef-yellow); animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.hero-title {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 700; line-height: 1.2;
+  margin-bottom: 20px; color: white;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+.hero-title .highlight {
+  color: var(--unicef-yellow);
+  text-shadow: 0 0 30px rgba(255,194,14,0.4);
+}
+
+.hero-desc {
+  font-size: clamp(14px, 1.8vw, 17px); line-height: 1.75;
+  color: rgba(255,255,255,0.88); margin-bottom: 36px;
+  max-width: 520px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 30px; font-size: 15px; font-weight: 600;
+  background: var(--unicef-yellow); color: #0D1B2A;
+  transition: all 0.25s; box-shadow: 0 4px 20px rgba(255,194,14,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,194,14,0.45); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 30px; font-size: 15px; font-weight: 600;
+  background: rgba(255,255,255,0.15); color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-size: 28px; font-weight: 800; color: var(--unicef-yellow);
+  line-height: 1;
+}
+.hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+/* HERO VISUAL */
+.hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.hero-illustration {
+  width: 100%; max-width: 560px; height: 420px;
+  position: relative;
+}
+
+.hero-card {
+  position: absolute; background: rgba(10,30,60,0.55);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius); padding: 14px 18px; color: white;
+  animation: float 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+
+.hero-card-1 { top: 20px; right: 20px; animation-delay: 0s; }
+.hero-card-2 { bottom: 60px; left: 0; animation-delay: 1.5s; }
+.hero-card-3 { top: 50%; right: -10px; transform: translateY(-50%); animation-delay: 0.8s; }
+
+.hero-card-icon { font-size: 24px; margin-bottom: 8px; }
+.hero-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.hero-card p { font-size: 11px; opacity: 0.8;  }
+
+.hero-photo img {
+    position: relative;
+    z-index: 1;
+    height: 96%;
+    max-height: 580px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 24px 44px rgba(0,0,0,0.32));
+    animation: heroFloat 6s ease-in-out infinite;
+    will-change: transform;
+}
+@keyframes heroFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-photo img { animation: none; } }
+/* Central circle illustration */
+.hero-circle {
+  width: 280px; height: 280px; border-radius: 50%;
+  background: rgba(10,30,60,0.45);
+  border: 2px solid rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 110px; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.hero-orbit {
+  position: absolute; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,0.2);
+  animation: spin 12s linear infinite;
+  will-change: transform;
+}
+.hero-orbit:nth-child(1) { width: 380px; height: 380px; }
+.hero-orbit:nth-child(2) { width: 460px; height: 460px; animation-direction: reverse; animation-duration: 18s; }
+
+.orbit-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* SLIDER CONTROLS */
+.hero-dots {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 10;
+}
+.hero-dot {
+  width: 8px; height: 8px; border-radius: 4px;
+  background: rgba(255,255,255,0.4); cursor: pointer;
+  transition: all 0.3s;
+}
+.hero-dot.active { width: 28px; background: white; }
+
+.hero-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(10,30,60,0.45);
+  border: 1px solid rgba(255,255,255,0.25); color: white; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 0.2s;
+}
+.hero-nav:hover { background: rgba(10,30,60,0.7); }
+.hero-prev { left: 20px; }
+.hero-next { right: 20px; }
+
+/* Progress bar */
+.hero-progress {
+  position: absolute; bottom: 0; left: 0; height: 3px;
+  background: rgba(255,255,255,0.15); width: 100%; z-index: 10;
+}
+/* .hero-progress-bar {
+  height: 100%; background: var(--unicef-yellow); width: 0%;
+} */
+
+/* ═══════════════════════════════════════════════
+   BASE SECTION STYLES
+═══════════════════════════════════════════════ */
+.section { padding: 80px 40px; }
+.section-inner { max-width: 1400px; margin: 0 auto; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--unicef-blue); margin-bottom: 12px;
+}
+.section-label::before {
+  content: ''; width: 20px; height: 2px; background: var(--unicef-blue); border-radius: 1px;
+}
+.section-title {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: clamp(26px, 3.5vw, 42px); font-weight: 700;
+  color: var(--text-primary); line-height: 1.3; margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 640px;
+}
+
+/* ═══════════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════════ */
+.about-section { background: var(--bg-alt); }
+/* Cards inside always stay white so they pop off the tinted bg */
+.about-section .def-card { background: var(--bg-card); }
+.about-section .age-diagram { background: var(--bg-card); }
+
+.about-grid {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px;
+  align-items: start; margin-bottom: 64px;
+}
+
+.about-bullets { margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+
+.about-bullet {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.about-bullet-dot {
+  flex-shrink: 0; margin-top: 7px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-cyan));
+  box-shadow: 0 0 0 3px rgba(28,171,226,0.15);
+}
+.about-bullet p {
+  font-size: 15px; line-height: 1.8; color: var(--text-secondary);
+}
+
+.about-partners {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px;
+}
+.partner-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 20px;
+  background: var(--bg-alt); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--text-secondary);
+  transition: border-color 0.2s, color 0.2s;
+}
+.partner-badge:hover { border-color: var(--unicef-blue); color: var(--unicef-blue); }
+.partner-icon { font-size: 16px; }
+
+/* Age diagram */
+.about-visual { position: sticky; top: 96px; }
+.age-diagram {
+  background: var(--bg-card);
+  border-radius: 20px; 
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.age-diagram-title {
+  font-size: 15px; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 12px; text-align: center;
+}
+
+/* SVG wrapper — fully responsive */
+.stages-svg-wrap {
+  width: 100%; overflow: hidden;
+  border-radius: 12px;
+  background: #F8FBFF;
+}
+[data-theme="dark"] .stages-svg-wrap { background: rgba(28,171,226,0.04); }
+
+.stages-svg {
+  width: 100%; height: auto; display: block;
+}
+
+/* Bangla label overlay — only shown in BN mode */
+.svg-bn-labels { display: none; }
+[data-lang="bn"] .svg-bn-labels { display: block; }
+
+/* English text in SVG — hidden in BN mode */
+[data-lang="bn"] .stages-svg text:not(.svg-bn-labels text) {
+  display: none;
+}
+
+.age-diagram-note {
+  text-align: center; font-size: 11px; color: var(--text-muted);
+  margin-top: 10px; font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════
+   DEFINITION CARDS
+═══════════════════════════════════════════════ */
+.def-cards-wrap {
+  border-top: 1px solid var(--border); padding-top: 52px;
+}
+.def-cards-header { margin-bottom: 32px; }
+.def-cards-title {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: clamp(18px, 2.5vw, 26px); font-weight: 700;
+  color: var(--text-primary); margin-top: 8px; line-height: 1.4;
+}
+
+.def-cards {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+
+.def-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 18px; padding: 24px;
+  position: relative; overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: default;
+}
+.def-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--card-accent);
+  border-radius: 18px 18px 0 0;
+}
+.def-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+  border-color: var(--card-accent);
+}
+[data-theme="dark"] .def-card:hover {
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+}
+
+/* Subtle tinted bg on hover */
+.def-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--card-bg-light);
+  opacity: 0; transition: opacity 0.22s ease;
+  pointer-events: none; z-index: 0;
+  border-radius: inherit;
+}
+[data-theme="dark"] .def-card::after { background: var(--card-bg-dark); }
+.def-card:hover::after { opacity: 1; }
+
+.def-card > * { position: relative; z-index: 1; }
+
+.def-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.def-card-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--card-bg-light); display: flex; align-items: center;
+  justify-content: center; font-size: 24px;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+[data-theme="dark"] .def-card-icon { background: var(--card-bg-dark); border-color: var(--border); }
+
+.def-card-source {
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+  color: var(--card-accent); background: var(--card-bg-light);
+  padding: 3px 9px; border-radius: 10px;
+  border: 1px solid var(--card-accent);
+}
+[data-theme="dark"] .def-card-source { background: var(--card-bg-dark); }
+
+.def-card-title {
+  font-size: 20px; font-weight: 800; color: var(--text-primary);
+  margin-bottom: 12px; line-height: 1.2;
+  display: block !important;
+}
+
+.def-card-body {
+  font-size: 13.5px; line-height: 1.75; color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.def-card-tag, .def-card-age-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700;
+  color: var(--card-accent);
+  background: var(--card-bg-light);
+  border: 1px solid var(--card-accent);
+  padding: 4px 12px; border-radius: 20px;
+  opacity: 0.9;
+}
+[data-theme="dark"] .def-card-tag,
+[data-theme="dark"] .def-card-age-badge { background: var(--card-bg-dark); }
+.def-card-age-badge { font-size: 13px; font-weight: 800; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .def-cards { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; gap: 10px; }
+  .about-visual { position: static; }
+}
+@media (max-width: 600px) {
+  .def-cards { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════
+   PILLARS GRID */
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px;
+}
+
+.pillar-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: default;
+  display: flex; flex-direction: column;
+  box-shadow: 0 2px 8px rgba(28,171,226,0.06);
+}
+.pillar-card:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow-lg);
+  border-color: var(--unicef-blue);
+}
+.pillar-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--unicef-blue), var(--unicef-cyan));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.22s ease;
+}
+.pillar-card:hover::before { transform: scaleX(1); }
+
+.pillar-icon {
+  width: 54px; height: 54px; border-radius: 14px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  background: linear-gradient(135deg, var(--unicef-light), rgba(28,171,226,0.15));
+  flex-shrink: 0;
+}
+[data-theme="dark"] .pillar-icon { background: rgba(28,171,226,0.15); }
+
+.pillar-title {
+  font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;
+}
+.pillar-desc {
+  font-size: 14px; color: var(--text-secondary); line-height: 1.72;
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════════ */
+.pillars-section  { background: var(--bg); }      /* 2nd → white   */
+.role-section     { background: var(--bg-alt); }  /* 3rd → tinted  */
+.how-section      { background: var(--bg); }      /* 4th → white   */
+.news-section     { background: var(--bg-alt); }  /* 5th → tinted  */
+
+/* ═══════════════════════════════════════════════
+   ROLE CARDS  (distinct from pillar cards)
+═══════════════════════════════════════════════ */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.role-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(13,71,161,0.08);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 48px rgba(13,71,161,0.14);
+}
+[data-theme="dark"] .role-card:hover {
+  box-shadow: 0 16px 48px rgba(0,0,0,0.35);
+}
+
+/* Gradient header band — the key visual diff from pillar cards */
+.role-card-header {
+  background: linear-gradient(135deg, var(--rc-accent), var(--rc-accent2));
+  padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.role-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px; font-weight: 800;
+  color: rgba(255,255,255,0.25);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.role-header-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(255,255,255,0.18);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+}
+
+.role-card-body {
+  padding: 24px 24px 16px;
+  flex: 1;
+}
+
+.role-card-title {
+  font-size: 18px; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 12px; line-height: 1.3;
+}
+
+.role-card-desc {
+  font-size: 14px; line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.role-card-tag {
+  display: inline-flex; align-items: center;
+  margin: 0 24px 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--rc-accent);
+  background: transparent;
+  border-top: 1px solid var(--border);
+  padding-top: 14px; width: calc(100% - 48px);
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .role-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) and (min-width: 769px) {
+  .role-cards { grid-template-columns: 1fr 1fr; }
+  .role-card-title { font-size: 16px; }
+}
+
+/* ═══════════════════════════════════════════════
+   STEPS / JOURNEY
+═══════════════════════════════════════════════ */
+.steps-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 32px; margin-bottom: 48px; flex-wrap: wrap;
+}
+.steps-header .section-title { margin-bottom: 0; }
+
+.steps-eligibility {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-dark));
+  border-radius: 16px; padding: 18px 22px;
+  min-width: 280px; max-width: 340px; flex-shrink: 0;
+}
+.elig-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.elig-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 5px;
+}
+.elig-text { font-size: 13px; color: white; line-height: 1.5; }
+
+/* ── JOURNEY GRID ── */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 24px;
+}
+.journey-step {
+  display: grid;
+  grid-template-columns: 28px 56px 1fr;
+  align-items: center;
+  gap: 0 12px;
+  padding-bottom: 8px;
+}
+.js-connector {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.js-line {
+  width: 2px; flex: 1; min-height: 32px;
+  background: linear-gradient(to bottom, var(--step-color), rgba(200,230,245,0.25));
+  border-radius: 1px; margin-bottom: -8px;
+}
+.js-connector--none .js-line { display: none; }
+
+.js-bubble {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--step-color), color-mix(in srgb, var(--step-color) 65%, white));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--step-color) 35%, transparent);
+  position: relative; z-index: 1;
+}
+.js-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 800; color: white; line-height: 1;
+}
+.js-icon { font-size: 16px; line-height: 1; }
+
+.js-bubble--final {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, #FFC20E, #FF8F00);
+  box-shadow: 0 6px 20px rgba(255,194,14,0.4);
+  outline: 3px solid rgba(255,194,14,0.25); outline-offset: 3px;
+}
+.js-bubble--final .js-num { font-size: 15px; }
+.js-bubble--final .js-icon { font-size: 20px; }
+
+.js-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 14px; border-left: 3px solid var(--step-color);
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.js-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+[data-theme="dark"] .js-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.js-card-inner { padding: 14px 16px; }
+.js-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 5px; line-height: 1.3; }
+.js-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+
+.js-card--final {
+  border-left-color: #FFC20E;
+  background: linear-gradient(135deg, var(--bg-card) 70%, rgba(255,194,14,0.05));
+}
+.js-card--final .js-title { color: #E65100; }
+
+.js-validity {
+  display: inline-block; margin-top: 6px;
+  background: rgba(255,194,14,0.12); color: #E65100;
+  border: 1px solid rgba(255,194,14,0.35);
+  font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 10px;
+}
+
+@media (max-width: 1024px) {
+  .journey { grid-template-columns: repeat(2, 1fr); gap: 0 20px; }
+  .steps-header { flex-direction: column; }
+  .steps-eligibility { max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .journey { grid-template-columns: 1fr; }
+  .js-connector { display: none; }
+  .journey-step { grid-template-columns: 56px 1fr; gap: 0 12px; }
+  .js-card { margin-bottom: 12px; }
+}
+
+/* ═══════════════════════════════════════════════
+   ELIGIBILITY CTA
+═══════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   ELIGIBILITY CTA
+═══════════════════════════════════════════════ */
+.cta-section {
+  background: linear-gradient(135deg, var(--unicef-dark) 0%, var(--unicef-blue) 50%, #00C9B1 100%);
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+
+.cta-inner {
+  position: relative; z-index: 1; text-align: center;
+  max-width: 700px; margin: 0 auto;
+}
+.cta-inner .section-label { color: var(--unicef-yellow); justify-content: center; }
+.cta-inner .section-label::before { background: var(--unicef-yellow); }
+.cta-inner .section-title { color: white; }
+.cta-inner .section-desc { color: rgba(255,255,255,0.85); margin: 0 auto 36px; }
+
+.cta-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+.cta-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+  padding: 8px 16px; color: white; font-size: 13px; font-weight: 500;
+}
+
+/* ── Modern CTA (Become a Young Health Ambassador) ── */
+.cta-heading {
+  font-size: clamp(30px, 5.5vw, 56px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 28px rgba(0,0,0,0.18);
+}
+.cta-actions {
+  display: flex; gap: 16px; justify-content: center;
+  align-items: center; flex-wrap: wrap;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 46px; border-radius: 999px;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.2px;
+  transition: transform .25s cubic-bezier(.4,0,.2,1), box-shadow .25s ease, background .25s ease;
+  will-change: transform;
+}
+.cta-btn-primary {
+  background: #fff; color: var(--unicef-dark);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.22);
+}
+.cta-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.30);
+}
+.cta-btn-ghost {
+  background: rgba(255,255,255,0.10);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.55);
+  backdrop-filter: blur(10px);
+}
+.cta-btn-ghost:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.22);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.20);
+}
+@media (max-width: 480px) {
+  .cta-actions { flex-direction: column; }
+  .cta-btn { width: 100%; max-width: 320px; }
+}
+
+.btn-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 36px; border-radius: 30px; font-size: 16px; font-weight: 700;
+  background: white; color: var(--unicef-dark);
+  transition: all 0.25s; box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+}
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,0,0,0.2); }
+
+
+/* ═══════════════════════════════════════════════
+   NEWS / ANNOUNCEMENTS
+═══════════════════════════════════════════════ */
+/* .news-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-top: 48px;
+}
+
+.news-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--unicef-blue); }
+
+.news-thumb {
+  width: 100%; background: linear-gradient(135deg, var(--unicef-light), var(--unicef-cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+}
+.news-card:first-child .news-thumb { height: 220px; }
+.news-card:not(:first-child) .news-thumb { height: 140px; font-size: 40px; }
+
+.news-body { padding: 20px; }
+.news-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  background: var(--unicef-light); color: var(--unicef-dark); margin-bottom: 10px;
+}
+.news-title { font-size: 16px; font-weight: 700; color: var(--text-primary); line-height: 1.4; margin-bottom: 8px; }
+.news-card:not(:first-child) .news-title { font-size: 14px; }
+.news-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+.news-meta span::before { content: '·'; margin-right: 8px; } */
+
+* ═══════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════ */
+.dashboard-section { background: var(--bg-alt); }
+.dash-inner { max-width: 1400px; }
+
+.dash-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.dash-title {
+  font-size: clamp(22px, 3vw, 32px); font-weight: 800;
+  color: var(--unicef-dark); line-height: 1.15; margin: 6px 0 4px;
+}
+[data-theme="dark"] .dash-title { color: var(--unicef-blue); }
+.dash-sub { font-size: 14px; color: var(--text-secondary); }
+.dash-asof {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--unicef-dark); color: #fff;
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+}
+
+/* KPI cards */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 16px; margin-bottom: 24px;
+}
+.kpi-card {
+  border-radius: var(--radius); padding: 18px;
+  display: flex; align-items: center; gap: 14px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+.kpi-icon {
+  width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+.kpi-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.4px; color: var(--text-muted); line-height: 1.25;
+}
+.kpi-value { font-size: 22px; font-weight: 800; line-height: 1.1; margin-top: 3px; }
+.kpi-sub { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+/* KPI accents */
+.kpi-blue   { background: rgba(28,171,226,0.08); }
+.kpi-blue   .kpi-icon { background: rgba(28,171,226,0.15); }
+.kpi-blue   .kpi-value { color: var(--unicef-dark); }
+.kpi-green  { background: rgba(128,189,65,0.10); }
+.kpi-green  .kpi-icon { background: rgba(128,189,65,0.18); }
+.kpi-green  .kpi-value { color: #5a9215; }
+.kpi-pink   { background: rgba(233,64,122,0.08); }
+.kpi-pink   .kpi-icon { background: rgba(233,64,122,0.15); }
+.kpi-pink   .kpi-value { color: #d6336c; }
+.kpi-purple { background: rgba(124,77,255,0.08); }
+.kpi-purple .kpi-icon { background: rgba(124,77,255,0.15); }
+.kpi-purple .kpi-value { color: #6741d9; }
+.kpi-amber  { background: rgba(255,194,14,0.12); }
+.kpi-amber  .kpi-icon { background: rgba(255,194,14,0.22); }
+.kpi-amber  .kpi-value { color: #b8860b; font-size: 18px; }
+[data-theme="dark"] .kpi-blue .kpi-value   { color: var(--unicef-cyan); }
+[data-theme="dark"] .kpi-green .kpi-value  { color: #a7d96a; }
+[data-theme="dark"] .kpi-pink .kpi-value   { color: #ff7aa8; }
+[data-theme="dark"] .kpi-purple .kpi-value { color: #b29dff; }
+[data-theme="dark"] .kpi-amber .kpi-value  { color: var(--unicef-yellow); }
+
+/* Chart cards */
+.dash-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.dash-grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+.dash-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px;
+}
+.dash-card-title {
+  font-size: 14px; font-weight: 700; color: var(--unicef-dark);
+  margin-bottom: 16px; letter-spacing: 0.2px;
+}
+[data-theme="dark"] .dash-card-title { color: var(--unicef-blue); }
+.chart-box { position: relative; width: 100%; height: 300px; }
+.chart-box-tall { height: 340px; }
+.donut-center {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center; pointer-events: none;
+}
+.donut-center small { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; }
+.donut-center b { font-size: 20px; color: var(--text-primary); font-weight: 800; }
+.dash-ratio {
+  margin-top: 14px; text-align: center; font-weight: 700; font-size: 14px;
+  color: #d6336c; background: rgba(233,64,122,0.08);
+  border: 1px solid rgba(233,64,122,0.25); border-radius: 10px; padding: 10px;
+}
+
+/* Performance highlights */
+.hl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hl-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.hl-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.hl-badge { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.hl-up   { background: rgba(128,189,65,0.15); color: #5a9215; }
+.hl-down { background: rgba(226,35,26,0.12); color: var(--unicef-red); }
+.hl-cal  { background: rgba(28,171,226,0.15); color: var(--unicef-dark); }
+.hl-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-secondary); }
+.hl-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: var(--text-secondary); }
+.hl-row b { color: var(--text-primary); font-weight: 700; }
+.hl-peak { text-align: center; }
+.hl-peak .pk-month { font-size: 22px; font-weight: 800; color: var(--unicef-dark); }
+[data-theme="dark"] .hl-peak .pk-month { color: var(--unicef-blue); }
+.hl-peak .pk-num { font-size: 26px; font-weight: 800; color: var(--unicef-blue); }
+.hl-peak .pk-cap { font-size: 12px; color: var(--text-muted); }
+
+.dash-foot {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 8px; padding: 14px 18px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--bg-card); font-size: 12.5px; color: var(--text-muted);
+}
+.dash-foot .di { width: 22px; height: 22px; border-radius: 50%; background: var(--unicef-blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.dash-foot .sep { width: 1px; height: 18px; background: var(--border); }
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .dash-grid-3 { grid-template-columns: 1fr; }
+  .dash-grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .dash-asof { font-size: 12px; }
+  .chart-box { height: 260px; }
+}
+@media (max-width: 420px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════
+   HELPLINES
+═══════════════════════════════════════════════ */
+.helpline-section { background: var(--bg); }
+.helpline-section .section-inner { text-align: center; }
+.helpline-section .section-label { justify-content: center; }
+.helpline-section .section-desc { margin: 0 auto; }
+.helpline-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px; margin-top: 44px; text-align: center;
+}
+.helpline-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 26px 20px; display: flex; flex-direction: column; align-items: center;
+  transition: transform .25s, box-shadow .25s, border-color .25s; color: inherit;
+}
+.helpline-card:hover {
+  transform: translateY(-5px); box-shadow: var(--shadow-lg);
+  border-color: var(--unicef-blue);
+}
+.helpline-logo {
+  height: 132px; width: 100%; display: flex; align-items: center;
+  justify-content: center; margin-bottom: 18px;
+}
+.helpline-logo img { max-height: 132px; max-width: 88%; object-fit: contain; }
+.helpline-name { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.helpline-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin-bottom: 16px; min-height: 34px; }
+.helpline-call {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--unicef-blue); color: #fff;
+  padding: 10px 24px; border-radius: 999px; font-weight: 800; font-size: 15px;
+  letter-spacing: 0.3px; transition: background .2s, transform .2s; margin-top: auto;
+}
+.helpline-card:hover .helpline-call { background: var(--unicef-dark); }
+@media (max-width: 980px) { .helpline-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .helpline-grid { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; } }
+
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: #050E1A; color: rgba(255,255,255,0.7);
+  padding: 60px 40px 24px; border-top: 3px solid var(--unicef-blue);
+}
+.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+}
+
+.footer-brand img { height: 40px; margin-right: 16px; filter: brightness(0) invert(1); }
+.footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.6); max-width: 280px; }
+
+.footer-col h4 {
+  font-size: 13px; font-weight: 700; color: white; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 18px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: rgba(255,255,255,0.6);
+  margin-bottom: 10px; transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--unicef-cyan); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.4); }
+.footer-logos { display: flex; gap: 20px; align-items: center; }
+.footer-logos span { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-grid { grid-template-columns: 1fr 1fr; }
+  .news-grid .news-card:last-child { display: none; }
+}
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  /* .hero-visual { display: none; } */
+  .hero-stats { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-controls { display: none; }
+  .hamburger { display: flex; }
+  .sidebar-overlay { display: block; }
+  .section { padding: 60px 20px; }
+  /* Mobile: 80% viewport height — dvh accounts for browser chrome on Android/iOS */
+  .hero { height: 130vh; height: 130dvh; }
+  .hero-inner { padding: 0 20px; grid-template-columns: 1fr; gap: 0; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  footer { padding: 40px 20px 20px; }
+  .topbar { display: none; }
+  .cta-badges { flex-direction: column; align-items: center; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 14px; gap: 0; }
+  /* Larger logo so it reads well on mobile */
+  .logo-unicef svg { height: 36px; width: auto; }
+  .logo-wrap { gap: 8px; }
+  .logo-divider { height: 30px; }
+  /* Show YHAP text — smaller so it fits on ~360px screens */
+  .logo-yhap { display: flex; }
+  .logo-yhap-title { font-size: 11px; }
+  .logo-yhap-sub { font-size: 9px; }
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+.fade-up {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  will-change: opacity, transform;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(2) { transition-delay: 0.08s; }
+.fade-up:nth-child(3) { transition-delay: 0.16s; }
+.fade-up:nth-child(4) { transition-delay: 0.24s; }
+.fade-up:nth-child(5) { transition-delay: 0.32s; }
+.fade-up:nth-child(6) { transition-delay: 0.40s; }
+
+/* ═══════════════════════════════════════════════
+   AUTH MODAL
+═══════════════════════════════════════════════ */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(6,15,26,0.65); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.auth-overlay.open {
+  opacity: 1; visibility: visible; pointer-events: all;
+}
+
+.auth-modal {
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  width: 100%; max-width: 520px;
+  overflow: hidden;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  max-height: 92vh; overflow-y: auto;
+}
+.auth-overlay.open .auth-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Modal Header with gradient */
+.auth-modal-head {
+  background: linear-gradient(135deg, var(--unicef-dark), var(--unicef-blue) 70%, #00C9B1);
+  padding: 28px 32px 24px;
+  position: relative;
+}
+.auth-modal-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+}
+.auth-modal-logo-badge {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.35);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.auth-modal-logo span {
+  font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9);
+}
+.auth-modal-title {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 24px; font-weight: 700; color: white; line-height: 1.3;
+}
+.auth-modal-sub {
+  font-size: 13px; color: rgba(255,255,255,0.78); margin-top: 4px;
+}
+.auth-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: background 0.2s; cursor: pointer;
+}
+.auth-close:hover { background: rgba(255,255,255,0.25); }
+
+/* TABS */
+.auth-tabs {
+  display: flex; border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+.auth-tab {
+  flex: 1; padding: 14px 20px; font-size: 14px; font-weight: 600;
+  color: var(--text-muted); text-align: center; cursor: pointer;
+  border-bottom: 2.5px solid transparent; transition: all 0.2s;
+  background: none;
+}
+.auth-tab.active {
+  color: var(--unicef-blue);
+  border-bottom-color: var(--unicef-blue);
+  background: var(--bg-card);
+}
+
+/* PANELS */
+.auth-panel { display: none; padding: 28px 32px 32px; }
+.auth-panel.active { display: block; }
+
+/* FORM FIELDS */
+.auth-field { margin-bottom: 18px; }
+.auth-label {
+  display: block; font-size: 13px; font-weight: 700;
+  color: var(--text-primary); margin-bottom: 8px;
+}
+.auth-label .opt {
+  font-weight: 400; color: var(--text-muted); font-size: 12px;
+}
+.auth-input-wrap { position: relative; }
+.auth-input {
+  width: 100%; padding: 13px 18px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--bg-alt);
+  font-size: 14px; color: var(--text-primary);
+  font-family: inherit; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-input::placeholder { color: var(--text-muted); }
+.auth-input:focus {
+  border-color: var(--unicef-blue);
+  box-shadow: 0 0 0 3px rgba(28,171,226,0.12);
+  background: var(--bg-card);
+}
+[data-theme="dark"] .auth-input {
+  background: rgba(255,255,255,0.05); border-color: var(--border);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .auth-input:focus { background: rgba(255,255,255,0.08); }
+
+.auth-input-pw { padding-right: 52px; }
+.pw-toggle {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 50px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-card); border: 1.5px solid var(--border);
+  border-left: none; border-radius: 0 12px 12px 0;
+  cursor: pointer; color: var(--text-muted); font-size: 17px;
+  transition: color 0.2s;
+}
+.pw-toggle:hover { color: var(--unicef-blue); }
+
+.auth-hint {
+  font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.4;
+}
+
+/* SUBMIT BUTTON */
+.auth-submit {
+  width: 100%; padding: 15px 20px;
+  border-radius: 30px; border: none; cursor: pointer;
+  font-size: 15px; font-weight: 700; color: white;
+  font-family: inherit;
+  background: linear-gradient(90deg, #6B8FA8, var(--unicef-blue) 60%, #00C9B1);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(28,171,226,0.3);
+  margin-top: 8px;
+}
+.auth-submit:hover {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(28,171,226,0.4);
+}
+
+.auth-footer-links {
+  text-align: center; margin-top: 20px;
+  font-size: 13px; color: var(--text-secondary);
+}
+.auth-footer-links a {
+  color: var(--unicef-blue); font-weight: 600; cursor: pointer;
+}
+.auth-footer-links a:hover { text-decoration: underline; }
+
+/* FORGOT PASSWORD PANEL — appears inside panel-login */
+.forgot-panel {
+  display: none; padding: 28px 32px 32px;
+}
+.forgot-panel.active { display: block; }
+.forgot-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--unicef-blue);
+  cursor: pointer; margin-bottom: 20px; background: none; border: none;
+  font-family: inherit;
+}
+.forgot-back:hover { text-decoration: underline; }
+
+/* Divider */
+.auth-divider {
+  display: flex; align-items: center; gap: 12px; margin: 16px 0;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.auth-divider span { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+/* ═══════════════════════════════════════════════
+   SCROLL TO TOP
+═══════════════════════════════════════════════ */
+.scroll-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 900;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--unicef-blue), var(--unicef-dark));
+  color: white; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(28,171,226,0.4);
+  opacity: 0; transform: translateY(12px); transition: all 0.3s;
+  cursor: pointer;
+}
+.scroll-top.show { opacity: 1; transform: translateY(0); }
+.scroll-top:hover { transform: translateY(-3px); }
+
+/* ===== FOOTER ===== */
+
+footer{
+    background: linear-gradient(135deg,#031320,#0b2237,#12395a);
+    padding:80px 25px;
+    position:relative;
+    overflow:hidden;
+}
+
+footer::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(28,171,226,.08);
+    border-radius:50%;
+    top:-250px;
+    left:-200px;
+    filter:blur(80px);
+}
+
+footer::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:rgba(105,206,236,.08);
+    border-radius:50%;
+    bottom:-250px;
+    right:-150px;
+    filter:blur(80px);
+}
+
+.footer-inner{
+    max-width:1300px;
+    margin:auto;
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.footer-partner-title{
+    position:relative;
+    display:inline-block;
+    color:#fff;
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:60px;
+    letter-spacing:1px;
+}
+
+.footer-partner-title::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-18px;
+    transform:translateX(-50%);
+    width:120px;
+    height:4px;
+    border-radius:20px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #1CABE2,
+        #69CEEC,
+        #1CABE2,
+        transparent
+    );
+}
+
+.footer-partners{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:28px;
+    flex-wrap:wrap;
+}
+
+.partner-logo {
+    width: 180px;
+    height: 120px;
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 37px rgb(0 0 0 / 28%), 0 0 30px rgba(42, 189, 242, 14.15);
+    transition: .4s;
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+div.footer2 .partner-logo {
+  background: transparent;
+  box-shadow: none;
+}
+
+.partner-logo:hover{
+    transform:translateY(-10px);
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.35),
+        0 0 35px rgba(28,171,226,.4);
+}
+
+.partner-logo img{
+    max-width:100%;
+    max-height:80px;
+    object-fit:contain;
+}
+
+/* Tablet */
+@media (max-width:992px){
+    .partner-logo{
+        width:160px;
+        height:110px;
+    }
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+    footer{
+        padding:60px 20px;
+    }
+
+    .footer-partner-title{
+        font-size:28px;
+        margin-bottom:45px;
+    }
+
+    .footer-partners{
+        gap:18px;
+    }
+
+    .partner-logo{
+        width:140px;
+        height:95px;
+        border-radius:18px;
+        padding:15px;
+    }
+
+    .partner-logo img{
+        max-height:60px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<!-- <div class="topbar">
+  <div>
+    <span class="bn">স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় এবং ইউনিসেফের যৌথ উদ্যোগ</span>
+    <span class="en">A joint initiative of Ministry of Health & Family Welfare and UNICEF</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#">📞 <span class="bn">হেল্পলাইন: ১৬২৬৩, ১৬৭৬৭, ১০৯৮, ১০৯</span><span class="en">Helpline: 16263, 16767, 1098, 109</span></a>
+    <a href="#">✉ yhap@mohfw.gov.bd</a>
+  </div>
+</div> -->
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <!-- Logo -->
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-yhap">
+        <span class="logo-yhap-title bn">তরুণ স্বাস্থ্য দূত কর্মসূচি</span>
+        <span class="logo-yhap-title en">Young Health Ambassador Program</span>
+        <span class="logo-yhap-sub">YHAP · Bangladesh</span>
+      </div>
+    </a>
+
+    <!-- Nav Links -->
+    <ul class="nav-links">
+
+      <li class="nav-item active">
+        <a class="nav-link" href="index.html">
+          <span class="bn">প্রথম পাতা</span><span class="en">Home</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#about">
+          <span class="bn">পরিচিতি</span><span class="en">About</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#pillars">
+          <span class="bn">প্রধান উপাদান</span><span class="en">Core Pillars</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#role-details">
+          <span class="bn">ভূমিকা</span><span class="en">Role</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#steps">
+          <span class="bn">যোগ্যতার মানদণ্ড</span><span class="en">Eligibility Criteria</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#join">
+          <span class="bn">যোগ দিন</span><span class="en">Join Us</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="#dashboard">
+          <span class="bn">ড্যাশবোর্ড</span><span class="en">Dashboard</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Controls -->
+    <div class="nav-controls">
+      <div class="lang-toggle">
+        <button class="lang-btn" id="btnBn" onclick="setLang('bn')">বাং</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☀️</button>
+      <a href="#" class="cta-login" onclick="openAuth('login');return false;">
+        <span class="bn">লগইন</span><span class="en">Login</span>
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" onclick="openSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <svg height="32" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="14" fill="white" fill-opacity="0.2"/>
+      <text x="34" y="21" font-family="sans-serif" font-size="14" font-weight="800" fill="white">YHAP Bangladesh</text>
+    </svg>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="sidebar-nav-item">
+      <a class="sidebar-nav-link" href="index.html">
+        <span class="bn">🏠 প্রথম পাতা</span><span class="en">🏠 Home</span>
+      </a>
+    </div>
+    <div class="sidebar-nav-item">
+      <a class="sidebar-nav-link" href="#" onclick="toggleSub('sub1',event)">
+        <span class="bn">📖 পরিচিতি</span><span class="en">📖 About</span>
+        <span>▸</span>
+      </a>
+      <div class="sidebar-sub" id="sub1">
+        <a href="#" class="bn">লক্ষ্য ও উদ্দেশ্য</a><a href="#" class="en">Goals & Objectives</a>
+        <a href="#" class="bn">অংশীদার সংস্থা</a><a href="#" class="en">Partner Organizations</a>
+        <a href="#" class="bn">বৈশ্বিক প্রসঙ্গ</a><a href="#" class="en">Global Context</a>
+      </div>
+    </div>
+    <div class="sidebar-nav-item">
+      <a class="sidebar-nav-link" href="#" onclick="toggleSub('sub2',event)">
+        <span class="bn">⭐ প্রধান উপাদান</span><span class="en">⭐ Core Pillars</span>
+        <span>▸</span>
+      </a>
+      <div class="sidebar-sub" id="sub2">
+        <a href="#" class="bn">স্বাস্থ্য সাক্ষরতা</a><a href="#" class="en">Health Literacy</a>
+        <a href="#" class="bn">পিয়ার শিক্ষা</a><a href="#" class="en">Peer Education</a>
+        <a href="#" class="bn">নেতৃত্ব ও ক্ষমতায়ন</a><a href="#" class="en">Leadership & Empowerment</a>
+      </div>
+    </div>
+    <div class="sidebar-nav-item">
+      <a class="sidebar-nav-link" href="#role-details">
+        <span class="bn">🎖️ ভূমিকা</span><span class="en">🎖️ Role</span>
+      </a>
+    </div>
+    <div class="sidebar-nav-item">
+      <a class="sidebar-join-btn" href="#join" onclick="closeSidebar()">
+        <span>✨</span>
+        <span class="bn">যোগ দিন</span><span class="en">Join Us</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="lang-toggle">
+      <button class="lang-btn" onclick="setLang('bn')">বাং</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">☀️</button>
+    <a href="#" class="cta-login" style="flex:1;text-align:center" onclick="openAuth('login');closeSidebar();return false;">
+      <span class="bn">লগইন</span><span class="en">Login</span>
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     HERO SLIDER
+════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+
+  <!-- Slide 1 -->
+  <div class="hero-slide slide-1 active" id="slide-0">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="bn"><a href="https://tarun.en.softonic.com/android" target="_blank" rel="noopener">তরুণ</a> <span class="highlight">স্বাস্থ্য দূত</span> কর্মসূচি</span>
+          <span class="en">Young <span class="highlight">Health Ambassador</span> Program</span>
+        </h1>
+        <p class="hero-desc">
+          <span class="bn">সুস্থ ভবিষ্যৎ গড়তে তরুণদের ক্ষমতায়ন</span>
+          <span class="en">Empowering Young People to Build a Healthier Future.</span>
+        </p>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="ambassadors.png" alt="Young Health Ambassadors" loading="eager" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════════════
+     ABOUT YHAP + DEFINITION CARDS
+════════════════════════════════════════════ -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+
+    <!-- Two-column layout: text left, visual right -->
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">
+          <span class="bn">যুব স্বাস্থ্য দূত কর্মসূচি</span>
+          <span class="en">Young Health Ambassador Program</span>
+        </h2>
+
+        <div class="about-bullets">
+          <div class="about-bullet fade-up">
+            <div class="about-bullet-dot"></div>
+            <p class="bn">ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় এবং ইউনিসেফের একটি যৌথ উদ্যোগ। এ কর্মসূচির লক্ষ্য তরুণদের মধ্যে স্বাস্থ্য সচেতনতা বৃদ্ধি এবং স্বাস্থ্যকর আচরণ, রোগ প্রতিরোধ ও স্বাস্থ্যবিষয়ক সঠিক তথ্য প্রচারে তাদের জ্ঞান, দক্ষতা ও নেতৃত্বের সক্ষমতা উন্নয়ন করা। এর মাধ্যমে তরুণরা স্বাস্থ্যদূত হিসেবে নিজেদের পরিবার, শিক্ষা প্রতিষ্ঠান এবং সম্প্রদায়ে ইতিবাচক পরিবর্তন আনতে সক্ষম হয়। </p>
+            <p class="en">•	The Young Health Ambassador Program (YHAP) is a joint initiative of the Ministry of Health and Family Welfare (MoHFW) and UNICEF. The program aims to raise health awareness among young people and strengthen their knowledge, skills, and leadership capacity to promote healthy behaviors, disease prevention, and accurate health information within their families, educational institutions, and communities. Through this initiative, young people are empowered to serve as Health Ambassadors.</p>
+          </div>
+          <div class="about-bullet fade-up">
+            <div class="about-bullet-dot"></div>
+            <p class="bn">এই প্রশিক্ষণ তরুণদের শারীরিক, মানসিক ও সামাজিক সুস্থতা সম্পর্কিত প্রয়োজনীয় জ্ঞান ও দক্ষতা অর্জনে সহায়তা করে। ফলে তারা নিজেদের জীবনে স্বাস্থ্যকর অভ্যাস গড়ে তুলতে, সমবয়সী ও অন্যান্য সদস্যদের ইতিবাচক স্বাস্থ্য আচরণে উদ্বুদ্ধ করতে এবং স্বাস্থ্য ও সুস্থতা উন্নয়নে সক্রিয় ভূমিকা রাখতে পারে।</p>
+            <p class="en">•	The training equips participants with essential knowledge and skillsabout physical, mental and social well-being, enabling them to adopt healthy practices, motivate their peers and community members to practice positive healthy behaviors, and promote health and well-being in their communities.</p>
+          </div>
+        </div>
+
+        <!-- <div class="about-partners fade-up">
+          <div class="partner-badge">
+            <span class="partner-icon">🏛️</span>
+            <span class="bn">স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়</span>
+            <span class="en">Ministry of Health & Family Welfare</span>
+          </div>
+          <div class="partner-badge">
+            <span class="partner-icon">🌐</span>
+            <span>UNICEF Bangladesh</span>
+          </div>
+        </div> -->
+      </div>
+
+      <!-- Right: stages of adolescence diagram -->
+      <div class="about-visual fade-up">
+        <div class="age-diagram">
+          <div class="age-diagram-title bn">কৈশোরের বিভিন্ন ধাপ</div>
+          <div class="age-diagram-title en">Stages of Adolescence</div>
+
+          <!-- Right: stages of adolescence (infographic image) -->
+      <div class="about-visual fade-up">
+        <div class="age-diagram">
+
+          <div class="stages-img-wrap">
+            <img src="images/stages-bn.png" class="stages-img bn-block"
+                 alt="তরুণ (১০–২৪ বছর) — কৈশোর থেকে যৌবনের বিভিন্ন ধাপ" loading="lazy" decoding="async">
+            <img src="images/stages-en.png" class="stages-img en-block"
+                 alt="Young (10–24 years) — Stages of Adolescence" loading="lazy" decoding="async">
+          </div>
+
+          <div class="age-diagram-note bn">কৈশোর থেকে প্রাপ্তবয়স্কে পদার্পণ</div>
+          <div class="age-diagram-note en">Journey from adolescence to young adulthood</div>
+        </div>
+      </div>
+
+          <!-- <div class="age-diagram-note bn">কৈশোর থেকে যৌবনের পথে — বয়সের বিভিন্ন ধাপ</div>
+          <div class="age-diagram-note en">Journey from adolescence to young adulthood — age stages</div> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Definition Cards -->
+    <div class="def-cards-wrap">
+      <div class="def-cards-header fade-up">
+        <h3 class="def-cards-title">
+          <span class="bn">কৈশোর, যুব ও তরুণ জনগোষ্ঠী</span>
+          <span class="en">Adolescence, youth and young adults</span>
+        </h3>
+      </div>
+      <div class="def-cards">
+
+        <div class="def-card fade-up" style="--card-accent:#1CABE2;--card-bg-light:#E8F6FC;--card-bg-dark:rgba(28,171,226,0.08);">
+          <!-- <div class="def-card-top">
+            <div class="def-card-icon">❤️</div>
+            <div class="def-card-source">WHO</div>
+          </div> -->
+          <h4 class="def-card-title bn">স্বাস্থ্য</h4>
+          <h4 class="def-card-title en">Health</h4>
+          <p class="def-card-body bn">বিশ্ব স্বাস্থ্য সংস্থার মতে, স্বাস্থ্য হলো সম্পূর্ণ শারীরিক, মানসিক এবং সামাজিক সুস্থতার একটি অবস্থা—যা কেবল রোগ বা দুর্বলতার অনুপস্থিতি নয়।</p>
+          <p class="def-card-body en">According to the World Health Organization, health is defined as a state of complete physical, mental, and social well-being, and not merely the absence of disease or infirmity.</p>
+          <!-- <div class="def-card-tag bn">শারীরিক · মানসিক · সামাজিক</div>
+          <div class="def-card-tag en">Physical · Mental · Social</div> -->
+        </div>
+
+        <div class="def-card fade-up" style="--card-accent:#00897B;--card-bg-light:#E0F2F1;--card-bg-dark:rgba(0,137,123,0.08);">
+          <!-- <div class="def-card-top">
+            <div class="def-card-icon">🌱</div>
+            <div class="def-card-source">WHO</div>
+          </div> -->
+          <h4 class="def-card-title bn">কৈশোরকাল</h4>
+          <h4 class="def-card-title en">Adolescence</h4>
+          <p class="def-card-body bn">বিশ্ব স্বাস্থ্য সংস্থার (WHO) সংজ্ঞা অনুযায়ী, কৈশোরকাল হলো ১০ থেকে ১৯ বছর বয়সের সময়কাল। শৈশব ও যৌবনের সন্ধিক্ষণে দ্রুত ও গুরুত্বপূর্ণ পরিবর্তনের এ সময়ে একজন মানুষ শৈশব থেকে প্রাপ্তবয়স্কতার দিকে অগ্রসর হয়।</p>
+          <p class="def-card-body en">According to the World Health Organization, adolescence is the period from 10 to 19 years of age — a time of rapid and significant change at the crossroads of childhood and adulthood, when a person transitions from childhood to adulthood.</p>
+          <!-- <div class="def-card-age-badge">10 – 19 <span class="bn">বছর</span><span class="en">yrs</span></div> -->
+        </div>
+
+        <div class="def-card fade-up" style="--card-accent:#F57C00;--card-bg-light:#FFF3E0;--card-bg-dark:rgba(245,124,0,0.08);">
+          <!-- <div class="def-card-top">
+            <div class="def-card-icon">🚀</div>
+            <div class="def-card-source">UN</div>
+          </div> -->
+          <h4 class="def-card-title bn">যুব</h4>
+          <h4 class="def-card-title en">Youth</h4>
+          <p class="def-card-body bn">জাতিসংঘের সংজ্ঞা অনুযায়ী, যুব (Youth) বলতে ১৫ থেকে ২৪ বছর বয়সী ব্যক্তিদের বোঝায়। এটি এমন একটি জীবন পর্যায়, যখন একজন ব্যক্তি শৈশবের নির্ভরশীলতা অতিক্রম করে ধীরে ধীরে প্রাপ্তবয়স্ক জীবনের স্বাধীনতা ও দায়িত্বের দিকে অগ্রসর হয়।</p>
+          <p class="def-card-body en">According to the United Nations, youth refers to individuals between the ages of 15 and 24 — the period when a person moves beyond childhood dependence toward the independence of adulthood.</p>
+          <!-- <div class="def-card-age-badge">15 – 24 <span class="bn">বছর</span><span class="en">yrs</span></div> -->
+        </div>
+
+        <div class="def-card fade-up" style="--card-accent:#7B1FA2;--card-bg-light:#F3E5F5;--card-bg-dark:rgba(123,31,162,0.08);">
+          <!-- <div class="def-card-top">
+            <div class="def-card-icon">🌟</div>
+            <div class="def-card-source">WHO</div>
+          </div> -->
+          <h4 class="def-card-title bn">তরুণ জনগোষ্ঠী</h4>
+          <h4 class="def-card-title en">Young People</h4>
+          <p class="def-card-body bn">বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর সংজ্ঞা অনুযায়ী, তরুণ জনগোষ্ঠী বলতে ১০ থেকে ২৪ বছর বয়সী ব্যক্তিদের বোঝায়। এই জনগোষ্ঠীর মধ্যে কৈশোরকালীন (১০–১৯ বছর) এবং যুব (১৫–২৪ বছর) উভয় বয়সের ব্যক্তিরা অন্তর্ভুক্ত।</p>
+          <p class="def-card-body en">According to the World Health Organization, "young people" refers to individuals between the ages of 10 and 24. This age range includes both adolescents (10-19) and youth (15-24).</p>
+          <!-- <div class="def-card-age-badge">10 – 24 <span class="bn">বছর</span><span class="en">yrs</span></div> -->
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PROGRAM PILLARS
+════════════════════════════════════════════ -->
+<section class="section pillars-section" id="pillars">
+  <div class="section-inner">
+    <h2 class="section-title">
+      <span class="bn">তরুণ স্বাস্থ্যদূত কার্যক্রমের মৌলিক উপাদান সমূহ</span>
+      <span class="en">Basic elements of the Young Health Ambassador program</span>
+    </h2>
+
+    <div class="pillars-grid">
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">📚</div>
+        <h3 class="pillar-title bn">স্বাস্থ্য সাক্ষরতা</h3>
+        <h3 class="pillar-title en">Health Literacy</h3>
+        <p class="pillar-desc bn">ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম স্বাস্থ্য ও সুস্থতা বিষয়ক ব্যাপক প্রশিক্ষণের মাধ্যমে তরুণ স্বাস্থ্যদূতদের মৌলিক স্বাস্থ্য সাক্ষরতায় দক্ষ করে তুলবে। এই কর্মসূচি তাদের নির্ভরযোগ্য তথ্যের উৎস প্রদান করবে এবং রোগ প্রতিরোধ ও স্বাস্থ্যকর জীবনযাপন প্রসারে কার্যকর ভূমিকা পালনে সক্ষম করবে।</p>
+        <p class="pillar-desc en">The Young Health Ambassador Program will equip young health ambassadors with basic health literacy through comprehensive training on health and wellness. This program will provide them with reliable sources of information and enable them to play an effective role in disease prevention and promoting healthy lifestyles.</p>
+      </div>
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">💬</div>
+        <h3 class="pillar-title bn">স্বাস্থ্য শিক্ষা ও সচেতনতা</h3>
+        <h3 class="pillar-title en">Health Education and Awareness</h3>
+        <p class="pillar-desc bn">তরুণ স্বাস্থ্যদূতরা প্রশিক্ষণ, সহপাঠ শিক্ষা, মেন্টরশিপ এবং সচেতনতামূলক কার্যক্রমের মাধ্যমে স্বাস্থ্যবিষয়ক সঠিক তথ্য তরুণদের কাছে পৌঁছে দেবে। তারা স্বাস্থ্যকর আচরণ, রোগ প্রতিরোধ এবং সুস্থ জীবনযাপনের গুরুত্ব সম্পর্কে সমবয়সী ও সম্প্রদায়ের সদস্যদের সচেতন করবে। এর ফলে তরুণরা স্বাস্থ্য-সম্পর্কিত বিষয়ে আরও সচেতন হবে এবং নিজেদের ও পরিবারের স্বাস্থ্য সুরক্ষায় ইতিবাচক ভূমিকা পালন করতে সক্ষম হবে।</p>
+        <p class="pillar-desc en">Young health ambassadors will promote health education and awareness through campaigns, training,peer education and mentorship on key health issues. Through this multifaceted effort, they will ensure the accurate dissemination of important health information, thereby helpingyoung people become a health-conscious community through access to accurate health information and improved health literacy.</p>
+      </div>
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">🤝</div>
+        <h3 class="pillar-title bn">পিয়ার-টু-পিয়ার প্রভাব</h3>
+        <h3 class="pillar-title en">Peer-to-Peer Influence</h3>
+        <p class="pillar-desc bn">তরুণদের মধ্যে পারস্পরিক সম্পৃক্ততাই ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রামের মূল চালিকাশক্তি। এই সম্পৃক্ততা ইতিবাচক পরিবর্তনের জন্য একটি শক্তিশালী অনুঘটক হিসেবে কাজ করে। সহপাঠীদের (সমসাময়িক তরুণদের) মধ্যে সহায়ক মেন্টরিং ও রোল মডেলিংকে উৎসাহিত করার মাধ্যমে এই প্রোগ্রাম তরুণদেরকে তাদের সহপাঠীদের মধ্যে স্বাস্থ্যকর আচরণ প্রচারের ক্ষেত্রে অনুঘটক হিসেবে কাজ করতে সক্ষম করবে।</p>
+        <p class="pillar-desc en">Mutual engagement among young people is the core driving force of the Young Health Ambassador Program. This engagement serves as a powerful catalyst for positive change. By encouraging supportive mentoring and role modeling among peers (contemporary youth), the program will enable young people to act as effective agents of change in promoting healthy behaviors among their peers</p>
+      </div>
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">💪</div>
+        <h3 class="pillar-title bn">ক্ষমতায়ন</h3>
+        <h3 class="pillar-title en">Empowerment</h3>
+        <p class="pillar-desc bn">ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম তরুণদের প্রয়োজনীয় দক্ষতা, আত্মবিশ্বাস ও উপকরণ দিয়ে সহায়তা করে, যাতে তারা একটি সৃজনশীল ও সুস্থ ভবিষ্যৎ কর্মশক্তি গড়ে তোলার মাধ্যমে অর্থনৈতিক উন্নয়নে কার্যকর ভূমিকা পালন করতে পারে।</p>
+        <p class="pillar-desc en">Advocacy The Young Health Ambassador Program cultivates young people in such a way that they can bring about policy-level changes by presenting urgent public health priorities. Through strategic engagement with various stakeholders, evidence-based policy advocacy, and participation in law-making processes, this program will play a vital role in strengthening the health system.</p>
+      </div>
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">🏆</div>
+        <h3 class="pillar-title bn">নেতৃত্ব</h3>
+        <h3 class="pillar-title en">Leadership</h3>
+        <p class="pillar-desc bn">তরুণ স্বাস্থ্যদূত কর্মসূচি প্রোগ্রাম তরুণদের এমনভাবে গড়ে তোলে যাতে তারা জরুরি জনস্বাস্থ্য অগ্রাধিকারগুলো তুলে ধরে নীতি পর্যায়ে পরিবর্তনের জন্য অ্যাডভোকেসি করতে পারে। বিভিন্ন স্টেকহোল্ডারের সাথে কৌশলগত সম্পৃক্ততা, প্রমাণভিত্তিক অ্যাডভোকেসি এবং নীতি ও আইন প্রণয়ন প্রক্রিয়ায় অংশগ্রহণের মাধ্যমে এই কর্মসূচি স্বাস্থ্যব্যবস্থা শক্তিশালী করতে গুরুত্বপূর্ণ ভূমিকা পালন করবে।</p>
+        <p class="pillar-desc en">This program develops leadership qualities in young people, so that they can become ethical, compassionate, and inspiring agents of positive change within their youth communities.</p>
+      </div>
+
+      <div class="pillar-card fade-up">
+        <div class="pillar-icon">📢</div>
+        <h3 class="pillar-title bn">এডভোকেসি</h3>
+        <h3 class="pillar-title en">Advocacy</h3>
+        <p class="pillar-desc bn">তরুণ স্বাস্থ্যদূত কর্মসূচি প্রোগ্রাম তরুণদের এমনভাবে গড়ে তোলে যাতে তারা জরুরি জনস্বাস্থ্য অগ্রাধিকারগুলো তুলে ধরে নীতি পর্যায়ে পরিবর্তনের জন্য অ্যাডভোকেসি করতে পারে। বিভিন্ন স্টেকহোল্ডারের সাথে কৌশলগত সম্পৃক্ততা, প্রমাণভিত্তিক অ্যাডভোকেসি এবং নীতি ও আইন প্রণয়ন প্রক্রিয়ায় অংশগ্রহণের মাধ্যমে এই কর্মসূচি স্বাস্থ্যব্যবস্থা শক্তিশালী করতে গুরুত্বপূর্ণ ভূমিকা পালন করবে।</p>
+        <p class="pillar-desc en">Advocacy The Young Health Ambassador Program cultivates young people in such a way that they can bring about policy-level changes by presenting urgent public health priorities. Through strategic engagement with various stakeholders, evidence-based policy advocacy, and participation in law-making processes, this program will play a vital role in strengthening the health system.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     ROLE & RESPONSIBILITIES
+════════════════════════════════════════════ -->
+<section class="section role-section" id="role-details">
+  <div class="section-inner">
+    <h2 class="section-title">
+      <span class="bn">স্বাস্থ্যদূতের ভূমিকা এবং দায়িত্ব</span>
+      <span class="en">Role and Responsibilities of a Health Ambassador</span>
+    </h2>
+
+    <div class="role-cards">
+
+      <div class="role-card fade-up" style="--rc-accent:#1CABE2;--rc-accent2:#00C9B1;">
+        <div class="role-card-header">
+          <div class="role-num"><span class="bn">০১</span><span class="en">01</span></div>
+          <div class="role-header-icon">🌟</div>
+        </div>
+        <div class="role-card-body">
+          <h3 class="role-card-title bn">সমাজে কার্যকর অবদান</h3>
+          <h3 class="role-card-title en">Contributing Effectively to Society</h3>
+          <p class="role-card-desc bn">তরুণ স্বাস্থ্যদূত কর্মসূচিটি তরুণদের স্বাস্থ্য ও সুস্থতা সুরক্ষায় অর্জিত জ্ঞান ও দক্ষতা প্রয়োগে সক্ষম করে, যাতে তারা সমাজে কার্যকর অবদান রাখতে এবং স্বাস্থ্যগত, সামাজিক ও অর্থনৈতিক—এই তিনটি ক্ষেত্রেই ইতিবাচক ফল অর্জনে সহায়তা করতে পারে।</p>
+          <p class="role-card-desc en">The Young Health Ambassador program will enable me to apply the knowledge and skills I have acquired in protecting the health and well-being of young people, allowing me to contribute effectively to society and help achieve the triple benefit — health-related, social, and economic.</p>
+        </div>
+        <!-- <div class="role-card-tag bn">স্বাস্থ্য · সামাজিক · অর্থনৈতিক</div>
+        <div class="role-card-tag en">Health · Social · Economic</div> -->
+      </div>
+
+      <div class="role-card fade-up" style="--rc-accent:#00689D;--rc-accent2:#1CABE2;">
+        <div class="role-card-header">
+          <div class="role-num"><span class="bn">০২</span><span class="en">02</span></div>
+          <div class="role-header-icon">🤝</div>
+        </div>
+        <div class="role-card-body">
+          <h3 class="role-card-title bn">সহকর্মীদের ক্ষমতায়ন</h3>
+          <h3 class="role-card-title en">Empowering Peers</h3>
+          <p class="role-card-desc bn">একজন তরুণ স্বাস্থ্যদূত হিসেবে আমি স্বাস্থ্য উন্নয়ন, রোগ প্রতিরোধ ও সামগ্রিক সুস্থতা সম্পর্কে জ্ঞান বিনিময় করে আমার সহপাঠীদের সার্বিকভাবে সক্ষম করে তুলব, যা তাদের সুস্থ, সুচিন্তিত ও যুক্তিভিত্তিক সিদ্ধান্ত গ্রহণে সহায়তা করবে।</p>
+          <p class="role-card-desc en">As a young health ambassador, I will exchange knowledge on health promotion, disease prevention, and overall well-being, thereby empowering my peers to make healthy, informed, and rational decisions.</p>
+        </div>
+        <!-- <div class="role-card-tag bn">জ্ঞান · সুস্থতা · সিদ্ধান্ত</div>
+        <div class="role-card-tag en">Knowledge · Wellness · Decisions</div> -->
+      </div>
+
+      <div class="role-card fade-up" style="--rc-accent:#0D47A1;--rc-accent2:#1565C0;">
+        <div class="role-card-header">
+          <div class="role-num"><span class="bn">০৩</span><span class="en">03</span></div>
+          <div class="role-header-icon">📢</div>
+        </div>
+        <div class="role-card-body">
+          <h3 class="role-card-title bn">নীতিনির্ধারকদের সম্পৃক্ত করা</h3>
+          <h3 class="role-card-title en">Engaging Policymakers</h3>
+          <p class="role-card-desc bn">অ্যাডভোকেসির মাধ্যমে নীতিনির্ধারক, গুরুত্বপূর্ণ স্টেকহোল্ডার এবং সমাজের প্রভাবশালীদের সম্পৃক্ত করে তরুণদের স্বাস্থ্য অগ্রাধিকার ও সহায়ক নীতি এবং সমন্বিত পদক্ষেপ বাস্তবায়ন নিশ্চিত করব।</p>
+          <p class="role-card-desc en">Through advocacy, I will engage policymakers, key stakeholders, and influential members of society to ensure that young people's health is prioritized and that supportive policies and integrated actions are implemented.</p>
+        </div>
+        <!-- <div class="role-card-tag bn">অ্যাডভোকেসি · নীতি · বাস্তবায়ন</div>
+        <div class="role-card-tag en">Advocacy · Policy · Action</div> -->
+      </div>
+
+      <div class="role-card fade-up" style="--rc-accent:#00897B;--rc-accent2:#26A69A;">
+        <div class="role-card-header">
+          <div class="role-num"><span class="bn">০৪</span><span class="en">04</span></div>
+          <div class="role-header-icon">🌱</div>
+        </div>
+        <div class="role-card-body">
+          <h3 class="role-card-title bn">সমষ্টিগত দায়িত্ববোধ উৎসাহিত করা</h3>
+          <h3 class="role-card-title en">Encouraging Collective Responsibility</h3>
+          <p class="role-card-desc bn">অএকজন স্বাস্থ্যদূত হিসেবে আমি তরুণ সম্প্রদায়ের মধ্যে স্বাস্থ্য সচেতনতা বৃদ্ধিতে সমাজের সব স্তরের সম্মিলিত দায়িত্ববোধ পালনে সক্রিয় ভূমিকা ও কার্যকর পদক্ষেপ গ্রহণে উৎসাহিত করব।</p>
+          <p class="role-card-desc en">As a health ambassador, I will encourage a collective sense of responsibility across all levels of society to raise health awareness within the youth community and promote proactive and effective action.</p>
+        </div>
+        <!-- <div class="role-card-tag bn">সচেতনতা · সম্প্রদায় · পদক্ষেপ</div>
+        <div class="role-card-tag en">Awareness · Community · Action</div> -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HOW IT WORKS – 9 STEPS
+════════════════════════════════════════════ -->
+<section class="section how-section" id="steps">
+  <div class="section-inner">
+
+    <div class="steps-header">
+      <div>
+        <div class="section-label bn">যোগ্যতা ও প্রক্রিয়া</div>
+        <div class="section-label en">Qualifications &amp; Process</div>
+        <h2 class="section-title">
+          <span class="bn">তরুণ স্বাস্থ্যদূত হওয়ার যোগ্যতা ও পদক্ষেপ</span>
+          <span class="en">Qualifications and Steps to Become a Young Health Ambassador</span>
+        </h2>
+      </div>
+      <div class="steps-eligibility fade-up">
+        <div class="elig-icon">🎯</div>
+        <div>
+          <div class="elig-label bn">যোগ্যতার মানদণ্ড</div>
+          <div class="elig-label en">Qualification Criteria</div>
+          <div class="elig-text bn">১০–২৪ বছর বয়সী যেকোনো ব্যক্তি <a href="https://tarun.en.softonic.com/android" target="_blank" rel="noopener">তরুণ</a> স্বাস্থ্যদূত হওয়ার যোগ্য।</div>
+          <div class="elig-text en">Any individual aged 10–24 years is eligible to become a Youth Health Ambassador.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step journey -->
+    <div class="journey">
+
+      <div class="journey-step fade-up" style="--step-color:#1CABE2;--step-bg:#E8F6FC;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০১</span><span class="en">01</span></span>
+          <span class="js-icon">📝</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">অনলাইন নিবন্ধন</h4>
+            <h4 class="js-title en">Online Registration</h4>
+            <p class="js-desc bn">হেলথ অ্যাম্বাসেডর প্রোগ্রামের জন্য অনলাইনে নিবন্ধন করুন।</p>
+            <p class="js-desc en">Online registration for the Health Ambassador Program.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#00689D;--step-bg:#E3F2FD;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০২</span><span class="en">02</span></span>
+          <span class="js-icon">✔️</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">পরিচয় যাচাইকরণ</h4>
+            <h4 class="js-title en">ID Verification</h4>
+            <p class="js-desc bn">আপনার পরিচয় যাচাই করুন এবং অ্যাকাউন্ট নিশ্চিত করুন।</p>
+            <p class="js-desc en">Verify your identity and confirm your account details.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#0D47A1;--step-bg:#E8EAF6;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৩</span><span class="en">03</span></span>
+          <span class="js-icon">🔑</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">ওয়েবসাইট / অ্যাপে লগইন</h4>
+            <h4 class="js-title en">Login to Website / App</h4>
+            <p class="js-desc bn">আপনার নিবন্ধিত অ্যাকাউন্ট দিয়ে প্ল্যাটফর্মে লগইন করুন।</p>
+            <p class="js-desc en">Log in to the platform using your registered account credentials.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#00838F;--step-bg:#E0F7FA;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৪</span><span class="en">04</span></span>
+          <span class="js-icon">📚</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">কোর্স অ্যাক্সেস করুন</h4>
+            <h4 class="js-title en">Access the Course</h4>
+            <p class="js-desc bn">'হেলথ অ্যাম্বাসেডর কোর্স' খুলুন এবং মডিউল শুরু করুন।</p>
+            <p class="js-desc en">Access the 'Health Ambassador Course' and begin the learning modules.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#2E7D32;--step-bg:#E8F5E9;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৫</span><span class="en">05</span></span>
+          <span class="js-icon">🎓</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">কোর্স সম্পন্ন করুন</h4>
+            <h4 class="js-title en">Complete the Course</h4>
+            <p class="js-desc bn">'হেলথ অ্যাম্বাসেডর কোর্স'-এর সকল মডিউল সম্পূর্ণ করুন।</p>
+            <p class="js-desc en">Complete all modules of the 'Health Ambassador Course' at your own pace.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#F57F17;--step-bg:#FFFDE7;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৬</span><span class="en">06</span></span>
+          <span class="js-icon">✅</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">চূড়ান্ত মূল্যায়নে উত্তীর্ণ হন</h4>
+            <h4 class="js-title en">Pass the Final Assessment</h4>
+            <p class="js-desc bn">চূড়ান্ত মূল্যায়নে প্রয়োজনীয় নম্বর অর্জন করুন।</p>
+            <p class="js-desc en">Achieve the required score in the final assessment to qualify.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#6A1B9A;--step-bg:#F3E5F5;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৭</span><span class="en">07</span></span>
+          <span class="js-icon">🏅</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">সার্টিফিকেট গ্রহন</h4>
+            <h4 class="js-title en">Certification</h4>
+            <p class="js-desc bn">সিস্টেম -জেনারেটেড সার্টিফিকেট গ্রহন করুন</p>
+            <p class="js-desc en">Receive your system generated certificate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step fade-up" style="--step-color:#C62828;--step-bg:#FFEBEE;">
+        <div class="js-connector"><div class="js-line"></div></div>
+        <div class="js-bubble">
+          <span class="js-num"><span class="bn">০৮</span><span class="en">08</span></span>
+          <span class="js-icon">🤲</span>
+        </div>
+        <div class="js-card">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">শপথ গ্রহণ</h4>
+            <h4 class="js-title en">Take an Oath</h4>
+            <p class="js-desc bn">তরুণ স্বাস্থ্যদূত হিসেবে আনুষ্ঠানিকভাবে শপথ গ্রহণ করুন।</p>
+            <p class="js-desc en">Formally take the oath as an officially recognized Young Health Ambassador.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-step journey-step--final fade-up" style="--step-color:#1CABE2;--step-bg:#E8F6FC;">
+        <div class="js-connector js-connector--none"></div>
+        <div class="js-bubble js-bubble--final">
+          <span class="js-num"><span class="bn">০৯</span><span class="en">09</span></span>
+          <span class="js-icon">🎖️</span>
+        </div>
+        <div class="js-card js-card--final">
+          <div class="js-card-inner">
+            <h4 class="js-title bn">চূড়ান্ত সার্টিফিকেট গ্রহণ</h4>
+            <h4 class="js-title en">Receive Final Certificate</h4>
+            <p class="js-desc bn">চূড়ান্ত সার্টিফিকেট গ্রহণ করুন। <span class="js-validity bn">কোর্সের মেয়াদ: ২ বছর</span></p>
+            <p class="js-desc en">Receive your final certificate as a certified ambassador. <span class="js-validity en">Course validity: 2 years</span></p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /journey -->
+  </div>
+</section>
+
+<section class="section cta-section" id="join">
+  <div class="section-inner cta-inner">
+    <h2 class="cta-heading">
+      <span class="bn">একজন তরুণ স্বাস্থ্য দূত হোন</span>
+      <span class="en">Be a Young Health Ambassador</span>
+    </h2>
+    <div class="cta-actions">
+      <a href="#" class="cta-btn cta-btn-primary" onclick="openAuth('register');return false;">
+        🚀 <span class="bn">নিবন্ধন</span><span class="en">Register</span>
+      </a>
+      <a href="#" class="cta-btn cta-btn-ghost" onclick="openAuth('login');return false;">
+        🔑 <span class="bn">লগইন</span><span class="en">Login</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     DASHBOARD
+════════════════════════════════════════════ -->
+<section class="section dashboard-section" id="dashboard">
+  <div class="section-inner dash-inner">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <div class="section-label bn">ড্যাশবোর্ড</div>
+        <div class="section-label en">Dashboard</div>
+        <h2 class="dash-title">
+          <span class="bn">তরুণ স্বাস্থ্য দূত কর্মসূচি ড্যাশবোর্ড – বাংলাদেশ</span>
+          <span class="en">Young Health Ambassador Program Dashboard – Bangladesh</span>
+        </h2>
+        <!-- <p class="dash-sub">
+          <span class="bn">তরুণ স্বাস্থ্যদূত কর্মসূচির সারসংক্ষেপ</span>
+          <span class="en">Young Health Ambassador Program Overview</span>
+        </p> -->
+      </div>
+      <!-- <div class="dash-asof">📅
+        <span class="bn">তথ্য হালনাগাদ: ডিসেম্বর ২০২৪</span>
+        <span class="en">Data as of: December 2024</span>
+      </div> -->
+    </div>
+
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon">👥</div>
+        <div>
+          <div class="kpi-label bn">মোট তরুণ স্বাস্থ্যদূত</div><div class="kpi-label en">Total Young Health Ambassadors</div>
+          <div class="kpi-value">195,083</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon">👨</div>
+        <div>
+          <div class="kpi-label bn">পুরুষ</div><div class="kpi-label en">Male</div>
+          <div class="kpi-value">1,538,865</div>
+          <div class="kpi-sub">(37.4%)</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-pink">
+        <div class="kpi-icon">👩</div>
+        <div>
+          <div class="kpi-label bn">নারী</div><div class="kpi-label en">Female</div>
+          <div class="kpi-value">2,579,173</div>
+          <div class="kpi-sub">(62.6%)</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon">🧑‍🤝‍🧑</div>
+        <div>
+          <div class="kpi-label bn">মোট তরুণ সম্পৃক্ত</div><div class="kpi-label en">Total Youth Reached</div>
+          <div class="kpi-value">4,118,038</div>
+        </div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-icon">🏆</div>
+        <div>
+          <div class="kpi-label bn">শীর্ষ বিভাগ</div><div class="kpi-label en">Highest Performing Division</div>
+          <div class="kpi-value">Dhaka</div>
+          <div class="kpi-sub">54,800</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row 1 -->
+    <div class="dash-grid-3">
+      <div class="dash-card">
+        <div class="dash-card-title bn">১. বিভাগ অনুযায়ী তরুণ স্বাস্থ্যদূত</div>
+        <div class="dash-card-title en">1. Young Health Ambassadors by Division</div>
+        <div class="chart-box chart-box-tall"><canvas id="chDivision"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title bn">২.তরুণ স্বাস্থ্যদূত লিঙ্গভিত্তিক উপকারভোগী</div>
+        <div class="dash-card-title en">2.Young Health Ambassadors Beneficiaries by Gender</div>
+        <div class="chart-box chart-box-tall">
+          <canvas id="chGender"></canvas>
+          <div class="donut-center">
+            <small>TOTAL</small><b>4,118,038</b>
+          </div>
+        </div>
+        <div class="dash-ratio">
+          <span class="bn">নারী-পুরুষ অনুপাত: ১.৬৮ : ১</span>
+          <span class="en">Female to Male Ratio: 1.68 : 1</span>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title bn">৩.তরুণ স্বাস্থ্যদূত বয়সভিত্তিক উপকারভোগী</div>
+        <div class="dash-card-title en">3.Young Health Ambassadors Beneficiaries by Age Group</div>
+        <div class="chart-box chart-box-tall">
+          <canvas id="chAge"></canvas>
+          <div class="donut-center">
+            <small>TOTAL</small><b>49,304</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row 2 -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-title bn">৪. মাসিক YHAP নিবন্ধন / সম্পৃক্ততার ধারা</div>
+        <div class="dash-card-title en">4. Monthly YHAP Enrollment / Engagement Trend</div>
+        <div class="chart-box chart-box-tall"><canvas id="chTrend"></canvas></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-title bn">৫. পারফরম্যান্স হাইলাইটস</div>
+        <div class="dash-card-title en">5. Performance Highlights</div>
+        <div class="hl-grid">
+          <div class="hl-card">
+            <div class="hl-head"><span class="hl-badge hl-up">📈</span>
+              <span class="hl-title bn">শীর্ষ ৩ বিভাগ</span><span class="hl-title en">Top 3 Divisions</span></div>
+            <div class="hl-row"><span>1. Dhaka</span><b>54,800</b></div>
+            <div class="hl-row"><span>2. Khulna</span><b>42,706</b></div>
+            <div class="hl-row"><span>3. Barisal</span><b>25,938</b></div>
+          </div>
+          <div class="hl-card">
+            <div class="hl-head"><span class="hl-badge hl-down">📉</span>
+              <span class="hl-title bn">সর্বনিম্ন কভারেজ</span><span class="hl-title en">Lowest Coverage</span></div>
+            <div class="hl-row"><span>1. Mymensingh</span><b>8,673</b></div>
+            <div class="hl-row"><span>2. Sylhet</span><b>11,425</b></div>
+            <div class="hl-row"><span>3. Chittagong</span><b>12,678</b></div>
+          </div>
+          <!-- <div class="hl-card hl-peak">
+            <div class="hl-head" style="justify-content:center"><span class="hl-badge hl-cal">📅</span>
+              <span class="hl-title bn">সর্বোচ্চ মাস</span><span class="hl-title en">Peak Month</span></div>
+            <div class="pk-month">April</div>
+            <div class="pk-num">17,289</div>
+            <div class="pk-cap bn">নিবন্ধন</div><div class="pk-cap en">Enrollments</div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer note -->
+    <!-- <div class="dash-foot">
+      <span class="di">i</span>
+      <span><b>Source:</b> YHAP Program Data</span>
+      <span class="sep"></span>
+      <span><b>Note:</b> <span class="bn">বয়সভিত্তিক তথ্য মোট উপকারভোগীর প্রতিনিধিত্ব করে।</span><span class="en">Age group data represents total beneficiaries by age.</span></span>
+    </div> -->
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     HELPLINES
+════════════════════════════════════════════ -->
+<section class="section helpline-section" id="helplines">
+  <div class="section-inner">
+    <div class="section-label bn">জরুরি হেল্পলাইন</div>
+    <div class="section-label en">Helplines</div>
+    <h2 class="section-title">
+      <span class="bn">জরুরি স্বাস্থ্য ও সহায়তা হেল্পলাইন</span>
+      <span class="en">Emergency Health &amp; Support Helplines</span>
+    </h2>
+    <p class="section-desc">
+      <span class="bn">যেকোনো প্রয়োজনে সরকারের এই জাতীয় হেল্পলাইনগুলোতে ২৪ ঘণ্টা যোগাযোগ করুন।</span>
+      <span class="en">Reach these national government helplines anytime — available 24 hours a day.</span>
+    </p>
+
+    <div class="helpline-grid">
+      <a href="tel:16263" class="helpline-card">
+        <div class="helpline-logo"><img src="images/hl-16263.png" alt="স্বাস্থ্য বাতায়ন 16263" loading="lazy"></div>
+        <div class="helpline-name"><span class="bn">স্বাস্থ্য বাতায়ন</span><span class="en">Shasthyo Batayon</span></div>
+        <div class="helpline-desc"><span class="bn">ডাক্তারের সেবা, ২৪ ঘণ্টা</span><span class="en">Doctor's service, 24 hours</span></div>
+        <span class="helpline-call">📞 16263</span>
+      </a>
+
+      <a href="tel:16767" class="helpline-card">
+        <div class="helpline-logo"><img src="images/hl-16767.png" alt="সুখী পরিবার 16767" loading="lazy"></div>
+        <div class="helpline-name"><span class="bn">সুখী পরিবার</span><span class="en">Shukhi Poribar</span></div>
+        <div class="helpline-desc"><span class="bn">পরিবার পরিকল্পনা অধিদপ্তর</span><span class="en">Directorate of Family Planning</span></div>
+        <span class="helpline-call">📞 16767</span>
+      </a>
+
+      <a href="tel:1098" class="helpline-card">
+        <div class="helpline-logo"><img src="images/hl-1098.png" alt="শিশু হেল্পলাইন 1098" loading="lazy"></div>
+        <div class="helpline-name"><span class="bn">শিশু হেল্পলাইন</span><span class="en">Child Helpline</span></div>
+        <div class="helpline-desc"><span class="bn">শিশুর সহায়তায় ফোন</span><span class="en">Phone support for children</span></div>
+        <span class="helpline-call">📞 1098</span>
+      </a>
+
+      <a href="tel:109" class="helpline-card">
+        <div class="helpline-logo"><img src="images/hl-109.png" alt="নারী ও শিশু সহায়তা 109" loading="lazy"></div>
+        <div class="helpline-name"><span class="bn">নারী ও শিশু সহায়তা</span><span class="en">Women &amp; Children Support</span></div>
+        <div class="helpline-desc"><span class="bn">নির্যাতন প্রতিরোধে · টোল ফ্রি</span><span class="en">Against violence · Toll free</span></div>
+        <span class="helpline-call">📞 109</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-inner">
+     
+      <h2 class="footer-partner-title"><span class="bn">সহযোগিতায় </span> <span class="en">Supported by</span></h2>  
+
+      <div class="footer-partners">
+          <div class="partner-logo">
+              <img src="logos/logo1.jpg" alt="">
+          </div>
+
+          <div class="partner-logo">
+              <img src="logos/logo2.jpg" alt="">
+          </div>
+
+          <div class="partner-logo">
+              <img src="logos/logo3.jpg" alt="">
+          </div>
+
+          <div class="partner-logo">
+              <img src="logos/logo4.jpg" alt="">
+          </div>
+
+          <div class="partner-logo">
+              <img src="logos/logo5.jpg" alt="">
+          </div>
+          <div class="partner-logo">
+              <img src="logos/logo6.jpg" alt="">
+          </div>
+      </div>
+    </div>
+  </div> 
+</footer>
+
+<footer style="background: #fff; padding: 20px 25px;">
+  <div class="footer-inner">
+    <div class="footer-inner">
+    <div class="footer-inner">
+      <div class="footer-partners footer2">
+          <div class="partner-logo">
+              <img src="logos/partner1.png" alt="">
+          </div>
+          <div class="partner-logo">
+              <img src="logos/partner2.png" alt="">
+          </div>
+          <div class="partner-logo">
+              <img src="logos/partner3.png" alt="">
+          </div>
+          <div class="partner-logo">
+              <img src="logos/partner4.png" alt="">
+          </div>
+      </div>
+
+    </div>
+  </div> 
+</footer>
+
+<!-- ════════════════════════════════════════════
+     AUTH MODAL
+════════════════════════════════════════════ -->
+<div class="auth-overlay" id="authOverlay" onclick="handleOverlayClick(event)">
+  <div class="auth-modal" id="authModal">
+
+    <!-- Modal Header -->
+    <div class="auth-modal-head">
+      <div class="auth-modal-logo">
+        <div class="auth-modal-logo-badge">🏥</div>
+        <span class="bn">যুব স্বাস্থ্য দূত কর্মসূচি</span>
+        <span class="en">Young Health Ambassador Program</span>
+      </div>
+      <!-- Login Head -->
+      <div id="headLogin">
+        <div class="auth-modal-title bn">দূত হয়ে উঠুন</div>
+        <div class="auth-modal-title en">Rise as an Ambassador</div>
+        <div class="auth-modal-sub bn">আপনার শেখার যাত্রা চালিয়ে যেতে লগইন করুন</div>
+        <div class="auth-modal-sub en">Login to continue your learning journey</div>
+      </div>
+      <!-- Register Head -->
+      <div id="headRegister" style="display:none">
+        <div class="auth-modal-title bn">যুব স্বাস্থ্য দূত হয়ে উঠুন</div>
+        <div class="auth-modal-title en">Become a Youth Health Ambassador</div>
+        <div class="auth-modal-sub bn">আজই আপনার স্বাস্থ্য শিক্ষার যাত্রা শুরু করুন</div>
+        <div class="auth-modal-sub en">Start your health education journey today</div>
+      </div>
+      <!-- Forgot Head -->
+      <div id="headForgot" style="display:none">
+        <div class="auth-modal-title bn">পাসওয়ার্ড পুনরায় নির্ধারণ করুন</div>
+        <div class="auth-modal-title en">Reset Your Password</div>
+        <div class="auth-modal-sub bn">আপনার নিবন্ধিত ফোন বা ইমেইল দিন</div>
+        <div class="auth-modal-sub en">Enter your registered phone or email</div>
+      </div>
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+    </div>
+
+    <!-- Tabs (hidden on forgot panel) -->
+    <div class="auth-tabs" id="authTabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">
+        <span class="bn">লগইন</span><span class="en">Login</span>
+      </button>
+      <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">
+        <span class="bn">নিবন্ধন</span><span class="en">Register</span>
+      </button>
+    </div>
+
+    <!-- ── LOGIN PANEL ── -->
+    <div class="auth-panel active" id="panelLogin">
+      <div class="auth-field">
+        <label class="auth-label bn">ফোন/ইমেইল</label>
+        <label class="auth-label en">Phone/Email</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="text" placeholder="Phone/Email" id="loginId">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">পাসওয়ার্ড</label>
+        <label class="auth-label en">Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input auth-input-pw" type="password" id="loginPw"
+            placeholder="••••••••">
+          <button class="pw-toggle" onclick="togglePw('loginPw',this)" type="button">👁</button>
+        </div>
+      </div>
+      <button class="auth-submit" type="button" onclick="handleLogin()">
+        <span class="bn">লগইন</span><span class="en">Login</span>
+      </button>
+      <div class="auth-footer-links">
+        <a onclick="showForgot()" class="bn">পাসওয়ার্ড ভুলে গেছেন?</a>
+        <a onclick="showForgot()" class="en">Forgot password?</a>
+      </div>
+      <div class="auth-divider"><span class="bn">অথবা</span><span class="en">or</span></div>
+      <div class="auth-footer-links">
+        <span class="bn">অ্যাকাউন্ট নেই? <a onclick="switchTab('register')">নিবন্ধন করুন</a></span>
+        <span class="en">No account? <a onclick="switchTab('register')">Register</a></span>
+      </div>
+    </div>
+
+    <!-- ── REGISTER PANEL ── -->
+    <div class="auth-panel" id="panelRegister">
+      <div class="auth-field">
+        <label class="auth-label bn">পুরো নাম</label>
+        <label class="auth-label en">Full Name</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="text" placeholder="Roqnuzzaman Rozen" id="regName">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">ফোন</label>
+        <label class="auth-label en">Phone</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="tel" placeholder="+8801XXXXXXXXX" id="regPhone">
+        </div>
+        <div class="auth-hint bn">লগইন ও অ্যাকাউন্ট পুনরুদ্ধারে আপনার ফোন নম্বর ব্যবহৃত হবে।</div>
+        <div class="auth-hint en">Your phone number will be used for login and account recovery.</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">
+          <span class="bn">ইমেইল</span><span class="en">Email</span>
+          <span class="opt bn"> (ঐচ্ছিক)</span><span class="opt en"> (optional)</span>
+        </label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="email" placeholder="your@email.com" id="regEmail">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">পাসওয়ার্ড</label>
+        <label class="auth-label en">Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input auth-input-pw" type="password" id="regPw"
+            placeholder="At least 6 characters">
+          <button class="pw-toggle" onclick="togglePw('regPw',this)" type="button">👁</button>
+        </div>
+        <div class="auth-hint bn">কমপক্ষে ৬ অক্ষরের হতে হবে এবং অন্তত একটি সংখ্যা ও বিশেষ অক্ষর থাকতে হবে।</div>
+        <div class="auth-hint en">At least 6 characters with one number and one special character.</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">পাসওয়ার্ড নিশ্চিত করুন</label>
+        <label class="auth-label en">Confirm Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input auth-input-pw" type="password" id="regPwConfirm"
+            placeholder="Repeat password">
+          <button class="pw-toggle" onclick="togglePw('regPwConfirm',this)" type="button">👁</button>
+        </div>
+      </div>
+      <button class="auth-submit" type="button" onclick="handleRegister()">
+        <span class="bn">অ্যাকাউন্ট তৈরি করুন</span><span class="en">Create Account</span>
+      </button>
+      <div class="auth-divider"><span class="bn">অথবা</span><span class="en">or</span></div>
+      <div class="auth-footer-links">
+        <span class="bn">অ্যাকাউন্ট আছে? <a onclick="switchTab('login')">লগইন</a></span>
+        <span class="en">Already have an account? <a onclick="switchTab('login')">Login</a></span>
+      </div>
+    </div>
+
+    <!-- ── FORGOT PASSWORD PANEL ── -->
+    <div class="forgot-panel" id="panelForgot">
+      <button class="forgot-back" onclick="hideForgot()">
+        ← <span class="bn">লগইনে ফিরুন</span><span class="en">Back to Login</span>
+      </button>
+      <div class="auth-field">
+        <label class="auth-label bn">ফোন অথবা ইমেইল</label>
+        <label class="auth-label en">Phone or Email</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="text" placeholder="+8801XXXXXXXXX or name@example.com" id="forgotId">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">নতুন পাসওয়ার্ড</label>
+        <label class="auth-label en">New Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input auth-input-pw" type="password" id="forgotPw"
+            placeholder="At least 6 characters">
+          <button class="pw-toggle" onclick="togglePw('forgotPw',this)" type="button">👁</button>
+        </div>
+        <div class="auth-hint bn">অন্তত একটি সংখ্যা ও একটি বিশেষ অক্ষর থাকতে হবে।</div>
+        <div class="auth-hint en">Must include at least one number and one special character.</div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label bn">নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+        <label class="auth-label en">Confirm New Password</label>
+        <div class="auth-input-wrap">
+          <input class="auth-input auth-input-pw" type="password" id="forgotPwConfirm"
+            placeholder="Repeat new password">
+          <button class="pw-toggle" onclick="togglePw('forgotPwConfirm',this)" type="button">👁</button>
+        </div>
+      </div>
+      <button class="auth-submit" type="button" onclick="handleForgot()">
+        <span class="bn">পাসওয়ার্ড পরিবর্তন করুন</span><span class="en">Change Password</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ═══════════════════════════════════════
+// LANGUAGE TOGGLE
+// ═══════════════════════════════════════
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`[onclick="setLang('${lang}')"]`).forEach(b => b.classList.add('active'));
+  document.title = lang === 'bn'
+    ? 'YHAP – যুব স্বাস্থ্য দূত কর্মসূচি'
+    : 'YHAP – Young Health Ambassador Program';
+}
+
+// ═══════════════════════════════════════
+// THEME TOGGLE
+// ═══════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelectorAll('#themeBtn').forEach(b => b.textContent = isDark ? '☀️' : '🌙');
+}
+
+// ═══════════════════════════════════════
+// HERO SLIDER — smooth & reliable
+// ═══════════════════════════════════════
+let currentSlide = 0;
+const totalSlides = 3;
+let slideTimer = null;
+let progressStart = null;
+let progressRaf = null;
+const SLIDE_DURATION = 5000;
+
+function goToSlide(n) {
+  const prev = currentSlide;
+  currentSlide = ((n % totalSlides) + totalSlides) % totalSlides;
+  if (prev === currentSlide) return;
+
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+
+  // Outgoing: fade to absolute so it doesn't affect layout height
+  slides[prev].style.position = 'absolute';
+  slides[prev].style.opacity  = '0';
+  slides[prev].style.pointerEvents = 'none';
+  slides[prev].classList.remove('active');
+  dots[prev].classList.remove('active');
+
+  // Incoming
+  slides[currentSlide].style.position = 'relative';
+  slides[currentSlide].style.opacity  = '1';
+  slides[currentSlide].style.pointerEvents = 'all';
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+
+  startProgress();
+}
+
+function startProgress() {
+  cancelAnimationFrame(progressRaf);
+  progressStart = performance.now();
+  const bar = document.getElementById('progressBar');
+  bar.style.transition = 'none';
+  bar.style.width = '0%';
+
+  function tick(now) {
+    const elapsed = now - progressStart;
+    const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+    bar.style.width = pct + '%';
+    if (pct < 100) progressRaf = requestAnimationFrame(tick);
+  }
+  progressRaf = requestAnimationFrame(tick);
+}
+
+function changeSlide(dir) {
+  clearInterval(slideTimer);
+  goToSlide(currentSlide + dir);
+  slideTimer = setInterval(() => goToSlide(currentSlide + 1), SLIDE_DURATION);
+}
+
+function startAutoPlay() {
+  clearInterval(slideTimer);
+  startProgress();
+  slideTimer = setInterval(() => goToSlide(currentSlide + 1), SLIDE_DURATION);
+}
+
+// startAutoPlay();
+
+// ═══════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('overlay').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+  setTimeout(() => { document.getElementById('overlay').style.display = 'none'; }, 300);
+  document.body.style.overflow = '';
+}
+
+function toggleSub(id, e) {
+  e.preventDefault();
+  const sub = document.getElementById(id);
+  sub.classList.toggle('open');
+}
+
+// ═══════════════════════════════════════
+// SCROLL EFFECTS — IntersectionObserver (no scroll jank)
+// ═══════════════════════════════════════
+const scrollTopBtn = document.getElementById('scrollTop');
+
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+// ═══════════════════════════════════════
+// AUTH MODAL
+// ═══════════════════════════════════════
+function openAuth(tab) {
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  switchTab(tab || 'login');
+  hideForgot();
+}
+function closeAuth() {
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('authOverlay')) closeAuth();
+}
+
+function switchTab(tab) {
+  // Panels
+  document.getElementById('panelLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('panelRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('panelForgot').classList.remove('active');
+  // Tabs
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  // Heads
+  document.getElementById('headLogin').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('headRegister').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('headForgot').style.display = 'none';
+  document.getElementById('authTabs').style.display = '';
+}
+
+function showForgot() {
+  document.getElementById('panelLogin').classList.remove('active');
+  document.getElementById('panelForgot').classList.add('active');
+  document.getElementById('headLogin').style.display = 'none';
+  document.getElementById('headForgot').style.display = '';
+  document.getElementById('authTabs').style.display = 'none';
+}
+function hideForgot() {
+  document.getElementById('panelForgot').classList.remove('active');
+  document.getElementById('headForgot').style.display = 'none';
+  document.getElementById('authTabs').style.display = '';
+  switchTab('login');
+}
+
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  const isText = inp.type === 'text';
+  inp.type = isText ? 'password' : 'text';
+  btn.textContent = isText ? '👁' : '🙈';
+}
+
+function handleLogin() {
+  window.location.href = 'dashboard.html';
+}
+function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pw = document.getElementById('regPw').value;
+  const pw2 = document.getElementById('regPwConfirm').value;
+  if (!name || !phone || !pw) { alert('প্রয়োজনীয় তথ্য পূরণ করুন / Fill required fields'); return; }
+  if (pw !== pw2) { alert('পাসওয়ার্ড মিলছে না / Passwords do not match'); return; }
+  alert('নিবন্ধন সফল হয়েছে! / Registration successful!');
+  closeAuth();
+}
+function handleForgot() {
+  const id = document.getElementById('forgotId').value.trim();
+  const pw = document.getElementById('forgotPw').value;
+  const pw2 = document.getElementById('forgotPwConfirm').value;
+  if (!id || !pw) { alert('সকল তথ্য পূরণ করুন / Please fill all fields'); return; }
+  if (pw !== pw2) { alert('পাসওয়ার্ড মিলছে না / Passwords do not match'); return; }
+  alert('পাসওয়ার্ড পরিবর্তন সফল! / Password changed successfully!');
+  closeAuth();
+}
+
+// ESC key closes modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+
+
+setLang('bn'); // Default Bangla
+</script>
+
+<!-- Dashboard charts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<script>
+(function () {
+  if (typeof Chart === 'undefined') return;
+  if (window.ChartDataLabels) Chart.register(window.ChartDataLabels);
+  Chart.defaults.font.family = "'Plus Jakarta Sans','Hind Siliguri',sans-serif";
+  Chart.defaults.plugins.datalabels.display = false; // opt-in per chart
+
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const C = { blue:'#1CABE2', dark:'#00689D', green:'#80BD41', pink:'#EC407A', amber:'#F5A623' };
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const tcol = () => isDark() ? '#93C5DA' : '#3D5A6C';
+  const gcol = () => isDark() ? 'rgba(255,255,255,0.08)' : 'rgba(13,27,42,0.08)';
+  const cardBg = () => getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || '#fff';
+  const charts = [];
+
+  // 1) Division — horizontal bar
+  charts.push(new Chart(document.getElementById('chDivision'), {
+    type: 'bar',
+    data: { labels: ['Dhaka','Khulna','Barisal','Rangpur','Rajshahi','Chittagong','Sylhet','Mymensingh'],
+      datasets: [{ data:[54800,42706,25938,22573,16290,12678,11425,8673],
+        backgroundColor: C.blue, borderRadius: 4, barThickness: 15 }] },
+    options: { indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      layout:{ padding:{ right:30 } },
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{ label:c=>fmt(c.parsed.x) } },
+        datalabels:{ display:true, anchor:'end', align:'end', clamp:true,
+          color:tcol(), font:{weight:700,size:11}, formatter:fmt } },
+      scales:{ x:{ suggestedMax:62000, grid:{color:gcol()},
+          ticks:{ color:tcol(), callback:v=> v>=1000?(v/1000)+'K':v },
+          title:{ display:true, text:'Number of Young Health Ambassadors', color:tcol(), font:{size:11} } },
+        y:{ grid:{display:false}, ticks:{ color:tcol(), font:{weight:600} } } } }
+  }));
+
+  // 2) Gender — doughnut
+  charts.push(new Chart(document.getElementById('chGender'), {
+    type:'doughnut',
+    data:{ labels:['Male: 1,538,865 (37.4%)','Female: 2,579,173 (62.6%)'],
+      datasets:[{ data:[1538865,2579173], backgroundColor:[C.blue,C.pink], borderColor:cardBg(), borderWidth:3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'66%',
+      plugins:{ legend:{ position:'bottom', labels:{ color:tcol(), boxWidth:12, padding:12, font:{size:11} } },
+        tooltip:{ callbacks:{ label:c=>fmt(c.parsed) } },
+        datalabels:{ display:true, color:'#fff', font:{weight:700,size:12},
+          formatter:v=> (v/4118038*100).toFixed(1)+'%' } } }
+  }));
+
+  // 3) Age — doughnut
+  charts.push(new Chart(document.getElementById('chAge'), {
+    type:'doughnut',
+    data:{ labels:['10–14 Years: 20,477 (41.5%)','15–19 Years: 16,389 (33.2%)','20–24 Years: 12,438 (25.2%)'],
+      datasets:[{ data:[20477,16389,12438], backgroundColor:[C.blue,C.green,C.amber], borderColor:cardBg(), borderWidth:3 }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'66%',
+      plugins:{ legend:{ position:'bottom', labels:{ color:tcol(), boxWidth:12, padding:10, font:{size:11} } },
+        tooltip:{ callbacks:{ label:c=>fmt(c.parsed) } },
+        datalabels:{ display:true, color:'#fff', font:{weight:700,size:12},
+          formatter:v=> (v/49304*100).toFixed(1)+'%' } } }
+  }));
+
+  // 4) Monthly trend — line
+  charts.push(new Chart(document.getElementById('chTrend'), {
+    type:'line',
+    data:{ labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      datasets:[{ data:[2738,6729,1028,17289,12736,1058,889,9092,13765,12000,12233,1820],
+        borderColor:C.blue, backgroundColor:'rgba(28,171,226,0.12)', fill:true,
+        tension:0.35, borderWidth:2.5, pointBackgroundColor:C.blue, pointRadius:4, pointHoverRadius:6 }] },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{ label:c=>fmt(c.parsed.y) } },
+        datalabels:{ display:'auto', anchor:'end', align:'top', offset:2,
+          color:tcol(), font:{weight:700,size:10}, formatter:fmt } },
+      scales:{ x:{ grid:{display:false}, ticks:{color:tcol()}, title:{display:true,text:'Month',color:tcol(),font:{size:11}} },
+        y:{ beginAtZero:true, suggestedMax:20000, grid:{color:gcol()},
+          ticks:{ color:tcol(), callback:v=> v>=1000?(v/1000)+'K':v },
+          title:{display:true,text:'Number Enrolled / Engaged',color:tcol(),font:{size:11}} } } }
+  }));
+
+  window.themeDashboardCharts = function () {
+    const tc = tcol(), gc = gcol(), cb = cardBg();
+    charts.forEach(ch => {
+      if (ch.options.scales) Object.values(ch.options.scales).forEach(s => {
+        if (s.ticks) s.ticks.color = tc;
+        if (s.title) s.title.color = tc;
+        if (s.grid && s.grid.display !== false) s.grid.color = gc;
+      });
+      const lg = ch.options.plugins.legend;
+      if (lg && lg.labels) lg.labels.color = tc;
+      if (ch.config.type === 'bar' || ch.config.type === 'line') ch.options.plugins.datalabels.color = tc;
+      if (ch.config.type === 'doughnut') ch.data.datasets[0].borderColor = cb;
+      ch.update();
+    });
+  };
+})();
+</script>
+</body>
+</html>

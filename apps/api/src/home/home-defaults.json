@@ -1,0 +1,779 @@
+{
+  "site": {
+    "brandTitleBn": "তরুণ স্বাস্থ্য দূত কর্মসূচি",
+    "brandTitleEn": "Young Health Ambassador Program",
+    "brandSubtitle": "YHAP · Bangladesh",
+    "logoUrl": "",
+    "showLanguageToggle": true,
+    "showThemeToggle": true,
+    "defaultLanguage": "bn",
+    "loginLabelBn": "লগইন",
+    "loginLabelEn": "Login",
+    "metaTitleBn": "YHAP – যুব স্বাস্থ্য দূত কর্মসূচি",
+    "metaTitleEn": "YHAP – Young Health Ambassador Program",
+    "metaDescriptionBn": "স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় ও ইউনিসেফের যৌথ উদ্যোগ: তরুণ স্বাস্থ্য দূত কর্মসূচি।",
+    "metaDescriptionEn": "A joint initiative of the Ministry of Health and Family Welfare and UNICEF: the Young Health Ambassador Program."
+  },
+  "menu": {
+    "header": [
+      {
+        "labelBn": "প্রথম পাতা",
+        "labelEn": "Home",
+        "url": "/",
+        "children": []
+      },
+      {
+        "labelBn": "পরিচিতি",
+        "labelEn": "About",
+        "url": "#about",
+        "children": []
+      },
+      {
+        "labelBn": "প্রধান উপাদান",
+        "labelEn": "Core Pillars",
+        "url": "#pillars",
+        "children": []
+      },
+      {
+        "labelBn": "ভূমিকা",
+        "labelEn": "Role",
+        "url": "#role-details",
+        "children": []
+      },
+      {
+        "labelBn": "যোগ্যতার মানদণ্ড",
+        "labelEn": "Eligibility Criteria",
+        "url": "#steps",
+        "children": []
+      },
+      {
+        "labelBn": "যোগ দিন",
+        "labelEn": "Join Us",
+        "url": "#join",
+        "children": []
+      },
+      {
+        "labelBn": "ড্যাশবোর্ড",
+        "labelEn": "Dashboard",
+        "url": "#dashboard",
+        "children": []
+      }
+    ],
+    "footer": []
+  },
+  "sections": [
+    {
+      "area": "BODY",
+      "type": "HERO",
+      "anchor": "hero",
+      "titleBn": "[তরুণ](https://tarun.en.softonic.com/android) **স্বাস্থ্য দূত** কর্মসূচি",
+      "titleEn": "Young **Health Ambassador** Program",
+      "bodyBn": "সুস্থ ভবিষ্যৎ গড়তে তরুণদের ক্ষমতায়ন",
+      "bodyEn": "Empowering Young People to Build a Healthier Future.",
+      "imageUrl": "/ambassadors.png",
+      "imageAltEn": "Young Health Ambassadors",
+      "imageAltBn": "Young Health Ambassadors",
+      "settings": {
+        "buttons": []
+      },
+      "items": []
+    },
+    {
+      "area": "BODY",
+      "type": "TEXT_IMAGE",
+      "anchor": "about",
+      "titleBn": "যুব স্বাস্থ্য দূত কর্মসূচি",
+      "titleEn": "Young Health Ambassador Program",
+      "imageUrl": "/images/stages-bn.png",
+      "imageUrlEn": "/images/stages-en.png",
+      "imageAltBn": "তরুণ (১০–২৪ বছর) — কৈশোর থেকে যৌবনের বিভিন্ন ধাপ",
+      "imageAltEn": "Young (10–24 years) — Stages of Adolescence",
+      "settings": {
+        "background": "alt",
+        "cardTitleBn": "কৈশোরের বিভিন্ন ধাপ",
+        "cardTitleEn": "Stages of Adolescence",
+        "noteBn": "কৈশোর থেকে প্রাপ্তবয়স্কে পদার্পণ",
+        "noteEn": "Journey from adolescence to young adulthood"
+      },
+      "items": [
+        {
+          "bodyBn": "ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয় এবং ইউনিসেফের একটি যৌথ উদ্যোগ। এ কর্মসূচির লক্ষ্য তরুণদের মধ্যে স্বাস্থ্য সচেতনতা বৃদ্ধি এবং স্বাস্থ্যকর আচরণ, রোগ প্রতিরোধ ও স্বাস্থ্যবিষয়ক সঠিক তথ্য প্রচারে তাদের জ্ঞান, দক্ষতা ও নেতৃত্বের সক্ষমতা উন্নয়ন করা। এর মাধ্যমে তরুণরা স্বাস্থ্যদূত হিসেবে নিজেদের পরিবার, শিক্ষা প্রতিষ্ঠান এবং সম্প্রদায়ে ইতিবাচক পরিবর্তন আনতে সক্ষম হয়।",
+          "bodyEn": "The Young Health Ambassador Program (YHAP) is a joint initiative of the Ministry of Health and Family Welfare (MoHFW) and UNICEF. The program aims to raise health awareness among young people and strengthen their knowledge, skills, and leadership capacity to promote healthy behaviors, disease prevention, and accurate health information within their families, educational institutions, and communities. Through this initiative, young people are empowered to serve as Health Ambassadors."
+        },
+        {
+          "bodyBn": "এই প্রশিক্ষণ তরুণদের শারীরিক, মানসিক ও সামাজিক সুস্থতা সম্পর্কিত প্রয়োজনীয় জ্ঞান ও দক্ষতা অর্জনে সহায়তা করে। ফলে তারা নিজেদের জীবনে স্বাস্থ্যকর অভ্যাস গড়ে তুলতে, সমবয়সী ও অন্যান্য সদস্যদের ইতিবাচক স্বাস্থ্য আচরণে উদ্বুদ্ধ করতে এবং স্বাস্থ্য ও সুস্থতা উন্নয়নে সক্রিয় ভূমিকা রাখতে পারে।",
+          "bodyEn": "The training equips participants with essential knowledge and skillsabout physical, mental and social well-being, enabling them to adopt healthy practices, motivate their peers and community members to practice positive healthy behaviors, and promote health and well-being in their communities."
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "CARDS",
+      "titleBn": "কৈশোর, যুব ও তরুণ জনগোষ্ঠী",
+      "titleEn": "Adolescence, youth and young adults",
+      "settings": {
+        "variant": "definition",
+        "background": "alt",
+        "columns": 4,
+        "joinPrevious": true
+      },
+      "items": [
+        {
+          "titleBn": "স্বাস্থ্য",
+          "titleEn": "Health",
+          "bodyBn": "বিশ্ব স্বাস্থ্য সংস্থার মতে, স্বাস্থ্য হলো সম্পূর্ণ শারীরিক, মানসিক এবং সামাজিক সুস্থতার একটি অবস্থা—যা কেবল রোগ বা দুর্বলতার অনুপস্থিতি নয়।",
+          "bodyEn": "According to the World Health Organization, health is defined as a state of complete physical, mental, and social well-being, and not merely the absence of disease or infirmity.",
+          "accent": "#1CABE2"
+        },
+        {
+          "titleBn": "কৈশোরকাল",
+          "titleEn": "Adolescence",
+          "bodyBn": "বিশ্ব স্বাস্থ্য সংস্থার (WHO) সংজ্ঞা অনুযায়ী, কৈশোরকাল হলো ১০ থেকে ১৯ বছর বয়সের সময়কাল। শৈশব ও যৌবনের সন্ধিক্ষণে দ্রুত ও গুরুত্বপূর্ণ পরিবর্তনের এ সময়ে একজন মানুষ শৈশব থেকে প্রাপ্তবয়স্কতার দিকে অগ্রসর হয়।",
+          "bodyEn": "According to the World Health Organization, adolescence is the period from 10 to 19 years of age — a time of rapid and significant change at the crossroads of childhood and adulthood, when a person transitions from childhood to adulthood.",
+          "accent": "#00897B"
+        },
+        {
+          "titleBn": "যুব",
+          "titleEn": "Youth",
+          "bodyBn": "জাতিসংঘের সংজ্ঞা অনুযায়ী, যুব (Youth) বলতে ১৫ থেকে ২৪ বছর বয়সী ব্যক্তিদের বোঝায়। এটি এমন একটি জীবন পর্যায়, যখন একজন ব্যক্তি শৈশবের নির্ভরশীলতা অতিক্রম করে ধীরে ধীরে প্রাপ্তবয়স্ক জীবনের স্বাধীনতা ও দায়িত্বের দিকে অগ্রসর হয়।",
+          "bodyEn": "According to the United Nations, youth refers to individuals between the ages of 15 and 24 — the period when a person moves beyond childhood dependence toward the independence of adulthood.",
+          "accent": "#F57C00"
+        },
+        {
+          "titleBn": "তরুণ জনগোষ্ঠী",
+          "titleEn": "Young People",
+          "bodyBn": "বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর সংজ্ঞা অনুযায়ী, তরুণ জনগোষ্ঠী বলতে ১০ থেকে ২৪ বছর বয়সী ব্যক্তিদের বোঝায়। এই জনগোষ্ঠীর মধ্যে কৈশোরকালীন (১০–১৯ বছর) এবং যুব (১৫–২৪ বছর) উভয় বয়সের ব্যক্তিরা অন্তর্ভুক্ত।",
+          "bodyEn": "According to the World Health Organization, \"young people\" refers to individuals between the ages of 10 and 24. This age range includes both adolescents (10-19) and youth (15-24).",
+          "accent": "#7B1FA2"
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "CARDS",
+      "anchor": "pillars",
+      "titleBn": "তরুণ স্বাস্থ্যদূত কার্যক্রমের মৌলিক উপাদান সমূহ",
+      "titleEn": "Basic elements of the Young Health Ambassador program",
+      "settings": {
+        "variant": "pillar",
+        "background": "plain",
+        "columns": 3
+      },
+      "items": [
+        {
+          "icon": "📚",
+          "titleBn": "স্বাস্থ্য সাক্ষরতা",
+          "titleEn": "Health Literacy",
+          "bodyBn": "ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম স্বাস্থ্য ও সুস্থতা বিষয়ক ব্যাপক প্রশিক্ষণের মাধ্যমে তরুণ স্বাস্থ্যদূতদের মৌলিক স্বাস্থ্য সাক্ষরতায় দক্ষ করে তুলবে। এই কর্মসূচি তাদের নির্ভরযোগ্য তথ্যের উৎস প্রদান করবে এবং রোগ প্রতিরোধ ও স্বাস্থ্যকর জীবনযাপন প্রসারে কার্যকর ভূমিকা পালনে সক্ষম করবে।",
+          "bodyEn": "The Young Health Ambassador Program will equip young health ambassadors with basic health literacy through comprehensive training on health and wellness. This program will provide them with reliable sources of information and enable them to play an effective role in disease prevention and promoting healthy lifestyles."
+        },
+        {
+          "icon": "💬",
+          "titleBn": "স্বাস্থ্য শিক্ষা ও সচেতনতা",
+          "titleEn": "Health Education and Awareness",
+          "bodyBn": "তরুণ স্বাস্থ্যদূতরা প্রশিক্ষণ, সহপাঠ শিক্ষা, মেন্টরশিপ এবং সচেতনতামূলক কার্যক্রমের মাধ্যমে স্বাস্থ্যবিষয়ক সঠিক তথ্য তরুণদের কাছে পৌঁছে দেবে। তারা স্বাস্থ্যকর আচরণ, রোগ প্রতিরোধ এবং সুস্থ জীবনযাপনের গুরুত্ব সম্পর্কে সমবয়সী ও সম্প্রদায়ের সদস্যদের সচেতন করবে। এর ফলে তরুণরা স্বাস্থ্য-সম্পর্কিত বিষয়ে আরও সচেতন হবে এবং নিজেদের ও পরিবারের স্বাস্থ্য সুরক্ষায় ইতিবাচক ভূমিকা পালন করতে সক্ষম হবে।",
+          "bodyEn": "Young health ambassadors will promote health education and awareness through campaigns, training,peer education and mentorship on key health issues. Through this multifaceted effort, they will ensure the accurate dissemination of important health information, thereby helpingyoung people become a health-conscious community through access to accurate health information and improved health literacy."
+        },
+        {
+          "icon": "🤝",
+          "titleBn": "পিয়ার-টু-পিয়ার প্রভাব",
+          "titleEn": "Peer-to-Peer Influence",
+          "bodyBn": "তরুণদের মধ্যে পারস্পরিক সম্পৃক্ততাই ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রামের মূল চালিকাশক্তি। এই সম্পৃক্ততা ইতিবাচক পরিবর্তনের জন্য একটি শক্তিশালী অনুঘটক হিসেবে কাজ করে। সহপাঠীদের (সমসাময়িক তরুণদের) মধ্যে সহায়ক মেন্টরিং ও রোল মডেলিংকে উৎসাহিত করার মাধ্যমে এই প্রোগ্রাম তরুণদেরকে তাদের সহপাঠীদের মধ্যে স্বাস্থ্যকর আচরণ প্রচারের ক্ষেত্রে অনুঘটক হিসেবে কাজ করতে সক্ষম করবে।",
+          "bodyEn": "Mutual engagement among young people is the core driving force of the Young Health Ambassador Program. This engagement serves as a powerful catalyst for positive change. By encouraging supportive mentoring and role modeling among peers (contemporary youth), the program will enable young people to act as effective agents of change in promoting healthy behaviors among their peers"
+        },
+        {
+          "icon": "💪",
+          "titleBn": "ক্ষমতায়ন",
+          "titleEn": "Empowerment",
+          "bodyBn": "ইয়াং হেলথ অ্যাম্বাসেডর প্রোগ্রাম তরুণদের প্রয়োজনীয় দক্ষতা, আত্মবিশ্বাস ও উপকরণ দিয়ে সহায়তা করে, যাতে তারা একটি সৃজনশীল ও সুস্থ ভবিষ্যৎ কর্মশক্তি গড়ে তোলার মাধ্যমে অর্থনৈতিক উন্নয়নে কার্যকর ভূমিকা পালন করতে পারে।",
+          "bodyEn": "Advocacy The Young Health Ambassador Program cultivates young people in such a way that they can bring about policy-level changes by presenting urgent public health priorities. Through strategic engagement with various stakeholders, evidence-based policy advocacy, and participation in law-making processes, this program will play a vital role in strengthening the health system."
+        },
+        {
+          "icon": "🏆",
+          "titleBn": "নেতৃত্ব",
+          "titleEn": "Leadership",
+          "bodyBn": "তরুণ স্বাস্থ্যদূত কর্মসূচি প্রোগ্রাম তরুণদের এমনভাবে গড়ে তোলে যাতে তারা জরুরি জনস্বাস্থ্য অগ্রাধিকারগুলো তুলে ধরে নীতি পর্যায়ে পরিবর্তনের জন্য অ্যাডভোকেসি করতে পারে। বিভিন্ন স্টেকহোল্ডারের সাথে কৌশলগত সম্পৃক্ততা, প্রমাণভিত্তিক অ্যাডভোকেসি এবং নীতি ও আইন প্রণয়ন প্রক্রিয়ায় অংশগ্রহণের মাধ্যমে এই কর্মসূচি স্বাস্থ্যব্যবস্থা শক্তিশালী করতে গুরুত্বপূর্ণ ভূমিকা পালন করবে।",
+          "bodyEn": "This program develops leadership qualities in young people, so that they can become ethical, compassionate, and inspiring agents of positive change within their youth communities."
+        },
+        {
+          "icon": "📢",
+          "titleBn": "এডভোকেসি",
+          "titleEn": "Advocacy",
+          "bodyBn": "তরুণ স্বাস্থ্যদূত কর্মসূচি প্রোগ্রাম তরুণদের এমনভাবে গড়ে তোলে যাতে তারা জরুরি জনস্বাস্থ্য অগ্রাধিকারগুলো তুলে ধরে নীতি পর্যায়ে পরিবর্তনের জন্য অ্যাডভোকেসি করতে পারে। বিভিন্ন স্টেকহোল্ডারের সাথে কৌশলগত সম্পৃক্ততা, প্রমাণভিত্তিক অ্যাডভোকেসি এবং নীতি ও আইন প্রণয়ন প্রক্রিয়ায় অংশগ্রহণের মাধ্যমে এই কর্মসূচি স্বাস্থ্যব্যবস্থা শক্তিশালী করতে গুরুত্বপূর্ণ ভূমিকা পালন করবে।",
+          "bodyEn": "Advocacy The Young Health Ambassador Program cultivates young people in such a way that they can bring about policy-level changes by presenting urgent public health priorities. Through strategic engagement with various stakeholders, evidence-based policy advocacy, and participation in law-making processes, this program will play a vital role in strengthening the health system."
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "CARDS",
+      "anchor": "role-details",
+      "titleBn": "স্বাস্থ্যদূতের ভূমিকা এবং দায়িত্ব",
+      "titleEn": "Role and Responsibilities of a Health Ambassador",
+      "settings": {
+        "variant": "role",
+        "background": "alt",
+        "columns": 2
+      },
+      "items": [
+        {
+          "icon": "🌟",
+          "titleBn": "সমাজে কার্যকর অবদান",
+          "titleEn": "Contributing Effectively to Society",
+          "bodyBn": "তরুণ স্বাস্থ্যদূত কর্মসূচিটি তরুণদের স্বাস্থ্য ও সুস্থতা সুরক্ষায় অর্জিত জ্ঞান ও দক্ষতা প্রয়োগে সক্ষম করে, যাতে তারা সমাজে কার্যকর অবদান রাখতে এবং স্বাস্থ্যগত, সামাজিক ও অর্থনৈতিক—এই তিনটি ক্ষেত্রেই ইতিবাচক ফল অর্জনে সহায়তা করতে পারে।",
+          "bodyEn": "The Young Health Ambassador program will enable me to apply the knowledge and skills I have acquired in protecting the health and well-being of young people, allowing me to contribute effectively to society and help achieve the triple benefit — health-related, social, and economic.",
+          "accent": "#1CABE2",
+          "accent2": "#00C9B1"
+        },
+        {
+          "icon": "🤝",
+          "titleBn": "সহকর্মীদের ক্ষমতায়ন",
+          "titleEn": "Empowering Peers",
+          "bodyBn": "একজন তরুণ স্বাস্থ্যদূত হিসেবে আমি স্বাস্থ্য উন্নয়ন, রোগ প্রতিরোধ ও সামগ্রিক সুস্থতা সম্পর্কে জ্ঞান বিনিময় করে আমার সহপাঠীদের সার্বিকভাবে সক্ষম করে তুলব, যা তাদের সুস্থ, সুচিন্তিত ও যুক্তিভিত্তিক সিদ্ধান্ত গ্রহণে সহায়তা করবে।",
+          "bodyEn": "As a young health ambassador, I will exchange knowledge on health promotion, disease prevention, and overall well-being, thereby empowering my peers to make healthy, informed, and rational decisions.",
+          "accent": "#00689D",
+          "accent2": "#1CABE2"
+        },
+        {
+          "icon": "📢",
+          "titleBn": "নীতিনির্ধারকদের সম্পৃক্ত করা",
+          "titleEn": "Engaging Policymakers",
+          "bodyBn": "অ্যাডভোকেসির মাধ্যমে নীতিনির্ধারক, গুরুত্বপূর্ণ স্টেকহোল্ডার এবং সমাজের প্রভাবশালীদের সম্পৃক্ত করে তরুণদের স্বাস্থ্য অগ্রাধিকার ও সহায়ক নীতি এবং সমন্বিত পদক্ষেপ বাস্তবায়ন নিশ্চিত করব।",
+          "bodyEn": "Through advocacy, I will engage policymakers, key stakeholders, and influential members of society to ensure that young people's health is prioritized and that supportive policies and integrated actions are implemented.",
+          "accent": "#0D47A1",
+          "accent2": "#1565C0"
+        },
+        {
+          "icon": "🌱",
+          "titleBn": "সমষ্টিগত দায়িত্ববোধ উৎসাহিত করা",
+          "titleEn": "Encouraging Collective Responsibility",
+          "bodyBn": "অএকজন স্বাস্থ্যদূত হিসেবে আমি তরুণ সম্প্রদায়ের মধ্যে স্বাস্থ্য সচেতনতা বৃদ্ধিতে সমাজের সব স্তরের সম্মিলিত দায়িত্ববোধ পালনে সক্রিয় ভূমিকা ও কার্যকর পদক্ষেপ গ্রহণে উৎসাহিত করব।",
+          "bodyEn": "As a health ambassador, I will encourage a collective sense of responsibility across all levels of society to raise health awareness within the youth community and promote proactive and effective action.",
+          "accent": "#00897B",
+          "accent2": "#26A69A"
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "STEPS",
+      "anchor": "steps",
+      "labelBn": "যোগ্যতা ও প্রক্রিয়া",
+      "labelEn": "Qualifications & Process",
+      "titleBn": "তরুণ স্বাস্থ্যদূত হওয়ার যোগ্যতা ও পদক্ষেপ",
+      "titleEn": "Qualifications and Steps to Become a Young Health Ambassador",
+      "settings": {
+        "background": "plain",
+        "callout": {
+          "icon": "🎯",
+          "labelBn": "যোগ্যতার মানদণ্ড",
+          "labelEn": "Qualification Criteria",
+          "textBn": "১০–২৪ বছর বয়সী যেকোনো ব্যক্তি [তরুণ](https://tarun.en.softonic.com/android) স্বাস্থ্যদূত হওয়ার যোগ্য।",
+          "textEn": "Any individual aged 10–24 years is eligible to become a Youth Health Ambassador."
+        }
+      },
+      "items": [
+        {
+          "icon": "📝",
+          "titleBn": "অনলাইন নিবন্ধন",
+          "titleEn": "Online Registration",
+          "bodyBn": "হেলথ অ্যাম্বাসেডর প্রোগ্রামের জন্য অনলাইনে নিবন্ধন করুন।",
+          "bodyEn": "Online registration for the Health Ambassador Program.",
+          "accent": "#1CABE2",
+          "data": {}
+        },
+        {
+          "icon": "✔️",
+          "titleBn": "পরিচয় যাচাইকরণ",
+          "titleEn": "ID Verification",
+          "bodyBn": "আপনার পরিচয় যাচাই করুন এবং অ্যাকাউন্ট নিশ্চিত করুন।",
+          "bodyEn": "Verify your identity and confirm your account details.",
+          "accent": "#00689D",
+          "data": {}
+        },
+        {
+          "icon": "🔑",
+          "titleBn": "ওয়েবসাইট / অ্যাপে লগইন",
+          "titleEn": "Login to Website / App",
+          "bodyBn": "আপনার নিবন্ধিত অ্যাকাউন্ট দিয়ে প্ল্যাটফর্মে লগইন করুন।",
+          "bodyEn": "Log in to the platform using your registered account credentials.",
+          "accent": "#0D47A1",
+          "data": {}
+        },
+        {
+          "icon": "📚",
+          "titleBn": "কোর্স অ্যাক্সেস করুন",
+          "titleEn": "Access the Course",
+          "bodyBn": "'হেলথ অ্যাম্বাসেডর কোর্স' খুলুন এবং মডিউল শুরু করুন।",
+          "bodyEn": "Access the 'Health Ambassador Course' and begin the learning modules.",
+          "accent": "#00838F",
+          "data": {}
+        },
+        {
+          "icon": "🎓",
+          "titleBn": "কোর্স সম্পন্ন করুন",
+          "titleEn": "Complete the Course",
+          "bodyBn": "'হেলথ অ্যাম্বাসেডর কোর্স'-এর সকল মডিউল সম্পূর্ণ করুন।",
+          "bodyEn": "Complete all modules of the 'Health Ambassador Course' at your own pace.",
+          "accent": "#2E7D32",
+          "data": {}
+        },
+        {
+          "icon": "✅",
+          "titleBn": "চূড়ান্ত মূল্যায়নে উত্তীর্ণ হন",
+          "titleEn": "Pass the Final Assessment",
+          "bodyBn": "চূড়ান্ত মূল্যায়নে প্রয়োজনীয় নম্বর অর্জন করুন।",
+          "bodyEn": "Achieve the required score in the final assessment to qualify.",
+          "accent": "#F57F17",
+          "data": {}
+        },
+        {
+          "icon": "🏅",
+          "titleBn": "সার্টিফিকেট গ্রহন",
+          "titleEn": "Certification",
+          "bodyBn": "সিস্টেম -জেনারেটেড সার্টিফিকেট গ্রহন করুন",
+          "bodyEn": "Receive your system generated certificate.",
+          "accent": "#6A1B9A",
+          "data": {}
+        },
+        {
+          "icon": "🤲",
+          "titleBn": "শপথ গ্রহণ",
+          "titleEn": "Take an Oath",
+          "bodyBn": "তরুণ স্বাস্থ্যদূত হিসেবে আনুষ্ঠানিকভাবে শপথ গ্রহণ করুন।",
+          "bodyEn": "Formally take the oath as an officially recognized Young Health Ambassador.",
+          "accent": "#C62828",
+          "data": {}
+        },
+        {
+          "icon": "🎖️",
+          "titleBn": "চূড়ান্ত সার্টিফিকেট গ্রহণ",
+          "titleEn": "Receive Final Certificate",
+          "bodyBn": "চূড়ান্ত সার্টিফিকেট গ্রহণ করুন।",
+          "bodyEn": "Receive your final certificate as a certified ambassador.",
+          "accent": "#1CABE2",
+          "data": {
+            "final": true,
+            "badgeBn": "কোর্সের মেয়াদ: ২ বছর",
+            "badgeEn": "Course validity: 2 years"
+          }
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "CTA",
+      "anchor": "join",
+      "titleBn": "একজন তরুণ স্বাস্থ্য দূত হোন",
+      "titleEn": "Be a Young Health Ambassador",
+      "settings": {},
+      "items": [
+        {
+          "icon": "🚀",
+          "titleBn": "নিবন্ধন",
+          "titleEn": "Register",
+          "url": "/register",
+          "data": {
+            "style": "primary"
+          }
+        },
+        {
+          "icon": "🔑",
+          "titleBn": "লগইন",
+          "titleEn": "Login",
+          "url": "/login",
+          "data": {
+            "style": "ghost"
+          }
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "DASHBOARD",
+      "anchor": "dashboard",
+      "labelBn": "ড্যাশবোর্ড",
+      "labelEn": "Dashboard",
+      "titleBn": "তরুণ স্বাস্থ্য দূত কর্মসূচি ড্যাশবোর্ড – বাংলাদেশ",
+      "titleEn": "Young Health Ambassador Program Dashboard – Bangladesh",
+      "settings": {
+        "background": "plain"
+      },
+      "items": [
+        {
+          "icon": "👥",
+          "titleBn": "মোট তরুণ স্বাস্থ্যদূত",
+          "titleEn": "Total Young Health Ambassadors",
+          "data": {
+            "kind": "kpi",
+            "color": "blue",
+            "source": "manual",
+            "value": "195,083",
+            "sub": ""
+          }
+        },
+        {
+          "icon": "👨",
+          "titleBn": "পুরুষ",
+          "titleEn": "Male",
+          "data": {
+            "kind": "kpi",
+            "color": "green",
+            "source": "manual",
+            "value": "1,538,865",
+            "sub": "(37.4%)"
+          }
+        },
+        {
+          "icon": "👩",
+          "titleBn": "নারী",
+          "titleEn": "Female",
+          "data": {
+            "kind": "kpi",
+            "color": "pink",
+            "source": "manual",
+            "value": "2,579,173",
+            "sub": "(62.6%)"
+          }
+        },
+        {
+          "icon": "🧑‍🤝‍🧑",
+          "titleBn": "মোট তরুণ সম্পৃক্ত",
+          "titleEn": "Total Youth Reached",
+          "data": {
+            "kind": "kpi",
+            "color": "purple",
+            "source": "manual",
+            "value": "4,118,038",
+            "sub": ""
+          }
+        },
+        {
+          "icon": "🏆",
+          "titleBn": "শীর্ষ বিভাগ",
+          "titleEn": "Highest Performing Division",
+          "data": {
+            "kind": "kpi",
+            "color": "amber",
+            "source": "manual",
+            "value": "Dhaka",
+            "sub": "54,800"
+          }
+        },
+        {
+          "titleBn": "১. বিভাগ অনুযায়ী তরুণ স্বাস্থ্যদূত",
+          "titleEn": "1. Young Health Ambassadors by Division",
+          "data": {
+            "kind": "chart",
+            "chart": "division",
+            "source": "manual",
+            "rows": [
+              {
+                "label": "Dhaka",
+                "value": 54800
+              },
+              {
+                "label": "Khulna",
+                "value": 42706
+              },
+              {
+                "label": "Barisal",
+                "value": 25938
+              },
+              {
+                "label": "Rangpur",
+                "value": 22573
+              },
+              {
+                "label": "Rajshahi",
+                "value": 16290
+              },
+              {
+                "label": "Chittagong",
+                "value": 12678
+              },
+              {
+                "label": "Sylhet",
+                "value": 11425
+              },
+              {
+                "label": "Mymensingh",
+                "value": 8673
+              }
+            ],
+            "yTitle": "Number of Young Health Ambassadors"
+          }
+        },
+        {
+          "titleBn": "২.তরুণ স্বাস্থ্যদূত লিঙ্গভিত্তিক উপকারভোগী",
+          "titleEn": "2.Young Health Ambassadors Beneficiaries by Gender",
+          "data": {
+            "kind": "chart",
+            "chart": "gender",
+            "source": "manual",
+            "rows": [
+              {
+                "label": "Male",
+                "value": 1538865
+              },
+              {
+                "label": "Female",
+                "value": 2579173
+              }
+            ],
+            "noteBn": "নারী-পুরুষ অনুপাত: ১.৬৮ : ১",
+            "noteEn": "Female to Male Ratio: 1.68 : 1"
+          }
+        },
+        {
+          "titleBn": "৩.তরুণ স্বাস্থ্যদূত বয়সভিত্তিক উপকারভোগী",
+          "titleEn": "3.Young Health Ambassadors Beneficiaries by Age Group",
+          "data": {
+            "kind": "chart",
+            "chart": "age",
+            "source": "manual",
+            "rows": [
+              {
+                "label": "10–14 Years",
+                "value": 20477
+              },
+              {
+                "label": "15–19 Years",
+                "value": 16389
+              },
+              {
+                "label": "20–24 Years",
+                "value": 12438
+              }
+            ]
+          }
+        },
+        {
+          "titleBn": "৪. মাসিক YHAP নিবন্ধন / সম্পৃক্ততার ধারা",
+          "titleEn": "4. Monthly YHAP Enrollment / Engagement Trend",
+          "data": {
+            "kind": "chart",
+            "chart": "trend",
+            "source": "manual",
+            "rows": [
+              {
+                "label": "Jan",
+                "value": 2738
+              },
+              {
+                "label": "Feb",
+                "value": 6729
+              },
+              {
+                "label": "Mar",
+                "value": 1028
+              },
+              {
+                "label": "Apr",
+                "value": 17289
+              },
+              {
+                "label": "May",
+                "value": 12736
+              },
+              {
+                "label": "Jun",
+                "value": 1058
+              },
+              {
+                "label": "Jul",
+                "value": 889
+              },
+              {
+                "label": "Aug",
+                "value": 9092
+              },
+              {
+                "label": "Sep",
+                "value": 13765
+              },
+              {
+                "label": "Oct",
+                "value": 12000
+              },
+              {
+                "label": "Nov",
+                "value": 12233
+              },
+              {
+                "label": "Dec",
+                "value": 1820
+              }
+            ],
+            "xTitle": "Month",
+            "yTitle": "Number Enrolled / Engaged"
+          }
+        },
+        {
+          "titleBn": "৫. পারফরম্যান্স হাইলাইটস",
+          "titleEn": "5. Performance Highlights",
+          "data": {
+            "kind": "highlights",
+            "source": "manual",
+            "topTitleBn": "শীর্ষ ৩ বিভাগ",
+            "topTitleEn": "Top 3 Divisions",
+            "top": [
+              {
+                "label": "Dhaka",
+                "value": 54800
+              },
+              {
+                "label": "Khulna",
+                "value": 42706
+              },
+              {
+                "label": "Barisal",
+                "value": 25938
+              }
+            ],
+            "bottomTitleBn": "সর্বনিম্ন কভারেজ",
+            "bottomTitleEn": "Lowest Coverage",
+            "bottom": [
+              {
+                "label": "Mymensingh",
+                "value": 8673
+              },
+              {
+                "label": "Sylhet",
+                "value": 11425
+              },
+              {
+                "label": "Chittagong",
+                "value": 12678
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "area": "BODY",
+      "type": "CONTACTS",
+      "anchor": "helplines",
+      "labelBn": "জরুরি হেল্পলাইন",
+      "labelEn": "Helplines",
+      "titleBn": "জরুরি স্বাস্থ্য ও সহায়তা হেল্পলাইন",
+      "titleEn": "Emergency Health & Support Helplines",
+      "bodyBn": "যেকোনো প্রয়োজনে সরকারের এই জাতীয় হেল্পলাইনগুলোতে ২৪ ঘণ্টা যোগাযোগ করুন।",
+      "bodyEn": "Reach these national government helplines anytime — available 24 hours a day.",
+      "settings": {
+        "background": "plain"
+      },
+      "items": [
+        {
+          "imageUrl": "/images/hl-16263.png",
+          "imageAlt": "স্বাস্থ্য বাতায়ন 16263",
+          "titleBn": "স্বাস্থ্য বাতায়ন",
+          "titleEn": "Shasthyo Batayon",
+          "bodyBn": "ডাক্তারের সেবা, ২৪ ঘণ্টা",
+          "bodyEn": "Doctor's service, 24 hours",
+          "url": "tel:16263",
+          "data": {
+            "phone": "16263"
+          }
+        },
+        {
+          "imageUrl": "/images/hl-16767.png",
+          "imageAlt": "সুখী পরিবার 16767",
+          "titleBn": "সুখী পরিবার",
+          "titleEn": "Shukhi Poribar",
+          "bodyBn": "পরিবার পরিকল্পনা অধিদপ্তর",
+          "bodyEn": "Directorate of Family Planning",
+          "url": "tel:16767",
+          "data": {
+            "phone": "16767"
+          }
+        },
+        {
+          "imageUrl": "/images/hl-1098.png",
+          "imageAlt": "শিশু হেল্পলাইন 1098",
+          "titleBn": "শিশু হেল্পলাইন",
+          "titleEn": "Child Helpline",
+          "bodyBn": "শিশুর সহায়তায় ফোন",
+          "bodyEn": "Phone support for children",
+          "url": "tel:1098",
+          "data": {
+            "phone": "1098"
+          }
+        },
+        {
+          "imageUrl": "/images/hl-109.png",
+          "imageAlt": "নারী ও শিশু সহায়তা 109",
+          "titleBn": "নারী ও শিশু সহায়তা",
+          "titleEn": "Women & Children Support",
+          "bodyBn": "নির্যাতন প্রতিরোধে · টোল ফ্রি",
+          "bodyEn": "Against violence · Toll free",
+          "url": "tel:109",
+          "data": {
+            "phone": "109"
+          }
+        }
+      ]
+    },
+    {
+      "area": "FOOTER",
+      "type": "LOGOS",
+      "titleBn": "সহযোগিতায়",
+      "titleEn": "Supported by",
+      "settings": {
+        "style": "dark"
+      },
+      "items": [
+        {
+          "imageUrl": "/logos/logo1.jpg",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/logo2.jpg",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/logo3.jpg",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/logo4.jpg",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/logo5.jpg",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/logo6.jpg",
+          "imageAlt": ""
+        }
+      ]
+    },
+    {
+      "area": "FOOTER",
+      "type": "LOGOS",
+      "settings": {
+        "style": "light"
+      },
+      "items": [
+        {
+          "imageUrl": "/logos/partner1.png",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/partner2.png",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/partner3.png",
+          "imageAlt": ""
+        },
+        {
+          "imageUrl": "/logos/partner4.png",
+          "imageAlt": ""
+        }
+      ]
+    }
+  ]
+}

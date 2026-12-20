@@ -1,0 +1,17 @@
+/ambassadors.png
+/images/hl-109.png
+/images/hl-1098.png
+/images/hl-16263.png
+/images/hl-16767.png
+/images/stages-bn.png
+/images/stages-en.png
+/logos/logo1.jpg
+/logos/logo2.jpg
+/logos/logo3.jpg
+/logos/logo4.jpg
+/logos/logo5.jpg
+/logos/logo6.jpg
+/logos/partner1.png
+/logos/partner2.png
+/logos/partner3.png
+/logos/partner4.png

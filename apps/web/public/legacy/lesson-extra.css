@@ -1,0 +1,95 @@
+.lesson5-intro-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0 auto;
+      width: 275px;
+      height: 275px;
+      padding: clamp(24px, 5vw, 40px);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 100%);
+      box-shadow: 0 8px 24px rgba(192, 108, 132, 0.3);
+    }
+
+    .grid_child {
+      grid-template-columns: 1fr 2fr;  /* Default mobile */
+    }
+    @media  (max-width: 400px) {
+      .grid_child  {
+        grid-template-columns: 1fr; /* Large container layout */
+      }
+    }
+    
+    .lesson5-intro-icon {
+      font-size: clamp(48px, 12vw, 72px);
+      margin-bottom: clamp(12px, 2vw, 20px);
+    }
+    
+    .lesson5-intro-text {
+      font-size: clamp(14px, 3vw, 18px);
+      line-height: 1.4;
+      margin: 0;
+      color: #ffffff;
+    }
+    
+    .lesson5-chart-container {
+      min-height: clamp(300px, 60vw, 500px);
+      max-height: 500px;
+    }
+    
+    @media (max-width: 768px) {
+      .lesson5-chart-container {
+        min-height: clamp(280px, 70vw, 400px);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .lesson5-intro-box {
+        width: min(95%, 300px);
+        padding: clamp(20px, 4vw, 32px);
+      }
+      
+      .lesson5-chart-container {
+        min-height: clamp(250px, 75vw, 350px);
+      }
+    }
+
+.lesson6-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 100%, 350px), 1fr));
+      gap: clamp(16px, 2vw, 24px);
+      padding: 0 clamp(12px, 2vw, 24px);
+    }
+    
+    @media (max-width: 768px) {
+      .lesson6-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .lesson6-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+.lesson7-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 100%, 350px), 1fr));
+      gap: clamp(16px, 2vw, 24px);
+      padding: 0 clamp(12px, 2vw, 24px);
+    }
+    
+    @media (max-width: 768px) {
+      .lesson7-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .lesson7-grid {
+        grid-template-columns: 1fr;
+      }
+    }

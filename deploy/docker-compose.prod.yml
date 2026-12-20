@@ -1,0 +1,105 @@
+# Production stack: PostgreSQL, one-off migration/seed job, API, website, and Caddy for HTTPS.
+#   cp deploy/.env.prod.example deploy/.env.prod      (then edit it)
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env.prod up -d --build
+name: yhap
+
+x-api-env: &api-env
+  NODE_ENV: production
+  PORT: "4000"
+  DATABASE_URL: postgresql://yhap:${POSTGRES_PASSWORD}@db:5432/yhap_lms
+  JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET in deploy/.env.prod}
+  APP_SECRET: ${APP_SECRET:?set APP_SECRET in deploy/.env.prod}
+  WEB_ORIGINS: https://${DOMAIN}
+  PUBLIC_WEB_URL: https://${DOMAIN}
+  # API <- website <- Caddy <- visitor: two proxies in front of the API, so rate limits see the real visitor.
+  TRUST_PROXY: "2"
+  DEV_EXPOSE_OTP: "false"
+  SWAGGER_ENABLED: "false"
+  UPLOAD_DIR: /app/uploads
+  PDF_NO_SANDBOX: "true"
+  SMS_DRIVER: ${SMS_DRIVER:-http}
+  SMS_HTTP_URL: ${SMS_HTTP_URL:-}
+  SMS_HTTP_METHOD: ${SMS_HTTP_METHOD:-GET}
+  SMS_HTTP_BODY: ${SMS_HTTP_BODY:-}
+  SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-Super Admin}
+  SEED_ADMIN_PHONE: ${SEED_ADMIN_PHONE:?set SEED_ADMIN_PHONE in deploy/.env.prod}
+  SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+  SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD in deploy/.env.prod}
+  SEED_DEMO: "false"
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yhap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env.prod}
+      POSTGRES_DB: yhap_lms
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U yhap -d yhap_lms']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Runs once per deploy: applies new migrations, then seeds roles, geography, the course and the first Super Admin.
+  # Safe to repeat: it never overwrites passwords or lessons edited in the admin panel.
+  migrate:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+      target: build
+    command: sh -c "npx prisma migrate deploy && npx tsx prisma/seed.ts"
+    environment: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+      target: runtime
+      args:
+        WITH_CHROMIUM: 'true'
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        API_URL: http://api:4000
+        NEXT_PUBLIC_COURSE_SLUG: yhap-core
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env.prod}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  pgdata: {}
+  uploads: {}
+  caddy_data: {}
+  caddy_config: {}

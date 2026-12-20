@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+# Build context is the repository root:  docker build -f deploy/Dockerfile.api -t yhap-api .
+
+# ── build: full install, compiles TypeScript. Also used (target "build") to run migrations and seeding.
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+COPY apps/api/package.json apps/api/package-lock.json ./
+RUN npm ci
+COPY apps/api/ ./
+RUN npm run build
+
+# ── runtime: production dependencies and compiled code only
+FROM node:22-bookworm-slim AS runtime
+# Chromium is only needed for certificate PDFs. Turn it off with --build-arg WITH_CHROMIUM=false
+ARG WITH_CHROMIUM=true
+ARG CHROME_PATH=/usr/bin/chromium
+ENV NODE_ENV=production
+WORKDIR /app
+RUN if [ "$WITH_CHROMIUM" = "true" ]; then \
+      apt-get update && apt-get install -y --no-install-recommends chromium ca-certificates && rm -rf /var/lib/apt/lists/*; \
+    fi
+ENV CHROME_PATH=${CHROME_PATH}
+COPY apps/api/package.json apps/api/package-lock.json ./
+# --ignore-scripts: the Prisma client was already generated and compiled into dist/ by the build stage.
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY --from=build /app/dist ./dist
+RUN mkdir -p /app/uploads && chown -R node:node /app
+USER node
+EXPOSE 4000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "dist/main.js"]
