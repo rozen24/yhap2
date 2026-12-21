@@ -61,6 +61,10 @@ set a fixed `PORT` config var; Heroku supplies it. Configure `DATABASE_URL` and 
 `DEV_EXPOSE_OTP=false`, and use an HTTP SMS provider for production. This single-dyno setup shares resources between
 both apps; for more capacity, deploy the API separately and change `API_URL` to its public base URL.
 
+Add `DATABASE_URL` in the Heroku Dashboard under **Settings → Config Vars** using the database provider's current
+connection string; do not commit it to the repository. After setting it, apply the schema with
+`heroku run npm --prefix apps/api run db:deploy -a <app-name>`.
+
 ## What has and has not been tested
 
 The Docker files were written but could not be built in the environment they were prepared in (no Docker there).

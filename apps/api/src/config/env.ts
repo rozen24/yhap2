@@ -35,7 +35,9 @@ export function getEnv(): Env {
   const e = process.env;
   const missing = ['DATABASE_URL', 'JWT_ACCESS_SECRET', 'APP_SECRET'].filter((k) => !e[k]);
   if (missing.length) {
-    throw new Error(`Missing required environment variables: ${missing.join(', ')} (copy .env.example to .env)`);
+    throw new Error(
+      `Missing required environment variables: ${missing.join(', ')}. Set them in Heroku Config Vars or in apps/api/.env for local development.`,
+    );
   }
   const nodeEnv = e.NODE_ENV ?? 'development';
   const isProd = nodeEnv === 'production';
