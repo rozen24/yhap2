@@ -64,6 +64,9 @@ both apps; for more capacity, deploy the API separately and change `API_URL` to 
 Add `DATABASE_URL` in the Heroku Dashboard under **Settings → Config Vars** using the database provider's current
 connection string; do not commit it to the repository. After setting it, apply the schema with
 `heroku run npm --prefix apps/api run db:deploy -a <app-name>`.
+For this single-dyno setup, set `API_URL` to `http://localhost:4000`, set `DEV_EXPOSE_OTP` to `false`, and remove any
+manually configured `PORT` variable. The Next.js rewrite destination is generated during `next build`, so trigger a
+fresh deploy after changing `API_URL`; restarting the existing slug alone will not update it.
 
 ## What has and has not been tested
 
