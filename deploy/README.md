@@ -53,6 +53,12 @@ Put a reverse proxy (Caddy, Nginx or IIS) in front that serves HTTPS and forward
 port 3000. Do not expose port 4000: the website forwards `/api/v1` to it, which keeps the login cookies first-party.
 Install Google Chrome or Microsoft Edge on the server and set `CHROME_PATH` if you want certificate PDFs.
 
+## Heroku
+
+The root `npm start` command starts the Next.js web app, which listens on Heroku's assigned `PORT`. Set the `API_URL`
+config var to the publicly reachable URL of the separately deployed API; the default `http://localhost:4000` only works
+when the API runs on the same machine. Configure the API's production environment and database independently.
+
 ## What has and has not been tested
 
 The Docker files were written but could not be built in the environment they were prepared in (no Docker there).

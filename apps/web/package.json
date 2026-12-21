@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000",
+    "start": "next start",
     "typecheck": "tsc --noEmit",
     "assets:check": "node scripts/check-assets.mjs",
     "test": "tsx --test tests/connectors.test.ts tests/learn-markup.test.tsx tests/sidebar-open.test.tsx tests/quiz-ui.test.tsx tests/home-markup.test.tsx tests/identity-ui.test.tsx"
