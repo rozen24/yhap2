@@ -11,7 +11,7 @@
     "apps/web"
   ],
   "scripts": {
-    "setup": "npm install",
+    "setup": "npm install && npm --prefix apps/api install && npm --prefix apps/web install",
     "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix apps/api run start:dev\" \"npm --prefix apps/web run dev\"",
     "db:deploy": "npm --prefix apps/api run db:deploy",
     "db:seed": "npm --prefix apps/api run db:seed",

@@ -1,3 +1,5 @@
+import 'dotenv/config';
+
 // Runs before any application code is loaded, so these win over .env.
 process.env.NODE_ENV = 'test';
 process.env.DATABASE_URL = process.env.DATABASE_URL_TEST ?? 'postgresql://postgres:postgres@localhost:5432/yhap_lms_test';

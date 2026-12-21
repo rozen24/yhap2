@@ -239,10 +239,13 @@ Without Docker: `npm run build`, then `npm --prefix apps/api start` and `npm --p
 
 Web app: `npm --prefix apps/web test` (37 tests: the diagram arrows, the sidebar and its lesson lists, the quiz screens, every kind of home page section, the mobile menu, and that both the learner area and the home page use only classes that exist in your stylesheets).
 
-API: `npm test` in `apps/api` runs 79 tests (auth, content workflow, quizzes and the 80% module gate, certificates, role scoping, analytics, CSV export, the home page admin, identity verification and the overview) against a
-real PostgreSQL. Create an empty database ending in `_test` first (`CREATE DATABASE yhap_lms_test;`); set
-`DATABASE_URL_TEST` if yours is not `postgresql://postgres:postgres@localhost:5432/yhap_lms_test`. **The tests wipe that
-database**, and refuse to run against one whose name does not end in `_test`.
+API: `npm test` runs the API tests (auth, content workflow, quizzes and the 80% module gate, certificates, role scoping,
+analytics, CSV export, the home page admin, identity verification and the overview) against a real PostgreSQL. Create
+an empty database ending in `_test` first (`CREATE DATABASE yhap_lms_test;`). Set `DATABASE_URL_TEST` in
+`apps/api/.env` or your shell to its connection URL if its credentials or location differ from
+`postgresql://postgres:postgres@localhost:5432/yhap_lms_test`. The test runner loads `apps/api/.env`; the ordinary
+`DATABASE_URL` remains reserved for the application database. **The tests wipe the test database**, and refuse to run
+against one whose name does not end in `_test`.
 
 ## 6. Not done yet (honest list)
 
