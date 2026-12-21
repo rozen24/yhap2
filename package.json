@@ -13,7 +13,7 @@
   "scripts": {
     "setup": "npm install && npm --prefix apps/api install && npm --prefix apps/web install",
     "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix apps/api run start:dev\" \"npm --prefix apps/web run dev\"",
-    "start": "npm --prefix apps/web start",
+    "start": "node scripts/heroku-start.cjs",
     "db:deploy": "npm --prefix apps/api run db:deploy",
     "db:seed": "npm --prefix apps/api run db:seed",
     "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",

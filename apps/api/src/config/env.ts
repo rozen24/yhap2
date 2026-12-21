@@ -42,7 +42,7 @@ export function getEnv(): Env {
   const env: Env = {
     nodeEnv,
     isProd,
-    port: int(e.PORT, 4000),
+    port: int(e.API_PORT ?? e.PORT, 4000),
     databaseUrl: e.DATABASE_URL!,
     webOrigins: (e.WEB_ORIGINS ?? 'http://localhost:3000').split(',').map((s) => s.trim()).filter(Boolean),
     publicWebUrl: e.PUBLIC_WEB_URL || undefined,

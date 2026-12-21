@@ -55,9 +55,11 @@ Install Google Chrome or Microsoft Edge on the server and set `CHROME_PATH` if y
 
 ## Heroku
 
-The root `npm start` command starts the Next.js web app, which listens on Heroku's assigned `PORT`. Set the `API_URL`
-config var to the publicly reachable URL of the separately deployed API; the default `http://localhost:4000` only works
-when the API runs on the same machine. Configure the API's production environment and database independently.
+The root `npm start` command runs both the API and Next.js web app in the web dyno. The API listens internally on port
+4000; the web app listens on Heroku's assigned `PORT` and proxies `/api/v1` to `API_URL=http://localhost:4000`. Do not
+set a fixed `PORT` config var; Heroku supplies it. Configure `DATABASE_URL` and the API secrets, set
+`DEV_EXPOSE_OTP=false`, and use an HTTP SMS provider for production. This single-dyno setup shares resources between
+both apps; for more capacity, deploy the API separately and change `API_URL` to its public base URL.
 
 ## What has and has not been tested
 
