@@ -1765,7 +1765,7 @@ div.footer2 .partner-logo {
 .elig-text a { color: #fff; }
 .rich-image { display: block; max-width: 720px; width: 100%; height: auto; border-radius: var(--radius); margin: 24px auto 0; box-shadow: var(--shadow); }
 .about-grid.image-left .about-visual { order: -1; }
-.stages-img { display: block; width: 100%; height: auto; }
+.stages-img { width: 100%; height: auto; }
 .logo-img { height: 42px; width: auto; max-width: 160px; object-fit: contain; }
 .logo-wrap { text-decoration: none; }
 .nav-link .bn, .nav-link .en { display: inline; }

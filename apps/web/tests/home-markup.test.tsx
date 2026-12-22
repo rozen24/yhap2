@@ -84,11 +84,22 @@ test('text with picture: paragraphs in both languages and a picture per language
     settings: { background: 'alt', cardTitleBn: 'ধাপ', cardTitleEn: 'Stages', noteBn: 'নোট', noteEn: 'Note', imageSide: 'left' },
     items: [item({ bodyBn: 'প্রথম', bodyEn: 'First' }), item({ bodyBn: 'দ্বিতীয়', bodyEn: 'Second' })],
   })} />);
+  const style = d.createElement('style');
+  style.textContent = readFileSync(new URL('../src/styles/home.css', import.meta.url), 'utf8');
+  d.head.append(style);
+  d.documentElement.dataset.lang = 'bn';
   assert.ok(d.querySelector('section.about-section.section--alt'));
   assert.ok(d.querySelector('.about-grid.image-left'));
   assert.equal(d.querySelectorAll('.about-bullet').length, 2);
   assert.equal(text(d.querySelector('.about-bullet p.en')), 'First');
-  assert.equal(d.querySelector('.stages-img.bn-block')!.getAttribute('src'), '/images/stages-bn.png');
+  const bnImage = d.querySelector<HTMLImageElement>('.stages-img.bn-block')!;
+  const enImage = d.querySelector<HTMLImageElement>('.stages-img.en-block')!;
+  assert.equal(bnImage.getAttribute('src'), '/images/stages-bn.png');
+  assert.equal(d.defaultView!.getComputedStyle(bnImage).display, 'block');
+  assert.equal(d.defaultView!.getComputedStyle(enImage).display, 'none');
+  d.documentElement.dataset.lang = 'en';
+  assert.equal(d.defaultView!.getComputedStyle(bnImage).display, 'none');
+  assert.equal(d.defaultView!.getComputedStyle(enImage).display, 'block');
   assert.equal(d.querySelector('.stages-img.en-block')!.getAttribute('alt'), 'English picture');
   assert.equal(text(d.querySelector('.age-diagram-title.en')), 'Stages');
   assert.equal(text(d.querySelector('.age-diagram-note.bn')), 'নোট');
