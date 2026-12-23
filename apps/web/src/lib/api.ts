@@ -54,7 +54,9 @@ export async function api<T = any>(path: string, opts: ApiOptions = {}): Promise
   let data: any = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   if (!res.ok) {
-    const msg = Array.isArray(data?.message) ? data.message.join(', ') : (data?.message ?? res.statusText);
+    const msg = Array.isArray(data?.message)
+      ? data.message.slice(0, 3).join(', ') + (data.message.length > 3 ? ` (+${data.message.length - 3} more)` : '')
+      : (data?.message ?? res.statusText);
     throw new ApiError(res.status, data?.code ?? 'ERROR', msg, typeof data === 'object' ? data : undefined);
   }
   return data as T;

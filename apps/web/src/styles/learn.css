@@ -28,6 +28,19 @@
 .lx-opt--wrong { border-color: #d64545; background: rgba(214, 69, 69, .12); }
 .lx-timer { position: sticky; top: 64px; z-index: 5; float: right; background: var(--surface); border: 1.5px solid var(--border); border-radius: 99px; padding: 4px 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .lx-score { font-size: 3.4rem; font-weight: 800; line-height: 1; }
+
+/* optional background picture behind the module banner */
+.module-hero.has-image {
+  background-color: var(--color-navy);
+  background-image:
+    linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay, .55)) 0%, rgba(0, 104, 157, var(--hero-overlay, .55)) 55%, rgba(0, 151, 167, var(--hero-overlay, .55)) 100%),
+    var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.module-hero.has-image .module-hero__title,
+.module-hero.has-image .module-hero__desc { text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
 .lx-score--pass { color: #1b8a4d; } .lx-score--fail { color: #c93a3a; }
 .lx-error { color: #c93a3a; margin-top: 12px; }
 .lx-ok { color: #1b8a4d; }

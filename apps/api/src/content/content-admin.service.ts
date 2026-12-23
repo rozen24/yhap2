@@ -7,6 +7,7 @@ import { sanitizeLessonHtml } from '../common/html';
 import { CreateCourseDto, CreateLessonDto, CreateModuleDto, UpdateCourseDto, UpdateLessonDto, UpdateModuleDto } from './dto/content.dto';
 
 const MAX_REVISIONS = 50;
+const heroField = (dto: { heroImageUrl?: string }) => ('heroImageUrl' in dto ? { heroImageUrl: dto.heroImageUrl || null } : {});
 
 @Injectable()
 export class ContentAdminService {
@@ -76,7 +77,7 @@ export class ContentAdminService {
   async createModule(actor: AuthUser, dto: CreateModuleDto) {
     if (!(await this.prisma.course.findUnique({ where: { id: dto.courseId } }))) throw apiError(404, 'NOT_FOUND', 'Course not found');
     const last = await this.prisma.courseModule.aggregate({ where: { courseId: dto.courseId }, _max: { position: true } });
-    const m = await this.prisma.courseModule.create({ data: { ...dto, position: (last._max.position ?? 0) + 1 } });
+    const m = await this.prisma.courseModule.create({ data: { ...dto, ...heroField(dto), position: (last._max.position ?? 0) + 1 } });
     await this.audit.log({ actorId: actor.id, action: 'module.create', entityType: 'CourseModule', entityId: m.id, after: { titleEn: m.titleEn } });
     return m;
   }
@@ -85,7 +86,7 @@ export class ContentAdminService {
     this.needPublish(actor, dto.status);
     const before = await this.prisma.courseModule.findUnique({ where: { id } });
     if (!before) throw apiError(404, 'NOT_FOUND', 'Module not found');
-    const m = await this.prisma.courseModule.update({ where: { id }, data: dto });
+    const m = await this.prisma.courseModule.update({ where: { id }, data: { ...dto, ...heroField(dto) } });
     await this.audit.log({ actorId: actor.id, action: 'module.update', entityType: 'CourseModule', entityId: id, before: { titleEn: before.titleEn, status: before.status }, after: dto });
     return m;
   }

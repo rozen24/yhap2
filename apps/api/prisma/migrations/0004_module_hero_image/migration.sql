@@ -1,0 +1,2 @@
+ALTER TABLE "CourseModule" ADD COLUMN "heroImageUrl" TEXT,
+ADD COLUMN "heroOverlay" INTEGER NOT NULL DEFAULT 55;

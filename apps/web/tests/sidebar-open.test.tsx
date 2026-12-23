@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
 
 const lessons = (id: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: id * 100 + i + 1, position: i + 1, titleBn: `পাঠ ${i + 1}`, titleEn: `Lesson ${i + 1}`, estimatedMinutes: 5, interactive: false }));
-const modules = [1, 2, 3].map((id) => ({ id, position: id, icon: null, titleBn: `মডিউল ${id}`, titleEn: `Module ${id}`, descriptionBn: null, descriptionEn: null, lessons: lessons(id, id === 1 ? 11 : 2) }));
+const modules = [1, 2, 3].map((id) => ({ id, position: id, icon: null, titleBn: `মডিউল ${id}`, titleEn: `Module ${id}`, descriptionBn: null, descriptionEn: null, heroImageUrl: null, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2) }));
 
 test('the open module gets a height so its lessons are visible, and clicking toggles it', async () => {
   // React needs a browser-like global before it loads. jsdom has no layout, so give lesson lists 44px per lesson.

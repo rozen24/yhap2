@@ -5,10 +5,9 @@ import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useAction, useApi } from '@/lib/hooks';
 import { useLang } from '@/lib/i18n';
+import { fromServerQuestion, toQuestionBody, type Q, type QType } from '@/components/admin/quiz-payload';
 
-type QType = 'SINGLE_CHOICE' | 'MULTI_CHOICE' | 'TRUE_FALSE';
-interface Opt { textBn: string; textEn: string; isCorrect: boolean }
-interface Q { type: QType; textBn: string; textEn: string; explanationBn: string; explanationEn: string; points: number; options: Opt[] }
+type Opt = Q['options'][number];
 interface QuizRef { id: number; status: string; _count: { questions: number; attempts: number } }
 interface TModule { id: number; position: number; titleBn: string; titleEn: string; status: string; lessons: { id: number }[]; assessments: QuizRef[] }
 interface Tree { id: number; modules: TModule[] }
@@ -127,7 +126,7 @@ function QuizEditor({ courseId, modules, target, onClose, onSaved }: { courseId:
   if (a && !loaded) {
     setLoaded(true);
     setMeta({ titleBn: a.titleBn, titleEn: a.titleEn, instructionsBn: a.instructionsBn ?? '', instructionsEn: a.instructionsEn ?? '', passMarkPercent: a.passMarkPercent, timeLimitMinutes: a.timeLimitMinutes ?? '', maxAttempts: a.maxAttempts ?? '', questionsPerAttempt: a.questionsPerAttempt ?? '', shuffleOptions: a.shuffleOptions });
-    if (a.questions.length) setQs(a.questions.map((q) => ({ ...q, explanationBn: q.explanationBn ?? '', explanationEn: q.explanationEn ?? '' })));
+    if (a.questions.length) setQs(a.questions.map(fromServerQuestion));
   }
   const locked = !!a && !isQuiz && a._count.attempts > 0; // a final assessment cannot change once learners have answered it
   const num = (v: number | '') => (v === '' ? undefined : Number(v));
@@ -144,7 +143,7 @@ function QuizEditor({ courseId, modules, target, onClose, onSaved }: { courseId:
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const clean = qs.map((q) => ({ ...q, explanationBn: q.explanationBn || undefined, explanationEn: q.explanationEn || undefined }));
+    const clean = qs.map(toQuestionBody);
     const body = {
       titleBn: meta.titleBn, titleEn: meta.titleEn, instructionsBn: meta.instructionsBn || undefined, instructionsEn: meta.instructionsEn || undefined,
       timeLimitMinutes: num(meta.timeLimitMinutes), questionsPerAttempt: num(meta.questionsPerAttempt), shuffleOptions: meta.shuffleOptions,

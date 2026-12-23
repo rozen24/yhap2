@@ -265,6 +265,8 @@ model CourseModule {
   courseId      Int
   position      Int
   icon          String?
+  heroImageUrl  String?
+  heroOverlay   Int           @default(55)
   titleBn       String
   titleEn       String
   descriptionBn String?

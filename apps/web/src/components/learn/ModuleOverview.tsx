@@ -1,5 +1,8 @@
+import type { CSSProperties } from 'react';
 import type { ModuleState, OutlineModule } from '@/lib/types';
 import { MODULE_QUIZ_PASS_PERCENT, numberFor, type Lang } from './format';
+
+const safeImage = (u: string | null | undefined) => (u && /^(\/(?!\/)|https:\/\/)[^\s"'()<>\\]+$/.test(u) ? u : null);
 
 interface Props {
   module: OutlineModule;
@@ -30,12 +33,16 @@ export function ModuleOverview({ module: m, index, count, status, currentLessonI
   const desc = lang === 'bn' ? m.descriptionBn : m.descriptionEn;
   const locked = !!state?.locked;
   const quiz = state?.quiz ?? null;
+  const heroImage = safeImage(m.heroImageUrl);
   const lessonsLeft = state ? state.lessonsTotal - state.lessonsDone : 0;
   const quizState = !quiz ? null : locked || lessonsLeft > 0 ? 'locked' : quiz.passed ? 'passed' : quiz.attemptsUsed > 0 ? 'retry' : 'todo';
 
   return (
     <section>
-      <div className="module-hero">
+      <div
+        className={`module-hero${heroImage ? ' has-image' : ''}`}
+        style={heroImage ? ({ '--hero-image': `url("${heroImage}")`, '--hero-overlay': (m.heroOverlay ?? 55) / 100 } as CSSProperties) : undefined}
+      >
         <div className="module-hero__inner">
           <div className="module-tag">
             <span className="module-tag__dot" aria-hidden="true" />

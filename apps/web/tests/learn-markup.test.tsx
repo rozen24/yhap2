@@ -11,7 +11,7 @@ const lessons = (id: number, n: number) =>
   Array.from({ length: n }, (_, i) => ({ id: id * 100 + i + 1, position: i + 1, titleBn: `পাঠ ${i + 1}`, titleEn: `Lesson ${i + 1}`, estimatedMinutes: 5, interactive: false }));
 const mod = (id: number, n: number) => ({
   id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}: Global & Bangladesh Context`,
-  descriptionBn: 'এই মডিউলে…', descriptionEn: 'This module covers the youth health landscape.', lessons: lessons(id, id === 1 ? 11 : 2),
+  descriptionBn: 'এই মডিউলে…', descriptionEn: 'This module covers the youth health landscape.', heroImageUrl: null, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2),
 });
 const modules = [mod(1, 1), mod(2, 2), mod(3, 3)];
 const status = { '101': 'COMPLETED' };
@@ -45,6 +45,19 @@ test('module overview speaks Bengali with Bengali digits', () => {
   assert.equal(text(d.querySelector('.module-tag')), 'মডিউল ১ / ২৪');
   assert.deepEqual([...d.querySelectorAll('.stat__num')].map(text), ['১১', '১', '৯%']);
   assert.equal(text(d.querySelector('.section-heading')), 'সকল পাঠ');
+});
+
+test('module overview applies valid hero images and ignores unsafe image addresses', () => {
+  const render = (heroImageUrl: string) => doc(renderToStaticMarkup(
+    <ModuleOverview module={{ ...modules[0], heroImageUrl }} index={0} count={24} status={status} currentLessonId={null} lang="en" onOpenLesson={() => {}} />,
+  ));
+  const image = render('https://cdn.example.com/module.jpg');
+  const hero = image.querySelector('.module-hero')!;
+  assert.ok(hero.classList.contains('has-image'));
+  assert.equal(hero.getAttribute('style')?.includes('https://cdn.example.com/module.jpg'), true);
+
+  const unsafe = render('javascript:alert(1)');
+  assert.ok(!unsafe.querySelector('.module-hero')!.classList.contains('has-image'));
 });
 
 test('sidebar: the open module shows its lessons, marks the current one and counts progress', () => {

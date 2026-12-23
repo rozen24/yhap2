@@ -7,13 +7,14 @@ import { QuizResult, ScoreRing } from '../src/components/learn/QuizResult';
 import { QuizRunner, type QuizAttempt } from '../src/components/learn/QuizRunner';
 import { SidebarModules } from '../src/components/learn/SidebarModules';
 import { TopProgress } from '../src/components/learn/TopProgress';
+import { fromServerQuestion, toQuestionBody } from '../src/components/admin/quiz-payload';
 import type { ModuleState } from '../src/lib/types';
 
 const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 const doc = (html: string) => new JSDOM(`<body>${html}</body>`).window.document;
 
 const lessons = (id: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: id * 100 + i + 1, position: i + 1, titleBn: `পাঠ ${i + 1}`, titleEn: `Lesson ${i + 1}`, estimatedMinutes: 5, interactive: false }));
-const mod = (id: number, n: number) => ({ id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}`, descriptionBn: 'বিবরণ', descriptionEn: 'About it', lessons: lessons(id, id === 1 ? 11 : 2) });
+const mod = (id: number, n: number) => ({ id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}`, descriptionBn: 'বিবরণ', descriptionEn: 'About it', heroImageUrl: null, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2) });
 const modules = [mod(1, 1), mod(2, 2)];
 const state = (over: Partial<ModuleState> & { moduleId: number }): ModuleState => ({
   position: over.moduleId, lessonsTotal: 11, lessonsDone: 11, quiz: { id: 7, questionCount: 10, attemptsUsed: 0, bestScore: null, passed: false, inProgressAttemptId: null },
@@ -21,6 +22,20 @@ const state = (over: Partial<ModuleState> & { moduleId: number }): ModuleState =
 });
 const overview = (s: ModuleState, props: Partial<Parameters<typeof ModuleOverview>[0]> = {}) =>
   doc(renderToStaticMarkup(<ModuleOverview module={modules[0]} index={0} count={24} status={{}} currentLessonId={null} lang="en" onOpenLesson={() => {}} state={s} onOpenQuiz={() => {}} continueLabel="Continue to Module 2" onContinue={() => {}} {...props} />));
+
+test('quiz payload strips server-owned question and option fields before saving', () => {
+  const question = fromServerQuestion({
+    id: 21, assessmentId: 3, position: 2, type: 'SINGLE_CHOICE', textBn: 'প্রশ্ন', textEn: 'Question',
+    explanationBn: null, explanationEn: null, points: 2,
+    options: [{ id: 9, questionId: 21, textBn: 'উত্তর', textEn: 'Answer', isCorrect: true }],
+  });
+  const body = toQuestionBody(question);
+  assert.equal('id' in body, false);
+  assert.equal(body.explanationBn, undefined);
+  assert.equal(body.explanationEn, undefined);
+  assert.equal('id' in body.options[0], false);
+  assert.deepEqual(body.options[0], { textBn: 'উত্তর', textEn: 'Answer', isCorrect: true });
+});
 
 test('module overview: the quiz stays locked until every lesson is done and shows how far along you are', () => {
   const d = overview(state({ moduleId: 1, lessonsDone: 3 }));

@@ -60,7 +60,8 @@ export class CatalogService {
       course: { id: course.id, slug: course.slug, titleBn: course.titleBn, titleEn: course.titleEn, descriptionBn: course.descriptionBn, descriptionEn: course.descriptionEn, validityMonths: course.validityMonths },
       totalLessons: modules.reduce((n, m) => n + m.lessons.length, 0),
       modules: modules.map((m) => ({
-        id: m.id, position: m.position, icon: m.icon, titleBn: m.titleBn, titleEn: m.titleEn, descriptionBn: m.descriptionBn, descriptionEn: m.descriptionEn,
+        id: m.id, position: m.position, icon: m.icon, heroImageUrl: m.heroImageUrl, heroOverlay: m.heroOverlay,
+        titleBn: m.titleBn, titleEn: m.titleEn, descriptionBn: m.descriptionBn, descriptionEn: m.descriptionEn,
         lessons: m.lessons.map((l) => ({
           id: l.id, position: l.position, titleBn: l.liveTitleBn ?? '', titleEn: l.liveTitleEn ?? '', estimatedMinutes: l.estimatedMinutes, interactive: l.widgets.length > 0,
         })),

@@ -1,9 +1,10 @@
 import { PartialType } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsIn, IsInt, IsOptional, IsString, Matches, MaxLength, Max, Min } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsIn, IsInt, IsOptional, IsString, Matches, MaxLength, Max, Min, ValidateIf } from 'class-validator';
 
 const STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED'];
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
+const MEDIA_URL = /^(\/(?!\/)[^\s"'()<>\\]+|https:\/\/[^\s"'()<>\\]+)$/;
 
 export class CreateCourseDto {
   @Matches(/^[a-z0-9][a-z0-9-]{2,59}$/, { message: 'Use 3-60 lowercase letters, numbers or hyphens' }) slug!: string;
@@ -25,6 +26,9 @@ export class CreateModuleDto {
   @IsOptional() @IsString() @MaxLength(2000) descriptionBn?: string;
   @IsOptional() @IsString() @MaxLength(2000) descriptionEn?: string;
   @IsOptional() @IsString() @MaxLength(20) icon?: string;
+  @IsOptional() @ValidateIf((o) => o.heroImageUrl !== '') @IsString() @MaxLength(500)
+  @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrl?: string;
+  @IsOptional() @IsInt() @Min(0) @Max(90) heroOverlay?: number;
 }
 export class UpdateModuleDto {
   @Transform(trim) @IsOptional() @IsString() @MaxLength(250) titleBn?: string;
@@ -32,6 +36,9 @@ export class UpdateModuleDto {
   @IsOptional() @IsString() @MaxLength(2000) descriptionBn?: string;
   @IsOptional() @IsString() @MaxLength(2000) descriptionEn?: string;
   @IsOptional() @IsString() @MaxLength(20) icon?: string;
+  @IsOptional() @ValidateIf((o) => o.heroImageUrl !== '') @IsString() @MaxLength(500)
+  @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrl?: string;
+  @IsOptional() @IsInt() @Min(0) @Max(90) heroOverlay?: number;
   @IsOptional() @IsIn(STATUSES) status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 }
 

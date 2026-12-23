@@ -15,6 +15,7 @@
     "dev": "concurrently -k -n api,web -c blue,green \"npm --prefix apps/api run start:dev\" \"npm --prefix apps/web run dev\"",
     "start": "node scripts/heroku-start.cjs",
     "db:deploy": "npm --prefix apps/api run db:deploy",
+    "prisma:generate": "npm --prefix apps/api run prisma generate",
     "db:seed": "npm --prefix apps/api run db:seed",
     "build": "npm --prefix apps/api run build && npm --prefix apps/web run build",
     "test": "npm --prefix apps/api test"

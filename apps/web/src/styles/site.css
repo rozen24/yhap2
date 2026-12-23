@@ -32,6 +32,11 @@ body.y-app { margin: 0; font-family: var(--y-font); background: var(--y-bg); col
 .y-loading { display: grid; place-items: center; padding: 48px 0; }
 .y-empty { color: var(--y-muted); text-align: center; padding: 28px 0; margin: 0; }
 
+.mhero-preview { height: 110px; border-radius: 12px; display: flex; align-items: flex-end; padding: 14px 16px; color: #fff; font-weight: 700; font-size: 18px;
+  background-color: #0d47a1;
+  background-image: linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay)) 0%, rgba(0, 104, 157, var(--hero-overlay)) 55%, rgba(0, 151, 167, var(--hero-overlay)) 100%), var(--hero-image);
+  background-size: cover; background-position: center; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+
 .y-field { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .y-field__label { font-weight: 600; color: var(--y-text-2); }
 .y-field__hint { color: var(--y-muted); font-size: 13px; }
