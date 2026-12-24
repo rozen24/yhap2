@@ -28,6 +28,9 @@ export class CreateModuleDto {
   @IsOptional() @IsString() @MaxLength(20) icon?: string;
   @IsOptional() @ValidateIf((o) => o.heroImageUrl !== '') @IsString() @MaxLength(500)
   @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrl?: string;
+  @IsOptional() @ValidateIf((o) => o.heroImageUrlEn !== '') @IsString() @MaxLength(500)
+  @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrlEn?: string;
+  @IsOptional() @IsIn(['BACKGROUND', 'BANNER']) heroMode?: 'BACKGROUND' | 'BANNER';
   @IsOptional() @IsInt() @Min(0) @Max(90) heroOverlay?: number;
 }
 export class UpdateModuleDto {
@@ -38,6 +41,9 @@ export class UpdateModuleDto {
   @IsOptional() @IsString() @MaxLength(20) icon?: string;
   @IsOptional() @ValidateIf((o) => o.heroImageUrl !== '') @IsString() @MaxLength(500)
   @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrl?: string;
+  @IsOptional() @ValidateIf((o) => o.heroImageUrlEn !== '') @IsString() @MaxLength(500)
+  @Matches(MEDIA_URL, { message: 'Use an image address that starts with / or https://' }) heroImageUrlEn?: string;
+  @IsOptional() @IsIn(['BACKGROUND', 'BANNER']) heroMode?: 'BACKGROUND' | 'BANNER';
   @IsOptional() @IsInt() @Min(0) @Max(90) heroOverlay?: number;
   @IsOptional() @IsIn(STATUSES) status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 }

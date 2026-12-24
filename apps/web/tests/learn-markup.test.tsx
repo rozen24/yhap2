@@ -11,7 +11,7 @@ const lessons = (id: number, n: number) =>
   Array.from({ length: n }, (_, i) => ({ id: id * 100 + i + 1, position: i + 1, titleBn: `পাঠ ${i + 1}`, titleEn: `Lesson ${i + 1}`, estimatedMinutes: 5, interactive: false }));
 const mod = (id: number, n: number) => ({
   id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}: Global & Bangladesh Context`,
-  descriptionBn: 'এই মডিউলে…', descriptionEn: 'This module covers the youth health landscape.', heroImageUrl: null, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2),
+  descriptionBn: 'এই মডিউলে…', descriptionEn: 'This module covers the youth health landscape.', heroImageUrl: null, heroImageUrlEn: null, heroMode: 'BACKGROUND' as const, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2),
 });
 const modules = [mod(1, 1), mod(2, 2), mod(3, 3)];
 const status = { '101': 'COMPLETED' };
@@ -58,6 +58,24 @@ test('module overview applies valid hero images and ignores unsafe image address
 
   const unsafe = render('javascript:alert(1)');
   assert.ok(!unsafe.querySelector('.module-hero')!.classList.contains('has-image'));
+});
+
+test('module overview shows a full banner without duplicate visible title text', () => {
+  const d = doc(renderToStaticMarkup(
+    <ModuleOverview
+      module={{ ...modules[0], heroImageUrl: '/images/module-bn.jpg', heroImageUrlEn: '/images/module-en.jpg', heroMode: 'BANNER' }}
+      index={0}
+      count={24}
+      status={status}
+      currentLessonId={102}
+      lang="en"
+      onOpenLesson={() => {}}
+    />,
+  ));
+  assert.equal(d.querySelector('img.module-banner__img')?.getAttribute('src'), '/images/module-en.jpg');
+  assert.equal(d.querySelectorAll('.module-banner__title').length, 0);
+  assert.equal(d.querySelectorAll('.module-banner .module-hero__stats').length, 1);
+  assert.equal(d.querySelectorAll('h1.module-banner__sr').length, 1);
 });
 
 test('sidebar: the open module shows its lessons, marks the current one and counts progress', () => {

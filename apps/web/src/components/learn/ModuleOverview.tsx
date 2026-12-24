@@ -33,31 +33,48 @@ export function ModuleOverview({ module: m, index, count, status, currentLessonI
   const desc = lang === 'bn' ? m.descriptionBn : m.descriptionEn;
   const locked = !!state?.locked;
   const quiz = state?.quiz ?? null;
-  const heroImage = safeImage(m.heroImageUrl);
+  const heroImage = safeImage(lang === 'en' ? m.heroImageUrlEn || m.heroImageUrl : m.heroImageUrl || m.heroImageUrlEn);
+  const banner = !!heroImage && m.heroMode === 'BANNER';
+  const title = T(m.titleBn, m.titleEn);
+  const tag = (
+    <div className="module-tag">
+      <span className="module-tag__dot" aria-hidden="true" />
+      <span className={lang}>{T(`মডিউল ${N(index + 1)} / ${N(count)}`, `Module ${N(index + 1)} of ${N(count)}`)}</span>
+    </div>
+  );
+  const stats = (
+    <div className="module-hero__stats">
+      <div className="stat"><div className="stat__num">{N(total)}</div><div className={`stat__label ${lang}`}>{T('মোট পাঠ', 'Lessons')}</div></div>
+      <div className="stat"><div className="stat__num">{N(done)}</div><div className={`stat__label ${lang}`}>{T('সম্পন্ন', 'Done')}</div></div>
+      <div className="stat"><div className="stat__num">{N(pct)}%</div><div className={`stat__label ${lang}`}>{T('অগ্রগতি', 'Progress')}</div></div>
+    </div>
+  );
   const lessonsLeft = state ? state.lessonsTotal - state.lessonsDone : 0;
   const quizState = !quiz ? null : locked || lessonsLeft > 0 ? 'locked' : quiz.passed ? 'passed' : quiz.attemptsUsed > 0 ? 'retry' : 'todo';
 
   return (
     <section>
-      <div
-        className={`module-hero${heroImage ? ' has-image' : ''}`}
-        style={heroImage ? ({ '--hero-image': `url("${heroImage}")`, '--hero-overlay': (m.heroOverlay ?? 55) / 100 } as CSSProperties) : undefined}
-      >
-        <div className="module-hero__inner">
-          <div className="module-tag">
-            <span className="module-tag__dot" aria-hidden="true" />
-            <span className={lang}>{T(`মডিউল ${N(index + 1)} / ${N(count)}`, `Module ${N(index + 1)} of ${N(count)}`)}</span>
-          </div>
-          <h1 className={`module-hero__title ${lang}`}>{T(m.titleBn, m.titleEn)}</h1>
-          {desc ? <p className={`module-hero__desc ${lang}`}>{desc}</p> : null}
-          <div className="module-hero__stats">
-            <div className="stat"><div className="stat__num">{N(total)}</div><div className={`stat__label ${lang}`}>{T('মোট পাঠ', 'Lessons')}</div></div>
-            <div className="stat"><div className="stat__num">{N(done)}</div><div className={`stat__label ${lang}`}>{T('সম্পন্ন', 'Done')}</div></div>
-            <div className="stat"><div className="stat__num">{N(pct)}%</div><div className={`stat__label ${lang}`}>{T('অগ্রগতি', 'Progress')}</div></div>
-          </div>
+      {banner ? (
+        <div className="module-banner">
+          <h1 className="module-banner__sr">{title}</h1>
+          {desc ? <p className="module-banner__sr">{desc}</p> : null}
+          <img className="module-banner__img" src={heroImage!} alt="" />
+          <div className="module-banner__bar">{tag}{stats}</div>
         </div>
-        <div className="module-hero__deco" aria-hidden="true">{m.icon}</div>
-      </div>
+      ) : (
+        <div
+          className={`module-hero${heroImage ? ' has-image' : ''}`}
+          style={heroImage ? ({ '--hero-image': `url("${heroImage}")`, '--hero-overlay': (m.heroOverlay ?? 55) / 100 } as CSSProperties) : undefined}
+        >
+          <div className="module-hero__inner">
+            {tag}
+            <h1 className={`module-hero__title ${lang}`}>{title}</h1>
+            {desc ? <p className={`module-hero__desc ${lang}`}>{desc}</p> : null}
+            {stats}
+          </div>
+          <div className="module-hero__deco" aria-hidden="true">{m.icon}</div>
+        </div>
+      )}
       <div className="module-lessons">
         {locked ? (
           <div className="module-lock" role="status">

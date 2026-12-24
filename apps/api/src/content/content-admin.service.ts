@@ -7,7 +7,10 @@ import { sanitizeLessonHtml } from '../common/html';
 import { CreateCourseDto, CreateLessonDto, CreateModuleDto, UpdateCourseDto, UpdateLessonDto, UpdateModuleDto } from './dto/content.dto';
 
 const MAX_REVISIONS = 50;
-const heroField = (dto: { heroImageUrl?: string }) => ('heroImageUrl' in dto ? { heroImageUrl: dto.heroImageUrl || null } : {});
+const heroField = (dto: { heroImageUrl?: string; heroImageUrlEn?: string }) => ({
+  ...('heroImageUrl' in dto ? { heroImageUrl: dto.heroImageUrl || null } : {}),
+  ...('heroImageUrlEn' in dto ? { heroImageUrlEn: dto.heroImageUrlEn || null } : {}),
+});
 
 @Injectable()
 export class ContentAdminService {

@@ -14,7 +14,7 @@ const text = (el: Element | null | undefined) => (el?.textContent ?? '').replace
 const doc = (html: string) => new JSDOM(`<body>${html}</body>`).window.document;
 
 const lessons = (id: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: id * 100 + i + 1, position: i + 1, titleBn: `পাঠ ${i + 1}`, titleEn: `Lesson ${i + 1}`, estimatedMinutes: 5, interactive: false }));
-const mod = (id: number, n: number) => ({ id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}`, descriptionBn: 'বিবরণ', descriptionEn: 'About it', heroImageUrl: null, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2) });
+const mod = (id: number, n: number) => ({ id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}`, descriptionBn: 'বিবরণ', descriptionEn: 'About it', heroImageUrl: null, heroImageUrlEn: null, heroMode: 'BACKGROUND' as const, heroOverlay: 55, lessons: lessons(id, id === 1 ? 11 : 2) });
 const modules = [mod(1, 1), mod(2, 2)];
 const state = (over: Partial<ModuleState> & { moduleId: number }): ModuleState => ({
   position: over.moduleId, lessonsTotal: 11, lessonsDone: 11, quiz: { id: 7, questionCount: 10, attemptsUsed: 0, bestScore: null, passed: false, inProgressAttemptId: null },

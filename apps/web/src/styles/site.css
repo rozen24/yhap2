@@ -36,6 +36,7 @@ body.y-app { margin: 0; font-family: var(--y-font); background: var(--y-bg); col
   background-color: #0d47a1;
   background-image: linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay)) 0%, rgba(0, 104, 157, var(--hero-overlay)) 55%, rgba(0, 151, 167, var(--hero-overlay)) 100%), var(--hero-image);
   background-size: cover; background-position: center; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.mhero-banner { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; border: 1px solid var(--y-border); background: #fff; }
 
 .y-field { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .y-field__label { font-weight: 600; color: var(--y-text-2); }

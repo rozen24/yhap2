@@ -12,7 +12,7 @@ import { useLang } from '@/lib/i18n';
 type Status = 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
 interface Course { id: number; slug: string; titleBn: string; titleEn: string; status: Status; _count: { modules: number; enrollments: number } }
 interface TLesson { id: number; position: number; titleBn: string; titleEn: string; status: Status; version: number; publishedVersion: number | null; widgets: string[] }
-interface TModule { id: number; position: number; icon: string | null; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; heroImageUrl: string | null; heroOverlay: number; status: Status; lessons: TLesson[]; assessments?: { id: number; status: Status; _count: { questions: number; attempts: number } }[] }
+interface TModule { id: number; position: number; icon: string | null; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; heroImageUrl: string | null; heroImageUrlEn: string | null; heroMode: 'BACKGROUND' | 'BANNER'; heroOverlay: number; status: Status; lessons: TLesson[]; assessments?: { id: number; status: Status; _count: { questions: number; attempts: number } }[] }
 interface Tree { id: number; slug: string; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; status: Status; passMarkPercent: number; validityMonths: number; modules: TModule[] }
 
 export default function ContentPage() {
@@ -114,34 +114,48 @@ const safeImage = (u: string) => (/^(\/(?!\/)|https:\/\/)[^\s"'()<>\\]+$/.test(u
 function ModuleModal({ courseId, edit, onClose, onDone }: { courseId: number; edit?: TModule; onClose: () => void; onDone: () => void }) {
   const { t } = useLang();
   const act = useAction();
-  const [f, setF] = useState({ titleBn: edit?.titleBn ?? '', titleEn: edit?.titleEn ?? '', descriptionBn: edit?.descriptionBn ?? '', descriptionEn: edit?.descriptionEn ?? '', icon: edit?.icon ?? '', heroImageUrl: edit?.heroImageUrl ?? '', heroOverlay: edit?.heroOverlay ?? 55 });
+  const [f, setF] = useState({
+    titleBn: edit?.titleBn ?? '', titleEn: edit?.titleEn ?? '', descriptionBn: edit?.descriptionBn ?? '', descriptionEn: edit?.descriptionEn ?? '', icon: edit?.icon ?? '',
+    heroImageUrl: edit?.heroImageUrl ?? '', heroImageUrlEn: edit?.heroImageUrlEn ?? '',
+    heroMode: (edit?.heroMode ?? 'BACKGROUND') as 'BACKGROUND' | 'BANNER', heroOverlay: edit?.heroOverlay ?? 55,
+  });
+  const preview = safeImage(f.heroImageUrl) || safeImage(f.heroImageUrlEn);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const body = { ...f, icon: f.icon || undefined, descriptionBn: f.descriptionBn || undefined, descriptionEn: f.descriptionEn || undefined, heroImageUrl: f.heroImageUrl, heroOverlay: Number(f.heroOverlay) };
+    const body = { ...f, icon: f.icon || undefined, descriptionBn: f.descriptionBn || undefined, descriptionEn: f.descriptionEn || undefined, heroOverlay: Number(f.heroOverlay) };
     if (await act.run(() => (edit ? api(`/admin/modules/${edit.id}`, { method: 'PATCH', body }) : api('/admin/modules', { body: { courseId, ...body } })))) onDone();
   };
   return (
-    <Modal open title={edit ? t('মডিউল সম্পাদনা', 'Edit module') : t('নতুন মডিউল', 'New module')} onClose={onClose}>
+    <Modal open wide title={edit ? t('মডিউল সম্পাদনা', 'Edit module') : t('নতুন মডিউল', 'New module')} onClose={onClose}>
       <form className="y-stack" onSubmit={submit}>
         <Field label="শিরোনাম (বাংলা)"><input className="y-input" value={f.titleBn} onChange={(e) => setF({ ...f, titleBn: e.target.value })} required /></Field>
         <Field label="Title (English)"><input className="y-input" value={f.titleEn} onChange={(e) => setF({ ...f, titleEn: e.target.value })} required /></Field>
         <Field label="বিবরণ (বাংলা)"><textarea className="y-input" value={f.descriptionBn} onChange={(e) => setF({ ...f, descriptionBn: e.target.value })} /></Field>
         <Field label="Description (English)"><textarea className="y-input" value={f.descriptionEn} onChange={(e) => setF({ ...f, descriptionEn: e.target.value })} /></Field>
         <Field label={t('আইকন (ইমোজি)', 'Icon (emoji)')}><input className="y-input" value={f.icon} maxLength={8} onChange={(e) => setF({ ...f, icon: e.target.value })} /></Field>
-        <ImageField
-          label={t('ব্যাকগ্রাউন্ড ছবি (ঐচ্ছিক)', 'Background image (optional)')}
-          value={f.heroImageUrl}
-          onChange={(v) => setF({ ...f, heroImageUrl: v })}
-          hint={t('মডিউল পাতার উপরের নীল ব্যানারের পেছনে দেখাবে।', 'Shown behind the title in the blue banner at the top of the module page.')}
-        />
-        {safeImage(f.heroImageUrl) ? (
+
+        <ImageField label={t('ব্যানার ছবি (বাংলা পাতার জন্য)', 'Banner picture (Bengali page)')} value={f.heroImageUrl} onChange={(v) => setF({ ...f, heroImageUrl: v })} hint={t('প্রস্তাবিত মাপ ১৬০০×৭৩০ পিক্সেল।', 'Suggested size 1600×730 px.')} />
+        <ImageField label={t('ইংরেজি পাতার জন্য ছবি (ঐচ্ছিক)', 'Picture for the English page (optional)')} value={f.heroImageUrlEn} onChange={(v) => setF({ ...f, heroImageUrlEn: v })} hint={t('না দিলে বাংলা ছবিই দেখাবে।', 'If empty, the Bengali picture is used.')} />
+        {preview ? (
           <>
-            <Field label={`${t('ওভারলে গাঢ়ত্ব', 'Overlay darkness')}: ${f.heroOverlay}%`} hint={t('লেখা পড়া কঠিন হলে বাড়ান।', 'Raise it if the title is hard to read.')}>
-              <input type="range" min={0} max={90} step={5} value={f.heroOverlay} onChange={(e) => setF({ ...f, heroOverlay: Number(e.target.value) })} />
+            <Field label={t('ছবি কীভাবে দেখাবে', 'How the picture is used')}>
+              <div className="y-stack">
+                <label className="y-check"><input type="radio" name="heroMode" checked={f.heroMode === 'BANNER'} onChange={() => setF({ ...f, heroMode: 'BANNER' })} /><span>{t('পুরো ব্যানার ছবি: ছবিতে শিরোনাম ও লেখা আছে, ছবিটি সম্পূর্ণ দেখান', 'Full banner picture: the picture already contains the title and text, show it whole')}</span></label>
+                <label className="y-check"><input type="radio" name="heroMode" checked={f.heroMode === 'BACKGROUND'} onChange={() => setF({ ...f, heroMode: 'BACKGROUND' })} /><span>{t('ব্যাকগ্রাউন্ড: ছবির উপরে মডিউলের শিরোনাম ও বিবরণ দেখান', 'Background: show the module title and description on top of the picture')}</span></label>
+              </div>
             </Field>
-            <div className="mhero-preview" style={{ '--hero-image': `url("${safeImage(f.heroImageUrl)}")`, '--hero-overlay': f.heroOverlay / 100 } as CSSProperties}>
-              {f.titleBn || f.titleEn || t('মডিউলের শিরোনাম', 'Module title')}
-            </div>
+            {f.heroMode === 'BACKGROUND' ? (
+              <Field label={`${t('ওভারলে গাঢ়ত্ব', 'Overlay darkness')}: ${f.heroOverlay}%`} hint={t('লেখা পড়া কঠিন হলে বাড়ান।', 'Raise it if the title is hard to read.')}>
+                <input type="range" min={0} max={90} step={5} value={f.heroOverlay} onChange={(e) => setF({ ...f, heroOverlay: Number(e.target.value) })} />
+              </Field>
+            ) : null}
+            {f.heroMode === 'BANNER' ? (
+              <img className="mhero-banner" src={preview} alt="" />
+            ) : (
+              <div className="mhero-preview" style={{ '--hero-image': `url("${preview}")`, '--hero-overlay': f.heroOverlay / 100 } as CSSProperties}>
+                {f.titleBn || f.titleEn || t('মডিউলের শিরোনাম', 'Module title')}
+              </div>
+            )}
           </>
         ) : null}
         <Alert>{act.error}</Alert>
