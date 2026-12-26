@@ -3,7 +3,6 @@ node_modules
 .env.local
 dist
 .next
-uploads
 *.tsbuildinfo
 next-env.d.ts
 apps/api/src/generated

@@ -313,6 +313,10 @@ a.ov-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(13, 
 .ov-panel h2 { font-size: 16px; margin: 0; color: var(--y-blue-dark); }
 .ov-panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--y-text-2); margin: 14px 0 6px; }
 .ov-panel header a { font-size: 13px; font-weight: 600; }
+.ov-meter { margin: 4px 0 14px; }
+.ov-meter__label { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; font-size: 13px; color: var(--y-text-2); }
+.ov-meter__track { height: 9px; background: #e6eff5; border-radius: 99px; overflow: hidden; }
+.ov-meter__track i { display: block; height: 100%; background: var(--y-green); border-radius: inherit; }
 .ov-bars { display: grid; gap: 8px; }
 .ov-bar { display: grid; grid-template-columns: 112px 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
 .ov-bar__label { color: var(--y-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

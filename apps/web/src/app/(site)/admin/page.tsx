@@ -32,10 +32,10 @@ function Tile({ icon, value, label, href, tone }: { icon: string; value: string;
   return href ? <Link href={href} className="ov-tile">{inner}</Link> : <div className="ov-tile">{inner}</div>;
 }
 
-function Panel({ title, href, linkText, children }: { title: string; href?: string; linkText?: string; children: ReactNode }) {
+function Panel({ id, title, href, linkText, children }: { id?: string; title: string; href?: string; linkText?: string; children: ReactNode }) {
   return (
-    <section className="ov-panel">
-      <header><h2>{title}</h2>{href ? <Link href={href}>{linkText ?? 'Open'} →</Link> : null}</header>
+    <section className="ov-panel" aria-labelledby={id ? `ovw-${id}` : undefined}>
+      <header><h2 id={id ? `ovw-${id}` : undefined}>{title}</h2>{href ? <Link href={href}>{linkText ?? 'Open'} →</Link> : null}</header>
       {children}
     </section>
   );
@@ -53,6 +53,19 @@ function Bars({ rows, tone = 'blue' }: { rows: Array<{ label: string; value: num
           <b>{f.n(r.value)}</b>
         </div>
       ))}
+    </div>
+  );
+}
+
+function Meter({ value, max, label, format }: { value: number; max: number; label: string; format: (value: number) => string }) {
+  const current = Math.max(0, Math.min(value, max));
+  const percent = max > 0 ? (current / max) * 100 : 0;
+  return (
+    <div className="ov-meter">
+      <div className="ov-meter__label"><span>{label}</span><b>{format(value)} / {format(max)}</b></div>
+      <div className="ov-meter__track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={current}>
+        <i style={{ width: `${percent}%` }} />
+      </div>
     </div>
   );
 }
@@ -95,10 +108,11 @@ export default function Overview() {
             {L ? <Tile icon="👥" tone="blue" value={f.n(L.funnel.registered)} label={t('নিবন্ধিত তরুণ', 'Registered learners')} href="/admin/analytics" /> : null}
             {L ? <Tile icon="🎓" tone="purple" value={f.n(L.funnel.certified)} label={t('সনদপ্রাপ্ত', 'Certified ambassadors')} href="/admin/analytics" /> : null}
             {C ? <Tile icon="📚" tone="green" value={`${f.n(C.lessons.PUBLISHED ?? 0)}`} label={t('প্রকাশিত পাঠ', 'Published lessons')} href="/admin/content" /> : null}
-            {C ? <Tile icon="📝" tone="amber" value={`${f.n(C.quizzes.modulesWithPublishedQuiz)} / ${f.n(C.quizzes.modulesPublished)}`} label={t('কুইজসহ মডিউল', 'Modules with a quiz')} href="/admin/assessments" /> : null}
+            {C ? <Tile icon="📘" tone="blue" value={f.n(C.modules.PUBLISHED ?? 0)} label={t('প্রকাশিত মডিউল', 'Published modules')} href="/admin/content" /> : null}
             {o.identity ? <Tile icon="🪪" tone="amber" value={f.n(o.identity.pending)} label={t('পরিচয় যাচাইয়ের অপেক্ষায়', 'IDs waiting for review')} href="/admin/identity" /> : null}
             {o.certificates ? <Tile icon="🏅" tone="pink" value={f.n(o.certificates.valid)} label={t('বৈধ সনদ', 'Valid certificates')} href="/admin/certificates" /> : null}
             {o.home ? <Tile icon="🏠" tone="blue" value={`${f.n(o.home.sections.visible)} / ${f.n(o.home.sections.total)}`} label={t('হোম পেজের সেকশন (দৃশ্যমান)', 'Home page sections (visible)')} href="/admin/home" /> : null}
+            {C ? <Tile icon="📝" tone="amber" value={`${f.n(C.quizzes.PUBLISHED ?? 0)} / ${f.n(C.quizzes.modulesPublished)}`} label={t('প্রকাশিত মডিউল কুইজ', 'Published module quizzes')} href="/admin/assessments" /> : null}
           </div>
 
           <div className="ov-grid">
@@ -137,12 +151,35 @@ export default function Overview() {
               </Panel>
             ) : null}
             {C ? (
-              <Panel title={t('কোর্স কনটেন্ট', 'Course content')} href="/admin/content" linkText={t('কনটেন্ট', 'Content')}>
+              <Panel id="content" title={t('কোর্স কনটেন্ট', 'Course content')} href="/admin/content" linkText={t('কনটেন্ট', 'Content')}>
                 <h3>{t('পাঠ', 'Lessons')}</h3>
                 <p className="ov-chips">{Object.entries(C.lessons).map(([k, v]) => <Badge key={k} tone={k === 'PUBLISHED' ? 'green' : k === 'DRAFT' ? 'yellow' : 'blue'}>{statusLabel(k)}: {f.n(v as number)}</Badge>)}</p>
                 <h3>{t('মডিউল', 'Modules')}</h3>
                 <p className="ov-chips">{Object.entries(C.modules).map(([k, v]) => <Badge key={k} tone={k === 'PUBLISHED' ? 'green' : 'yellow'}>{statusLabel(k)}: {f.n(v as number)}</Badge>)}</p>
-                <Lines rows={[[t('কুইজ (প্রকাশিত / খসড়া)', 'Quizzes (published / draft)'), `${f.n(C.quizzes.PUBLISHED ?? 0)} / ${f.n(C.quizzes.DRAFT ?? 0)}`], [t('মোট প্রশ্ন', 'Questions written'), f.n(C.quizzes.questions)], [t('চূড়ান্ত মূল্যায়ন', 'Final assessment'), Object.entries(C.finalAssessment).map(([k, v]) => `${statusLabel(k)} ${v}`).join(', ') || t('নেই', 'none')], [t('ছবি', 'Images'), f.n(C.images)]]} />
+                <Lines rows={[
+                  [t('মোট পাঠ', 'Lessons in total'), f.n(Object.values(C.lessons).reduce((a: number, v: unknown) => a + Number(v), 0))],
+                  [t('ছবি', 'Images'), f.n(C.images)],
+                ]} />
+              </Panel>
+            ) : null}
+            {C ? (
+              <Panel id="quizzes" title={t('কুইজ ও মূল্যায়ন', 'Quizzes & assessments')} href="/admin/assessments" linkText={t('কুইজ', 'Quizzes')}>
+                <Meter value={C.quizzes.modulesWithPublishedQuiz} max={C.quizzes.modulesPublished} label={t('প্রকাশিত কুইজসহ মডিউল', 'Modules with a published quiz')} format={f.n} />
+                <h3>{t('মডিউল কুইজ', 'Module quizzes')}</h3>
+                <p className="ov-chips">
+                  <Badge tone="green">{statusLabel('PUBLISHED')}: {f.n(C.quizzes.PUBLISHED ?? 0)}</Badge>
+                  <Badge tone="yellow">{statusLabel('DRAFT')}: {f.n(C.quizzes.DRAFT ?? 0)}</Badge>
+                </p>
+                <h3>{t('চূড়ান্ত মূল্যায়ন', 'Final assessment')}</h3>
+                <p className="ov-chips">
+                  {Object.keys(C.finalAssessment).length
+                    ? Object.entries(C.finalAssessment).map(([k, v]) => <Badge key={k} tone={k === 'PUBLISHED' ? 'green' : 'yellow'}>{statusLabel(k)}: {f.n(v as number)}</Badge>)
+                    : <Badge tone="red">{t('তৈরি হয়নি', 'Not created')}</Badge>}
+                </p>
+                <Lines rows={[
+                  [t('মোট প্রশ্ন', 'Questions written'), f.n(C.quizzes.questions)],
+                  [t('কুইজ ছাড়া মডিউল', 'Modules without a quiz'), <Badge key="m" tone={C.quizzes.modulesPublished > C.quizzes.modulesWithPublishedQuiz ? 'yellow' : 'green'}>{f.n(Math.max(0, C.quizzes.modulesPublished - C.quizzes.modulesWithPublishedQuiz))}</Badge>],
+                ]} />
               </Panel>
             ) : null}
             {o.certificates ? (
