@@ -2,14 +2,15 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const apiDirectory = path.join(root, 'apps', 'api');
 const webDirectory = path.join(root, 'apps', 'web');
 const nextCli = require.resolve('next/dist/bin/next', { paths: [webDirectory] });
 const services = [
   {
     name: 'API',
     command: process.execPath,
-    args: [path.join(root, 'apps', 'api', 'dist', 'main.js')],
-    cwd: root,
+    args: [path.join(apiDirectory, 'dist', 'main.js')],
+    cwd: apiDirectory,
     env: { ...process.env, API_PORT: process.env.API_PORT || '4000' },
   },
   {

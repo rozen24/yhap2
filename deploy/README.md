@@ -68,6 +68,11 @@ For this single-dyno setup, set `API_URL` to `http://localhost:4000`, set `DEV_E
 manually configured `PORT` variable. The Next.js rewrite destination is generated during `next build`, so trigger a
 fresh deploy after changing `API_URL`; restarting the existing slug alone will not update it.
 
+The Heroku launcher runs the API from `apps/api`, so the default `UPLOAD_DIR=./uploads` resolves to
+`apps/api/uploads`. Heroku dyno filesystems are ephemeral: images added at runtime can disappear on dyno replacement or
+restart. Use durable external file storage for ongoing uploads. Legacy static lesson/home images must also be present
+under `apps/web/public` at their original paths; run `npm --prefix apps/web run assets:check` to find missing files.
+
 ## What has and has not been tested
 
 The Docker files were written but could not be built in the environment they were prepared in (no Docker there).
