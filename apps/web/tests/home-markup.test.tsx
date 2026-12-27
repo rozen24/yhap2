@@ -250,13 +250,16 @@ test('home page: the mobile menu opens, the language switch works and sub-links 
   const data: any = {
     site: { brandTitleBn: 'বাংলা নাম', brandTitleEn: 'English name', brandSubtitle: 'YHAP', logoUrl: '', showLanguageToggle: true, showThemeToggle: false, defaultLanguage: 'bn', loginLabelBn: 'লগইন', loginLabelEn: 'Login', metaTitleBn: '', metaTitleEn: '', metaDescriptionBn: '', metaDescriptionEn: '' },
     menu: { header: [{ id: 1, labelBn: 'হোম', labelEn: 'Home', url: '/', newTab: false, children: [] }, { id: 2, labelBn: 'পরিচিতি', labelEn: 'About', url: '#about', newTab: false, children: [{ id: 3, labelBn: 'লক্ষ্য', labelEn: 'Goals', url: '#goals', newTab: false, children: [] }] }], footer: [{ id: 9, labelBn: 'যোগাযোগ', labelEn: 'Contact', url: 'mailto:a@b.org', newTab: false, children: [] }] },
-    sections: [section('RICH_TEXT', { anchor: 'about', titleEn: 'About', bodyEn: 'Hello' })],
+    sections: [section('RICH_TEXT', { anchor: 'about', titleEn: 'About', bodyEn: 'Hello' }), section('RICH_TEXT', { anchor: 'goals', titleEn: 'Goals', bodyEn: 'Our goals' })],
     footer: [section('LOGOS', { area: 'FOOTER', titleEn: 'Supported by', settings: { style: 'dark' }, items: [item({ imageUrl: '/logos/a.png', imageAlt: 'A' })] })],
   };
   const root = createRoot(document.getElementById('root')!);
   await act(async () => root.render(<Providers><HomeView data={data} /></Providers>));
   const q = (s: string) => document.querySelector(s) as HTMLElement | null;
   const click = (el: Element | null) => act(async () => { el!.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true })); });
+  let scrolledTo = '';
+  document.getElementById('about')!.scrollIntoView = () => { scrolledTo = 'about'; };
+  document.getElementById('goals')!.scrollIntoView = () => { scrolledTo = 'goals'; };
 
   assert.equal(document.querySelectorAll('.nav-links > .nav-item').length, 2);
   assert.equal(text(q('.logo-yhap-title.en')), 'English name');
@@ -271,6 +274,21 @@ test('home page: the mobile menu opens, the language switch works and sub-links 
   const aboutLink = [...document.querySelectorAll('.sidebar-nav-link')].find((a) => text(a).includes('About'))!;
   await click(aboutLink);
   assert.ok(q('.sidebar-sub')!.classList.contains('open'), 'a link with sub-links expands instead of leaving');
+  assert.equal(aboutLink.getAttribute('aria-expanded'), 'true');
+  const aboutSectionLink = q('.sidebar-sub a')!;
+  await click(aboutSectionLink);
+  assert.ok(!q('.sidebar')!.classList.contains('open'), 'the section link closes the menu');
+  assert.equal(document.body.style.overflow, '', 'the section link releases the page scroll lock');
+  await act(async () => new Promise<void>((resolve) => dom.window.requestAnimationFrame(() => resolve())));
+  assert.equal(scrolledTo, 'about', 'the parent section link scrolls to its own section');
+  assert.equal(dom.window.location.hash, '#about');
+
+  await click(q('.hamburger'));
+  await click([...document.querySelectorAll('.sidebar-nav-link')].find((a) => text(a).includes('About'))!);
+  await click(q('.sidebar-sub a:nth-child(2)'));
+  await act(async () => new Promise<void>((resolve) => dom.window.requestAnimationFrame(() => resolve())));
+  assert.equal(scrolledTo, 'goals', 'the child section link scrolls to its section');
+  assert.equal(dom.window.location.hash, '#goals');
   await click(q('.sidebar-close'));
   assert.ok(!q('.sidebar')!.classList.contains('open'));
 

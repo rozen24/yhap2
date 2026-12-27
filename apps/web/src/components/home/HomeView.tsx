@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { useAuth } from '@/lib/auth';
 import { isExternal, type HomeData, type HomeSectionData, type MenuNode } from '@/lib/home';
 import { useLang } from '@/lib/i18n';
@@ -68,6 +68,21 @@ export function HomeView({ data }: { data: HomeData }) {
   const cta = user
     ? { href: isStaff ? '/admin' : '/learn', bn: isStaff ? 'অ্যাডমিন' : 'আমার কোর্স', en: isStaff ? 'Admin' : 'My course' }
     : { href: '/login', bn: site.loginLabelBn, en: site.loginLabelEn };
+  /** Goes to a link from the phone menu after releasing its scroll lock. */
+  const go = (e: MouseEvent<HTMLAnchorElement>, url: string) => {
+    setOpen(false);
+    document.body.style.overflow = '';
+    if (!url.startsWith('#') || url === '#') return;
+    let id = url.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* keep it as typed */ }
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', url);
+    });
+  };
   const switchers = (
     <>
       {site.showLanguageToggle ? (
@@ -115,23 +130,41 @@ export function HomeView({ data }: { data: HomeData }) {
           <button type="button" className="sidebar-close" aria-label="Close" onClick={() => setOpen(false)}>✕</button>
         </div>
         <div className="sidebar-nav">
-          {menu.header.map((m) => (
-            <div className="sidebar-nav-item" key={m.id}>
-              <a className="sidebar-nav-link" {...linkProps(m)} onClick={(e) => { if (m.children.length) { e.preventDefault(); setOpenSub(openSub === m.id ? null : m.id); } else setOpen(false); }}>
-                <span className="bn">{m.labelBn}</span><span className="en">{m.labelEn}</span>
-                {m.children.length ? <span>▸</span> : null}
-              </a>
-              {m.children.length ? (
-                <div className={`sidebar-sub${openSub === m.id ? ' open' : ''}`}>
-                  {m.children.map((c) => <a key={c.id} {...linkProps(c)} onClick={() => setOpen(false)}><span className="bn">{c.labelBn}</span><span className="en">{c.labelEn}</span></a>)}
-                </div>
-              ) : null}
-            </div>
-          ))}
+          {menu.header.map((m) => {
+            const hasSub = m.children.length > 0;
+            return (
+              <div className="sidebar-nav-item" key={m.id}>
+                <a
+                  className="sidebar-nav-link"
+                  {...linkProps(m)}
+                  aria-expanded={hasSub ? openSub === m.id : undefined}
+                  onClick={(e) => {
+                    if (hasSub) { e.preventDefault(); setOpenSub(openSub === m.id ? null : m.id); }
+                    else go(e, m.url);
+                  }}
+                >
+                  <span className="bn">{m.labelBn}</span><span className="en">{m.labelEn}</span>
+                  {hasSub ? <span aria-hidden="true">{openSub === m.id ? '▾' : '▸'}</span> : null}
+                </a>
+                {hasSub ? (
+                  <div className={`sidebar-sub${openSub === m.id ? ' open' : ''}`}>
+                    {m.url && m.url !== '#' ? (
+                      <a {...linkProps(m)} onClick={(e) => go(e, m.url)}><span className="bn">{m.labelBn}</span><span className="en">{m.labelEn}</span></a>
+                    ) : null}
+                    {m.children.map((c) => (
+                      <a key={c.id} {...linkProps(c)} onClick={(e) => go(e, c.url)}><span className="bn">{c.labelBn}</span><span className="en">{c.labelEn}</span></a>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
         <div className="sidebar-footer">
           {switchers}
-          <a href={cta.href} className="cta-login" style={{ flex: 1, textAlign: 'center' }}><span className="bn">{cta.bn}</span><span className="en">{cta.en}</span></a>
+          <a href={cta.href} className="cta-login" style={{ flex: 1, textAlign: 'center' }} onClick={() => { setOpen(false); document.body.style.overflow = ''; }}>
+            <span className="bn">{cta.bn}</span><span className="en">{cta.en}</span>
+          </a>
         </div>
       </div>
 

@@ -1812,3 +1812,7 @@ footer.footer--light .partner-logo { background: transparent; box-shadow: none; 
 .preview-bar button { background: #fff; color: var(--unicef-navy); border: 0; border-radius: 99px; padding: 7px 16px; font-weight: 800; cursor: pointer; }
 .preview-bar button:disabled { opacity: .6; cursor: default; }
 .preview-bar__text { opacity: .92; }
+
+/* links to a section land below the sticky header, not under it */
+html { scroll-padding-top: calc(var(--nav-h) + 12px); }
+section[id], footer[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
