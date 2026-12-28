@@ -59,7 +59,17 @@ export function ModuleOverview({ module: m, index, count, status, currentLessonI
           <h1 className="module-banner__sr">{title}</h1>
           {desc ? <p className="module-banner__sr">{desc}</p> : null}
           <img className="module-banner__img" src={heroImage!} alt="" />
-          <div className="module-banner__bar">{tag}{stats}</div>
+          {m.heroStatShow ? (
+            <ul
+              className="module-stats"
+              aria-label={T('মডিউলের তথ্য', 'Module summary')}
+              style={{ left: `${m.heroStatX}%`, top: `${m.heroStatY}%`, '--stat-bg': m.heroStatBg, '--stat-fg': m.heroStatColor } as CSSProperties}
+            >
+              <li><b>{N(total)}</b><span>{T('মোট পাঠ', 'Lessons')}</span></li>
+              <li><b>{N(done)}</b><span>{T('সম্পন্ন', 'Done')}</span></li>
+              <li><b>{N(pct)}%</b><span>{T('অগ্রগতি', 'Progress')}</span></li>
+            </ul>
+          ) : null}
         </div>
       ) : (
         <div

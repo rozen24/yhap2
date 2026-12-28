@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { Alert, Badge, Button, Card, Field, Modal, Spinner } from '@/components/ui';
 import { ImageField } from '@/components/admin/media';
+import { ColorField } from '@/components/admin/fields';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { useAction, useApi } from '@/lib/hooks';
@@ -12,7 +13,7 @@ import { useLang } from '@/lib/i18n';
 type Status = 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'ARCHIVED';
 interface Course { id: number; slug: string; titleBn: string; titleEn: string; status: Status; _count: { modules: number; enrollments: number } }
 interface TLesson { id: number; position: number; titleBn: string; titleEn: string; status: Status; version: number; publishedVersion: number | null; widgets: string[] }
-interface TModule { id: number; position: number; icon: string | null; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; heroImageUrl: string | null; heroImageUrlEn: string | null; heroMode: 'BACKGROUND' | 'BANNER'; heroOverlay: number; status: Status; lessons: TLesson[]; assessments?: { id: number; status: Status; _count: { questions: number; attempts: number } }[] }
+interface TModule { id: number; position: number; icon: string | null; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; heroImageUrl: string | null; heroImageUrlEn: string | null; heroMode: 'BACKGROUND' | 'BANNER'; heroOverlay: number; heroStatShow: boolean; heroStatBg: string; heroStatColor: string; heroStatX: number; heroStatY: number; status: Status; lessons: TLesson[]; assessments?: { id: number; status: Status; _count: { questions: number; attempts: number } }[] }
 interface Tree { id: number; slug: string; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; status: Status; passMarkPercent: number; validityMonths: number; modules: TModule[] }
 
 export default function ContentPage() {
@@ -111,20 +112,44 @@ export default function ContentPage() {
 
 const safeImage = (u: string) => (/^(\/(?!\/)|https:\/\/)[^\s"'()<>\\]+$/.test(u) ? u : '');
 
+const clamp95 = (v: number) => Math.max(0, Math.min(95, Math.round(v)));
+
 function ModuleModal({ courseId, edit, onClose, onDone }: { courseId: number; edit?: TModule; onClose: () => void; onDone: () => void }) {
   const { t } = useLang();
   const act = useAction();
+  const stageRef = useRef<HTMLDivElement>(null);
   const [f, setF] = useState({
     titleBn: edit?.titleBn ?? '', titleEn: edit?.titleEn ?? '', descriptionBn: edit?.descriptionBn ?? '', descriptionEn: edit?.descriptionEn ?? '', icon: edit?.icon ?? '',
     heroImageUrl: edit?.heroImageUrl ?? '', heroImageUrlEn: edit?.heroImageUrlEn ?? '',
     heroMode: (edit?.heroMode ?? 'BACKGROUND') as 'BACKGROUND' | 'BANNER', heroOverlay: edit?.heroOverlay ?? 55,
+    heroStatShow: edit?.heroStatShow ?? true, heroStatBg: edit?.heroStatBg ?? '#8FCBFF', heroStatColor: edit?.heroStatColor ?? '#0B1B2B',
+    heroStatX: edit?.heroStatX ?? 7, heroStatY: edit?.heroStatY ?? 72,
   });
   const preview = safeImage(f.heroImageUrl) || safeImage(f.heroImageUrlEn);
+
+  const startDrag = (e: React.PointerEvent<HTMLUListElement>) => {
+    const box = stageRef.current?.getBoundingClientRect();
+    if (!box) return;
+    const sx = e.clientX, sy = e.clientY, x0 = f.heroStatX, y0 = f.heroStatY;
+    const move = (ev: PointerEvent) => setF((s) => ({
+      ...s,
+      heroStatX: clamp95(x0 + ((ev.clientX - sx) / box.width) * 100),
+      heroStatY: clamp95(y0 + ((ev.clientY - sy) / box.height) * 100),
+    }));
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const body = { ...f, icon: f.icon || undefined, descriptionBn: f.descriptionBn || undefined, descriptionEn: f.descriptionEn || undefined, heroOverlay: Number(f.heroOverlay) };
+    const body = {
+      ...f, icon: f.icon || undefined, descriptionBn: f.descriptionBn || undefined, descriptionEn: f.descriptionEn || undefined,
+      heroOverlay: Number(f.heroOverlay), heroStatX: Number(f.heroStatX), heroStatY: Number(f.heroStatY),
+    };
     if (await act.run(() => (edit ? api(`/admin/modules/${edit.id}`, { method: 'PATCH', body }) : api('/admin/modules', { body: { courseId, ...body } })))) onDone();
   };
+
   return (
     <Modal open wide title={edit ? t('মডিউল সম্পাদনা', 'Edit module') : t('নতুন মডিউল', 'New module')} onClose={onClose}>
       <form className="y-stack" onSubmit={submit}>
@@ -136,6 +161,7 @@ function ModuleModal({ courseId, edit, onClose, onDone }: { courseId: number; ed
 
         <ImageField label={t('ব্যানার ছবি (বাংলা পাতার জন্য)', 'Banner picture (Bengali page)')} value={f.heroImageUrl} onChange={(v) => setF({ ...f, heroImageUrl: v })} hint={t('প্রস্তাবিত মাপ ১৬০০×৭৩০ পিক্সেল।', 'Suggested size 1600×730 px.')} />
         <ImageField label={t('ইংরেজি পাতার জন্য ছবি (ঐচ্ছিক)', 'Picture for the English page (optional)')} value={f.heroImageUrlEn} onChange={(v) => setF({ ...f, heroImageUrlEn: v })} hint={t('না দিলে বাংলা ছবিই দেখাবে।', 'If empty, the Bengali picture is used.')} />
+
         {preview ? (
           <>
             <Field label={t('ছবি কীভাবে দেখাবে', 'How the picture is used')}>
@@ -144,20 +170,45 @@ function ModuleModal({ courseId, edit, onClose, onDone }: { courseId: number; ed
                 <label className="y-check"><input type="radio" name="heroMode" checked={f.heroMode === 'BACKGROUND'} onChange={() => setF({ ...f, heroMode: 'BACKGROUND' })} /><span>{t('ব্যাকগ্রাউন্ড: ছবির উপরে মডিউলের শিরোনাম ও বিবরণ দেখান', 'Background: show the module title and description on top of the picture')}</span></label>
               </div>
             </Field>
+
             {f.heroMode === 'BACKGROUND' ? (
-              <Field label={`${t('ওভারলে গাঢ়ত্ব', 'Overlay darkness')}: ${f.heroOverlay}%`} hint={t('লেখা পড়া কঠিন হলে বাড়ান।', 'Raise it if the title is hard to read.')}>
-                <input type="range" min={0} max={90} step={5} value={f.heroOverlay} onChange={(e) => setF({ ...f, heroOverlay: Number(e.target.value) })} />
-              </Field>
-            ) : null}
-            {f.heroMode === 'BANNER' ? (
-              <img className="mhero-banner" src={preview} alt="" />
+              <>
+                <Field label={`${t('ওভারলে গাঢ়ত্ব', 'Overlay darkness')}: ${f.heroOverlay}%`} hint={t('লেখা পড়া কঠিন হলে বাড়ান।', 'Raise it if the title is hard to read.')}>
+                  <input type="range" min={0} max={90} step={5} value={f.heroOverlay} onChange={(e) => setF({ ...f, heroOverlay: Number(e.target.value) })} />
+                </Field>
+                <div className="mhero-preview" style={{ '--hero-image': `url("${preview}")`, '--hero-overlay': f.heroOverlay / 100 } as CSSProperties}>
+                  {f.titleBn || f.titleEn || t('মডিউলের শিরোনাম', 'Module title')}
+                </div>
+              </>
             ) : (
-              <div className="mhero-preview" style={{ '--hero-image': `url("${preview}")`, '--hero-overlay': f.heroOverlay / 100 } as CSSProperties}>
-                {f.titleBn || f.titleEn || t('মডিউলের শিরোনাম', 'Module title')}
-              </div>
+              <>
+                <label className="y-check"><input type="checkbox" checked={f.heroStatShow} onChange={(e) => setF({ ...f, heroStatShow: e.target.checked })} /><span>{t('ছবির উপরে মোট পাঠ, সম্পন্ন ও অগ্রগতি দেখান', 'Show lessons, done and progress on the picture')}</span></label>
+                {f.heroStatShow ? (
+                  <>
+                    <div className="adm-bi">
+                      <ColorField label={t('ব্যাকগ্রাউন্ড রঙ', 'Background colour')} value={f.heroStatBg} onChange={(v) => setF({ ...f, heroStatBg: v })} />
+                      <ColorField label={t('লেখার রঙ', 'Text colour')} value={f.heroStatColor} onChange={(v) => setF({ ...f, heroStatColor: v })} />
+                    </div>
+                    <div className="adm-bi">
+                      <Field label={`${t('বাম থেকে দূরত্ব', 'From the left')}: ${f.heroStatX}%`}><input type="range" min={0} max={95} value={f.heroStatX} onChange={(e) => setF({ ...f, heroStatX: Number(e.target.value) })} /></Field>
+                      <Field label={`${t('উপর থেকে দূরত্ব', 'From the top')}: ${f.heroStatY}%`}><input type="range" min={0} max={95} value={f.heroStatY} onChange={(e) => setF({ ...f, heroStatY: Number(e.target.value) })} /></Field>
+                    </div>
+                  </>
+                ) : null}
+                <p className="y-muted">{t('সংখ্যাগুলো টেনে ছবির ফাঁকা জায়গায় বসান।', 'Drag the numbers to the empty space in your picture.')}</p>
+                <div className="mhero-stage" ref={stageRef}>
+                  <img src={preview} alt="" draggable={false} />
+                  {f.heroStatShow ? (
+                    <ul className="mhero-stats" onPointerDown={startDrag} style={{ left: `${f.heroStatX}%`, top: `${f.heroStatY}%`, '--stat-bg': f.heroStatBg, '--stat-fg': f.heroStatColor } as CSSProperties}>
+                      {[['11', t('মোট পাঠ', 'Lessons')], ['1', t('সম্পন্ন', 'Done')], ['9%', t('অগ্রগতি', 'Progress')]].map(([n, l]) => <li key={l}><b>{n}</b><span>{l}</span></li>)}
+                    </ul>
+                  ) : null}
+                </div>
+              </>
             )}
           </>
         ) : null}
+
         <Alert>{act.error}</Alert>
         <Button type="submit" busy={act.busy}>{t('সংরক্ষণ', 'Save')}</Button>
       </form>

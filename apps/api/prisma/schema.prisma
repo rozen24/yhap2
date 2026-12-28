@@ -269,6 +269,11 @@ model CourseModule {
   heroImageUrlEn String?
   heroMode       String  @default("BACKGROUND")
   heroOverlay    Int     @default(55)
+  heroStatShow  Boolean @default(true)
+  heroStatBg    String  @default("#8FCBFF")
+  heroStatColor String  @default("#0B1B2B")
+  heroStatX     Int     @default(7)
+  heroStatY     Int     @default(72)
   titleBn       String
   titleEn       String
   descriptionBn String?

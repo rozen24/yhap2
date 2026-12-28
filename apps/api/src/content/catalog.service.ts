@@ -62,6 +62,7 @@ export class CatalogService {
       modules: modules.map((m) => ({
         id: m.id, position: m.position, icon: m.icon,
         heroImageUrl: m.heroImageUrl, heroImageUrlEn: m.heroImageUrlEn, heroMode: m.heroMode, heroOverlay: m.heroOverlay,
+        heroStatShow: m.heroStatShow, heroStatBg: m.heroStatBg, heroStatColor: m.heroStatColor, heroStatX: m.heroStatX, heroStatY: m.heroStatY,
         titleBn: m.titleBn, titleEn: m.titleEn, descriptionBn: m.descriptionBn, descriptionEn: m.descriptionEn,
         lessons: m.lessons.map((l) => ({
           id: l.id, position: l.position, titleBn: l.liveTitleBn ?? '', titleEn: l.liveTitleEn ?? '', estimatedMinutes: l.estimatedMinutes, interactive: l.widgets.length > 0,

@@ -37,6 +37,13 @@ body.y-app { margin: 0; font-family: var(--y-font); background: var(--y-bg); col
   background-image: linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay)) 0%, rgba(0, 104, 157, var(--hero-overlay)) 55%, rgba(0, 151, 167, var(--hero-overlay)) 100%), var(--hero-image);
   background-size: cover; background-position: center; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 .mhero-banner { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; border: 1px solid var(--y-border); background: #fff; }
+.mhero-stage { position: relative; container-type: inline-size; border: 1px solid var(--y-border); border-radius: 12px; overflow: hidden; background: #fff; user-select: none; }
+.mhero-stage img { display: block; width: 100%; height: auto; }
+.mhero-stats { position: absolute; margin: 0; padding: 0; list-style: none; display: flex; gap: clamp(4px, 1.6cqw, 22px); cursor: grab; touch-action: none; }
+.mhero-stats:active { cursor: grabbing; }
+.mhero-stats li { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: clamp(40px, 9.5cqw, 128px); padding: clamp(4px, .9cqw, 12px) clamp(5px, 1.1cqw, 14px); border-radius: clamp(12px, 2.6cqw, 34px); background: var(--stat-bg); color: var(--stat-fg); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.mhero-stats b { font-size: clamp(13px, 3.3cqw, 40px); line-height: 1.05; }
+.mhero-stats span { font-size: clamp(8px, 1.15cqw, 15px); font-weight: 600; }
 
 .y-field { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .y-field__label { font-weight: 600; color: var(--y-text-2); }
