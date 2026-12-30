@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { useAction, useApi } from '@/lib/hooks';
 import { useLang } from '@/lib/i18n';
 import { fromServerQuestion, toQuestionBody, type Q, type QType } from '@/components/admin/quiz-payload';
+import { plainText } from '@/lib/hero';
 
 type Opt = Q['options'][number];
 interface QuizRef { id: number; status: string; _count: { questions: number; attempts: number } }
@@ -31,7 +32,7 @@ export default function QuizzesAdmin() {
   const list = useApi<Row[]>(courseId ? '/admin/assessments' : null, { query: { courseId } }, [courseId]);
   const [editing, setEditing] = useState<Target | null>(null);
   const act = useAction();
-  const name = (x: { titleBn: string; titleEn: string }) => (lang === 'bn' ? x.titleBn : x.titleEn);
+  const name = (x: { titleBn: string; titleEn: string }) => plainText(lang === 'bn' ? x.titleBn : x.titleEn);
   const reload = () => { tree.reload(); list.reload(); };
 
   // /admin/assessments?module=12 (the "Quiz" button on the content page) opens that module's quiz.
@@ -162,7 +163,7 @@ function QuizEditor({ courseId, modules, target, onClose, onSaved }: { courseId:
   };
 
   return (
-    <Modal open wide title={isQuiz ? `${t('মডিউল কুইজ', 'Module quiz')}${mod ? ` · ${mod.position}. ${lang === 'bn' ? mod.titleBn : mod.titleEn}` : ''}` : t('চূড়ান্ত মূল্যায়ন', 'Final assessment')} onClose={onClose}>
+    <Modal open wide title={isQuiz ? `${t('মডিউল কুইজ', 'Module quiz')}${mod ? ` · ${mod.position}. ${plainText(lang === 'bn' ? mod.titleBn : mod.titleEn)}` : ''}` : t('চূড়ান্ত মূল্যায়ন', 'Final assessment')} onClose={onClose}>
       {!loaded ? <Spinner /> : (
         <form className="y-stack" onSubmit={submit}>
           {isQuiz ? (

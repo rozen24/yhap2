@@ -29,20 +29,6 @@
 .lx-timer { position: sticky; top: 64px; z-index: 5; float: right; background: var(--surface); border: 1.5px solid var(--border); border-radius: 99px; padding: 4px 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .lx-score { font-size: 3.4rem; font-weight: 800; line-height: 1; }
 
-/* optional background picture behind the module banner */
-.module-hero.has-image {
-  background-color: var(--color-navy);
-  background-image:
-    linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay, .55)) 0%, rgba(0, 104, 157, var(--hero-overlay, .55)) 55%, rgba(0, 151, 167, var(--hero-overlay, .55)) 100%),
-    var(--hero-image);
-  background-size: contain;
-  background-position: right center;
-  background-repeat: no-repeat;
-  min-height: 250px;
-}
-.module-hero.has-image .module-hero__title,
-.module-hero.has-image .module-hero__desc { text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
-
 /* full banner picture: the image already contains the title, so it is shown whole, with no overlay and no second title */
 .module-banner { position: relative; container-type: inline-size; background: #fff; }
 .module-banner__img { display: block; width: 100%; height: auto; }

@@ -13,6 +13,8 @@ const mod = (id: number, n: number) => ({
   id, position: n, icon: '🌍', titleBn: `মডিউল-${n}`, titleEn: `Module-${n}: Global & Bangladesh Context`,
   descriptionBn: 'এই মডিউলে…', descriptionEn: 'This module covers the youth health landscape.', heroImageUrl: null, heroImageUrlEn: null, heroMode: 'BACKGROUND' as const, heroOverlay: 55,
   heroStatShow: true, heroStatBg: '#8FCBFF', heroStatColor: '#0B1B2B', heroStatX: 7, heroStatY: 72, lessons: lessons(id, id === 1 ? 11 : 2),
+  heroTitleBn: `মডিউল-${n}`, heroTitleEn: `Module-${n}: Global & Bangladesh Context`,
+  heroDescBn: 'এই মডিউলে…', heroDescEn: 'This module covers the youth health landscape.', heroLayout: null,
 });
 const modules = [mod(1, 1), mod(2, 2), mod(3, 3)];
 const status = { '101': 'COMPLETED' };

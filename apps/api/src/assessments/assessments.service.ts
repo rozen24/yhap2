@@ -10,6 +10,7 @@ import { AuthUser, can } from '../common/auth-user';
 import { apiError } from '../common/errors';
 import { seededShuffle } from '../common/util';
 import { CreateAssessmentDto, QuestionDto, SubmitDto, UpdateAssessmentDto } from './dto/assessment.dto';
+import { stripBr } from '../content/hero-layout';
 
 type FullAssessment = NonNullable<Awaited<ReturnType<AssessmentsService['loadFull']>>>;
 
@@ -178,7 +179,7 @@ export class AssessmentsService {
       return {
         id: a.id, type: a.type, titleBn: a.titleBn, titleEn: a.titleEn, instructionsBn: a.instructionsBn, instructionsEn: a.instructionsEn,
         moduleId: a.moduleId, lessonsDone: ms?.lessonsDone ?? null, lessonsTotal: ms?.lessonsTotal ?? null, lockedByModuleId: ms?.lockedByModuleId ?? null,
-        module: a.module, passMarkPercent: a.passMarkPercent, timeLimitMinutes: a.timeLimitMinutes, maxAttempts: a.maxAttempts,
+        module: a.module && { ...a.module, titleBn: stripBr(a.module.titleBn), titleEn: stripBr(a.module.titleEn) }, passMarkPercent: a.passMarkPercent, timeLimitMinutes: a.timeLimitMinutes, maxAttempts: a.maxAttempts,
         questionCount: a.questionsPerAttempt ? Math.min(a.questionsPerAttempt, a._count.questions) : a._count.questions,
         attemptsUsed: used, bestScore: mine.reduce<number | null>((m, t) => (t.scorePercent != null && (m == null || t.scorePercent > m) ? t.scorePercent : m), null),
         passed: mine.some((t) => t.passed === true), inProgressAttemptId: mine.find((t) => t.status === 'IN_PROGRESS')?.id ?? null, locked,

@@ -4,6 +4,7 @@ import { EnrollmentService } from '../enrollment/enrollment.service';
 import { ModuleAccessService } from '../enrollment/module-access.service';
 import { AuthUser, can } from '../common/auth-user';
 import { apiError } from '../common/errors';
+import { sanitizeHeroLayout, stripBr, stripBrOrNull } from './hero-layout';
 
 export type Lang = 'bn' | 'en' | 'both';
 export const parseLang = (v?: string): Lang => (v === 'en' || v === 'both' ? v : 'bn');
@@ -63,7 +64,10 @@ export class CatalogService {
         id: m.id, position: m.position, icon: m.icon,
         heroImageUrl: m.heroImageUrl, heroImageUrlEn: m.heroImageUrlEn, heroMode: m.heroMode, heroOverlay: m.heroOverlay,
         heroStatShow: m.heroStatShow, heroStatBg: m.heroStatBg, heroStatColor: m.heroStatColor, heroStatX: m.heroStatX, heroStatY: m.heroStatY,
-        titleBn: m.titleBn, titleEn: m.titleEn, descriptionBn: m.descriptionBn, descriptionEn: m.descriptionEn,
+        heroLayout: sanitizeHeroLayout(m.heroLayout),
+        titleBn: stripBr(m.titleBn), titleEn: stripBr(m.titleEn),
+        descriptionBn: stripBrOrNull(m.descriptionBn), descriptionEn: stripBrOrNull(m.descriptionEn),
+        heroTitleBn: m.titleBn, heroTitleEn: m.titleEn, heroDescBn: m.descriptionBn, heroDescEn: m.descriptionEn,
         lessons: m.lessons.map((l) => ({
           id: l.id, position: l.position, titleBn: l.liveTitleBn ?? '', titleEn: l.liveTitleEn ?? '', estimatedMinutes: l.estimatedMinutes, interactive: l.widgets.length > 0,
         })),
@@ -97,7 +101,7 @@ export class CatalogService {
     const progress = await this.prisma.lessonProgress.findUnique({ where: { userId_lessonId: { userId: actor.id, lessonId: id } }, select: { status: true } });
     return {
       id: lesson.id, moduleId: lesson.moduleId, position: lesson.position, courseSlug: course.slug,
-      moduleTitleBn: lesson.module.titleBn, moduleTitleEn: lesson.module.titleEn,
+      moduleTitleBn: stripBr(lesson.module.titleBn), moduleTitleEn: stripBr(lesson.module.titleEn),
       titleBn: src.titleBn, titleEn: src.titleEn,
       ...(lang !== 'en' ? { bodyBn: src.bodyBn } : {}), ...(lang !== 'bn' ? { bodyEn: src.bodyEn } : {}),
       widgets: lesson.widgets, estimatedMinutes: lesson.estimatedMinutes, preview,

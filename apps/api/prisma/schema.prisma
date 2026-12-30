@@ -274,6 +274,7 @@ model CourseModule {
   heroStatColor String  @default("#0B1B2B")
   heroStatX     Int     @default(7)
   heroStatY     Int     @default(72)
+  heroLayout Json?
   titleBn       String
   titleEn       String
   descriptionBn String?

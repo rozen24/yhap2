@@ -1,3 +1,4 @@
+import type { HeroLayout } from './hero';
 export interface GeoUnit { id: number; nameBn: string; nameEn: string }
 export interface Me {
   id: string; fullName: string; phone: string; email: string | null; sex: 'MALE' | 'FEMALE' | 'OTHER' | null;
@@ -6,7 +7,7 @@ export interface Me {
   roles: { key: string; scopeType: string; scopeGeoId: number | null }[]; permissions: string[]; isSuperAdmin: boolean;
 }
 export interface OutlineLesson { id: number; position: number; titleBn: string; titleEn: string; estimatedMinutes: number | null; interactive: boolean }
-export interface OutlineModule { id: number; position: number; icon: string | null; heroImageUrl: string | null; heroImageUrlEn: string | null; heroMode: 'BACKGROUND' | 'BANNER'; heroOverlay: number; heroStatShow: boolean; heroStatBg: string; heroStatColor: string; heroStatX: number; heroStatY: number; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; lessons: OutlineLesson[] }
+export interface OutlineModule { id: number; position: number; icon: string | null; heroImageUrl: string | null; heroImageUrlEn: string | null; heroMode: 'BACKGROUND' | 'BANNER'; heroOverlay: number; heroStatShow: boolean; heroStatBg: string; heroStatColor: string; heroStatX: number; heroStatY: number; heroTitleBn: string; heroTitleEn: string; heroDescBn: string | null; heroDescEn: string | null; heroLayout: HeroLayout | null; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; lessons: OutlineLesson[] }
 export interface Outline {
   course: { id: number; slug: string; titleBn: string; titleEn: string; descriptionBn: string | null; descriptionEn: string | null; validityMonths: number };
   totalLessons: number; modules: OutlineModule[];

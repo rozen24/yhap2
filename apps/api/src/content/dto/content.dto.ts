@@ -1,6 +1,6 @@
 import { PartialType } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsOptional, IsString, Matches, MaxLength, Max, Min, ValidateIf } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, Matches, MaxLength, Max, Min, ValidateIf } from 'class-validator';
 
 const STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED'];
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
@@ -38,6 +38,7 @@ export class CreateModuleDto {
   @IsOptional() @Matches(HEX_COLOUR, { message: 'Use a colour like #0B1B2B' }) heroStatColor?: string;
   @IsOptional() @IsInt() @Min(0) @Max(95) heroStatX?: number;
   @IsOptional() @IsInt() @Min(0) @Max(95) heroStatY?: number;
+  @IsOptional() @IsObject() heroLayout?: Record<string, unknown>;
 }
 export class UpdateModuleDto {
   @Transform(trim) @IsOptional() @IsString() @MaxLength(250) titleBn?: string;
@@ -56,6 +57,7 @@ export class UpdateModuleDto {
   @IsOptional() @Matches(HEX_COLOUR, { message: 'Use a colour like #0B1B2B' }) heroStatColor?: string;
   @IsOptional() @IsInt() @Min(0) @Max(95) heroStatX?: number;
   @IsOptional() @IsInt() @Min(0) @Max(95) heroStatY?: number;
+  @IsOptional() @IsObject() heroLayout?: Record<string, unknown>;
   @IsOptional() @IsIn(STATUSES) status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 }
 

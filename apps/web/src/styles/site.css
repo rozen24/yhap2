@@ -32,11 +32,6 @@ body.y-app { margin: 0; font-family: var(--y-font); background: var(--y-bg); col
 .y-loading { display: grid; place-items: center; padding: 48px 0; }
 .y-empty { color: var(--y-muted); text-align: center; padding: 28px 0; margin: 0; }
 
-.mhero-preview { height: 110px; border-radius: 12px; display: flex; align-items: flex-end; padding: 14px 16px; color: #fff; font-weight: 700; font-size: 18px;
-  background-color: #0d47a1;
-  background-image: linear-gradient(135deg, rgba(13, 71, 161, var(--hero-overlay)) 0%, rgba(0, 104, 157, var(--hero-overlay)) 55%, rgba(0, 151, 167, var(--hero-overlay)) 100%), var(--hero-image);
-  background-size: cover; background-position: center; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
-.mhero-banner { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 12px; border: 1px solid var(--y-border); background: #fff; }
 .mhero-stage { position: relative; container-type: inline-size; border: 1px solid var(--y-border); border-radius: 12px; overflow: hidden; background: #fff; user-select: none; }
 .mhero-stage img { display: block; width: 100%; height: auto; }
 .mhero-stats { position: absolute; margin: 0; padding: 0; list-style: none; display: flex; gap: clamp(4px, 1.6cqw, 22px); cursor: grab; touch-action: none; }
@@ -44,6 +39,10 @@ body.y-app { margin: 0; font-family: var(--y-font); background: var(--y-bg); col
 .mhero-stats li { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: clamp(40px, 9.5cqw, 128px); padding: clamp(4px, .9cqw, 12px) clamp(5px, 1.1cqw, 14px); border-radius: clamp(12px, 2.6cqw, 34px); background: var(--stat-bg); color: var(--stat-fg); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
 .mhero-stats b { font-size: clamp(13px, 3.3cqw, 40px); line-height: 1.05; }
 .mhero-stats span { font-size: clamp(8px, 1.15cqw, 15px); font-weight: 600; }
+.mhf { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--y-border); background: #eef3f8; }
+.mhf__inner { position: absolute; top: 0; transform-origin: top left; }
+.mh-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.mh-note { margin: 0; font-size: 13px; color: var(--y-text-2); }
 
 .y-field { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .y-field__label { font-weight: 600; color: var(--y-text-2); }

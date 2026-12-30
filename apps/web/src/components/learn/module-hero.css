@@ -1,0 +1,33 @@
+/* The banner at the top of a module page. Used by the learner page and by the admin preview. */
+.module-hero { position: relative; overflow: hidden; padding: 44px 48px; background: linear-gradient(135deg, var(--color-navy, #0d47a1) 0%, var(--color-blue-dark, #00689d) 55%, #0097a7 100%); }
+.module-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(28, 171, 226, .18) 0%, transparent 60%); pointer-events: none; }
+.module-hero__inner { position: relative; z-index: 1; max-width: 680px; }
+.module-tag { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 14px; padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); }
+.module-tag__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-cyan, #69ceec); animation: mh-pulse 2s infinite; }
+.module-hero__title { margin: 0 0 14px; font-family: 'Noto Serif Bengali', serif; font-size: 32px; font-weight: 700; color: #fff; line-height: 1.35; }
+.module-hero__desc { margin: 0; font-size: 15px; line-height: 1.75; color: rgba(255, 255, 255, .88); max-width: 580px; }
+.module-hero__stats { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 26px; }
+.module-hero .stat { text-align: center; }
+.module-hero .stat__num { font-size: 26px; font-weight: 800; color: var(--color-yellow, #ffc20e); line-height: 1; }
+.module-hero .stat__label { font-size: 11px; color: rgba(255, 255, 255, .75); margin-top: 3px; }
+.module-hero__deco { position: absolute; inset-inline-end: 48px; top: 50%; transform: translateY(-50%); width: 148px; height: 148px; border-radius: 50%; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12); display: flex; align-items: center; justify-content: center; font-size: 68px; z-index: 1; pointer-events: none; }
+
+.module-hero.is-md { padding: 28px 24px; }
+.module-hero.is-md .module-hero__title { font-size: 24px; }
+.module-hero.is-md .module-hero__deco, .module-hero.is-sm .module-hero__deco { display: none; }
+.module-hero.is-sm { padding: 20px 16px; }
+.module-hero.is-sm .module-hero__title { font-size: 21px; }
+.module-hero.is-sm .module-hero__desc { font-size: 14px; }
+.module-hero.is-sm .module-hero__stats { gap: 18px; margin-top: 18px; }
+
+.module-hero.has-image {
+  background-color: var(--color-navy, #0d47a1);
+  background-image:
+    linear-gradient(90deg, rgba(13, 71, 161, var(--ov-l, .55)) 0%, rgba(0, 104, 157, calc((var(--ov-l, .55) + var(--ov-r, .55)) / 2)) 50%, rgba(0, 151, 167, var(--ov-r, .55)) 100%),
+    var(--hero-image);
+  background-size: 100% 100%, contain;
+  background-position: 0 0, var(--pos, 50%) center;
+  background-repeat: no-repeat;
+}
+.module-hero.has-image .module-hero__title, .module-hero.has-image .module-hero__desc { text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+@keyframes mh-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
