@@ -39,7 +39,6 @@
   background-position: right center;
   background-repeat: no-repeat;
   min-height: 250px;
-  object-fit: cover;
 }
 .module-hero.has-image .module-hero__title,
 .module-hero.has-image .module-hero__desc { text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
