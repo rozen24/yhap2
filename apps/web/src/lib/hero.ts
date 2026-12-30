@@ -23,7 +23,7 @@ export function resolveHero(layout: HeroLayout | null | undefined, size: HeroSiz
   return {
     overlayLeft: pick('overlayLeft') ?? base.overlay,
     overlayRight: pick('overlayRight') ?? base.overlay,
-    posX: pick('posX') ?? 50,
+    posX: pick('posX') ?? 100,
     titleBn: pick('titleBn') ?? base.titleBn,
     titleEn: pick('titleEn') ?? base.titleEn,
     descBn: pick('descBn') ?? base.descBn,
